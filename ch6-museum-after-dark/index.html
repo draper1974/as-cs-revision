@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Museum After Dark – Chapter 6 Security, privacy and data integrity</title>
+<title>Museum After Dark – Chapter 6 · Security, privacy and data integrity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -186,11 +186,11 @@ dialog h3{margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
-<meta name="description" content="Chapter 6: Museum After Dark. Free revision and past-paper practice for Cambridge International AS Level Computer Science 9618.">
+<meta name="description" content="Chapter 6: Museum After Dark. Free revision and exam-style practice for Cambridge International AS Level Computer Science 9618.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Computer Science Revision Hub">
-<meta property="og:title" content="Museum After Dark – Chapter 6 Security, privacy and data integrity">
-<meta property="og:description" content="Chapter 6: Museum After Dark. Free revision and past-paper practice for Cambridge International AS Level Computer Science 9618.">
+<meta property="og:title" content="Museum After Dark – Chapter 6 · Security, privacy and data integrity">
+<meta property="og:description" content="Chapter 6: Museum After Dark. Free revision and exam-style practice for Cambridge International AS Level Computer Science 9618.">
 <meta property="og:url" content="https://draper1974.github.io/as-cs-revision/ch6-museum-after-dark/">
 <meta property="og:image" content="https://draper1974.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -239,7 +239,7 @@ const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i-
 const norm = s => String(s).toUpperCase().replace(/\s+/g, '');
 const el = h => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
 
-// ------------------------------------------------------------------ question content (unchanged from the Chapter 6 practice game)
+// ------------------------------------------------------------------ question content
 const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const caesar = (t, k) => t.split('').map(c => ALPHA.includes(c) ? ALPHA[(ALPHA.indexOf(c) + k + 260) % 26] : c).join('');
 function checkDigit(code) { const s = code.split('').reduce((a, d, i) => a + (+d) * [5, 4, 3, 2][i], 0); const c = 11 - s % 11; return { s, r: s % 11, c: c === 11 ? '0' : c === 10 ? 'X' : String(c) }; }
@@ -287,17 +287,17 @@ const LEVELS = [
     { type: 'sort', q: 'Is each incident mainly about security, privacy or integrity?', cats: ['Security', 'Privacy', 'Integrity'], items: [
       { t: 'A laptop holding customer records is stolen', a: 'Security' }, { t: 'A shop gives its customers\' email addresses to an advertiser', a: 'Privacy' }, { t: 'A typing mistake stores a price of 1000 instead of 10', a: 'Integrity' }, { t: 'A hacker deletes the payroll file', a: 'Security' }, { t: 'A receptionist reads a famous patient\'s notes out of curiosity', a: 'Privacy' }],
       hint: 'Security: loss or damage. Privacy: seen by someone who should not see it. Integrity: the data is wrong.', exp: 'Stolen laptop and deleted file: security. Shared emails and curious receptionist: privacy. Wrong price: integrity.' },
-    { type: 'mc', mark: true, q: 'Which statement of the difference between the security and the privacy of data would earn the mark?', opts: ['Security protects data against loss, whereas privacy protects data against unauthorised access.', 'Security uses passwords, whereas privacy uses secrets.', 'Security and privacy mean the same thing.', 'Privacy protects data against being lost.'], a: 0, hint: 'A difference must say what each one does.', exp: 'The mark-scheme answer: security protects against **loss**; privacy protects against **unauthorised access**.' },
+    { type: 'mc', mark: true, q: 'Which statement of the difference between the security and the privacy of data would earn the mark?', opts: ['Security protects data against loss, whereas privacy protects data against unauthorised access.', 'Security uses passwords, whereas privacy uses secrets.', 'Security and privacy mean the same thing.', 'Privacy protects data against being lost.'], a: 0, hint: 'A difference must say what each one does.', exp: 'Mark points: security protects the data against **loss** (or damage); privacy means only **authorised** people can access it.' },
     { type: 'mc', q: 'Which threat redirects a user to a fake website even when they type the correct web address?', opts: ['Pharming', 'Phishing', 'Spyware', 'A virus'], a: 0, hint: 'The user does not click a link in an email.', exp: '**Pharming**: malicious code or a changed DNS entry redirects the user to a fake website.' },
     { type: 'mc', q: 'Malware that is installed without the user\'s knowledge, records their keystrokes and sends them to a third party is…', opts: ['spyware', 'a virus', 'a firewall', 'phishing'], a: 0, hint: 'Which malware sends data out of the computer?', exp: '**Spyware** records the user\'s actions and sends them to a third party.' },
-    { type: 'mc', mark: true, q: 'Which description of a hacker would earn the mark?', opts: ['A person who gains unauthorised access to a computer system', 'A person with malicious intent', 'A program that copies itself', 'A person who writes computer programs'], a: 0, hint: 'The examiners say "malicious intent" alone is not enough.', exp: 'A hacker gains **unauthorised access** to a computer system.' },
+    { type: 'mc', mark: true, q: 'Which description of a hacker would earn the mark?', opts: ['A person who gains unauthorised access to a computer system', 'A person with malicious intent', 'A program that copies itself', 'A person who writes computer programs'], a: 0, hint: 'A common mistake is to describe only "malicious intent". Say what the hacker actually does.', exp: 'A hacker gains **unauthorised access** to a computer system.' },
     { type: 'sort', q: 'Does each statement describe a virus, spyware, or both?', cats: ['Virus', 'Spyware', 'Both'], items: [
       { t: 'Replicates (copies) itself', a: 'Virus' }, { t: 'Sends recorded data to a third party', a: 'Spyware' }, { t: 'Installed without the user\'s knowledge', a: 'Both' }, { t: 'Is malicious software', a: 'Both' }, { t: 'Can delete or corrupt files', a: 'Virus' }],
       hint: 'Which one spreads? Which one sends data out?', exp: 'Virus: replicates and can damage files. Spyware: records and sends data. Both: malicious and installed without the user knowing.' },
     { type: 'mc', q: 'Which is a difference between phishing and pharming?', opts: ['Phishing uses an email to trick the user into clicking a link to a fake website, whereas pharming redirects the user to a fake website even when they type the correct address.', 'Phishing is malware, whereas pharming is a hacker.', 'Phishing is legal, whereas pharming is illegal.', 'There is no difference.'], a: 0, hint: 'A difference states both sides.', exp: 'Both lead to a fake website: **phishing** starts with an email; **pharming** redirects the user even when the address is typed correctly.' },
   ] },
   { id: 2, title: 'Level 2 – Firewalls, anti-virus and restricting risks', recap: ['A **firewall** monitors incoming and outgoing traffic, compares it with criteria (allow / deny lists, ports) and blocks what does not meet them.', '**Anti-virus** scans files, compares them with a database of known viruses, and quarantines or deletes them. It must be installed, running and updated.', '**Anti-spyware** finds and removes spyware.', 'Rules are checked in order: the **first** rule that matches decides.'], qs: () => [
-    { type: 'mc', mark: true, q: 'Which description of a firewall would earn the most marks?', opts: ['It monitors incoming and outgoing traffic, compares it against criteria such as an allow list, and blocks transmissions that do not meet the criteria.', 'It acts like a wall around the computer.', 'It blocks malicious software.', 'It scans files for viruses.'], a: 0, hint: 'Examiners want three ideas: monitor, compare, block.', exp: 'Monitors traffic, compares it with criteria, then blocks or allows it. "Acts like a wall" is not technical enough.' },
+    { type: 'mc', mark: true, q: 'Which description of a firewall would earn the most marks?', opts: ['It monitors incoming and outgoing traffic, compares it against criteria such as an allow list, and blocks transmissions that do not meet the criteria.', 'It acts like a wall around the computer.', 'It blocks malicious software.', 'It scans files for viruses.'], a: 0, hint: 'A full answer has three ideas: monitor, compare, block.', exp: 'Monitors traffic, compares it with criteria, then blocks or allows it. "Acts like a wall" is not technical enough.' },
     { type: 'mc', q: 'Why must anti-virus software be updated regularly?', opts: ['It compares files with a database of known viruses, so new viruses are only detected after they are added.', 'Updates make the computer faster.', 'It stops the firewall working.', 'Old anti-virus software becomes a virus.'], a: 0, hint: 'What does it compare files with?', exp: 'It compares files with **definitions** of known viruses; a brand-new virus is only detected once its definition is added.' },
     { type: 'sort', q: 'Which security measure does each job?', cats: ['Firewall', 'Anti-virus', 'Anti-spyware'], items: [
       { t: 'Blocks traffic to a port that no program uses', a: 'Firewall' }, { t: 'Quarantines a file that matches a known virus', a: 'Anti-virus' }, { t: 'Finds a hidden program that records keystrokes', a: 'Anti-spyware' }, { t: 'Uses a deny list of IP addresses', a: 'Firewall' }, { t: 'Scans an email attachment before it is opened', a: 'Anti-virus' }],
@@ -351,9 +351,9 @@ const LEVELS = [
       hint: 'Is it checking against a rule, or against the original?', exp: 'Rules: validation. Matching the original (including double entry): verification.' },
     { type: 'mc', q: 'A mark of 67 is typed as 76. Marks must be from 0 to 100. Which method would detect the mistake?', opts: ['Double entry', 'A range check from 0 to 100', 'A presence check', 'A format check (two digits)'], a: 0, hint: 'Is 76 a reasonable mark?', exp: '76 passes every validation check. **Double entry** compares with what was meant.' },
     { type: 'mc', q: 'A date of birth passed a range check and double entry, but it is wrong. What is the most likely reason?', opts: ['The original document was wrong', 'The range check was too strict', 'Double entry always fails', 'The data was encrypted'], a: 0, hint: 'What do both checks compare against?', exp: 'Validation checks it is reasonable; verification checks it matches the original. If the **original** is wrong, both pass.' },
-    { type: 'sort', q: 'Does each measure keep data secure, or protect its integrity?', cats: ['Data security', 'Data integrity'], items: [
-      { t: 'Firewall', a: 'Data security' }, { t: 'Double entry', a: 'Data integrity' }, { t: 'Presence check', a: 'Data integrity' }, { t: 'Access rights', a: 'Data security' }, { t: 'Password', a: 'Data security' }],
-      hint: 'Does it keep people out, or stop the data being wrong?', exp: 'Firewall, access rights and passwords keep data secure; double entry and a presence check protect integrity.' },
+    { type: 'sort', q: 'A college office uses these measures. Does each one mainly keep the data secure, or protect its integrity?', cats: ['Data security', 'Data integrity'], items: [
+      { t: 'A rule blocks incoming packets from an unknown IP address', a: 'Data security' }, { t: 'Each mark is typed twice and the computer compares the two entries', a: 'Data integrity' }, { t: 'A form will not save if the surname box is empty', a: 'Data integrity' }, { t: 'Staff files are encrypted before they are copied to the cloud', a: 'Data security' }, { t: 'A fingerprint scan is needed to log on', a: 'Data security' }],
+      hint: 'Does it keep people out, or stop the data being wrong?', exp: 'The firewall rule, the encryption and the fingerprint scan keep people out (security). Typing twice (double entry) and refusing a blank surname (presence check) stop the data being wrong (integrity).' },
     { type: 'mc', q: 'What is a visual check?', opts: ['A person compares the data entered with the original document', 'The computer checks the data is the right length', 'The data is entered twice', 'A camera checks the screen'], a: 0, hint: 'Who does the comparing?', exp: 'A **person** compares what was entered with the **original**.' },
     { type: 'text', q: 'Typing one form takes 30 seconds. How many seconds does double entry take for 200 forms?', a: ['12000'], hint: 'Each form is typed twice.', exp: '200 × 30 × 2 = **12 000** seconds.' },
     { type: 'mc', q: 'Which verification method is most suitable for entering patients\' medicine doses?', opts: ['Double entry, because a wrong dose could harm a patient', 'No verification, because doses are numbers', 'A presence check', 'A visual check, because it is quicker'], a: 0, hint: 'How serious would one mistake be?', exp: 'A wrong dose is dangerous, so the extra time for **double entry** is worth it.' },
@@ -361,33 +361,33 @@ const LEVELS = [
   { id: 7, title: 'Level 7 – Verification during data transfer', recap: ['**Parity**: a parity bit makes the number of 1s in each byte even (even parity) or odd (odd parity).', '**Parity block check**: rows and columns are checked; the faulty row and column cross at the incorrect bit.', '**Checksum**: a value is calculated from the data and sent with it; the receiver repeats the calculation and compares.'], qs: () => [
     GEN.parityAdd(), GEN.parityAdd(), GEN.parityCheck(), GEN.parityBlock(), GEN.checksum(),
     { type: 'mc', mark: true, q: 'Which description of a checksum would earn the marks?', opts: ['A value is calculated from the data and sent with it; the receiver repeats the calculation on the data received and compares the two values.', 'It checks the sum of the data.', 'An extra digit is added to the end of a code.', 'A bit is added to each byte to make the number of 1s even.'], a: 0, hint: 'What does the receiver do?', exp: '"Checks the sum of the data" earns nothing. Options C and D are a check digit and a parity bit.' },
-    { type: 'sort', q: 'Is each verification method used during data transfer or data entry?', cats: ['Data transfer', 'Data entry'], items: [
-      { t: 'Parity byte check', a: 'Data transfer' }, { t: 'Checksum', a: 'Data transfer' }, { t: 'Visual check', a: 'Data entry' }, { t: 'Parity block check', a: 'Data transfer' }, { t: 'Double entry', a: 'Data entry' }],
-      hint: 'Is the data being typed in, or sent between devices?', exp: 'Parity checks and checksums: transfer. Visual check and double entry: entry.' },
+    { type: 'sort', q: 'A warehouse checks its data in these ways. Is each check used to verify data during transfer or during data entry?', cats: ['Data transfer', 'Data entry'], items: [
+      { t: 'A parity bit is added to every byte sent to the label printer', a: 'Data transfer' }, { t: 'A clerk reads the typed delivery note against the paper copy', a: 'Data entry' }, { t: 'The receiving computer adds up the bytes again and compares the total with the value that was sent', a: 'Data transfer' }, { t: 'An order number is typed twice and the computer compares the two', a: 'Data entry' }, { t: 'Every row and column of a block of bytes is checked for even parity', a: 'Data transfer' }],
+      hint: 'Is the data being typed in, or sent between devices?', exp: 'The parity bit (parity byte check), the recalculated total (checksum) and the row-and-column check (parity block check) happen when data is sent between devices. Reading against the paper copy (visual check) and typing twice (double entry) happen when data is typed in.' },
     { type: 'mc', q: 'Two bits change in the same byte. Will a parity byte check detect the error?', opts: ['No – the number of 1s is still even or still odd, so the byte still matches the parity', 'Yes – any change is always detected', 'Yes – it finds the two bits', 'Only if odd parity is used'], a: 0, hint: 'Two changes: what happens to the number of 1s?', exp: 'Two changed bits keep the parity the same, so a parity byte check **does not** detect them.' },
   ] },
 ];
 
 const BOSS = [
-  { id: 98, title: 'Boss level 1 – Lessons 1 to 4', note: 'Real exam questions. Write your answer, then tick each mark-scheme point your answer contains.', qs: () => [
-    { type: 'self', stem: 'A company is concerned about threats posed by networks and the internet.', q: 'Identify two threats to the data that are posed by networks and the internet.', marks: 2, points: ['Malware // viruses // spyware', 'Hacking', 'Phishing', 'Pharming'] },
-    { type: 'self', q: 'State the meaning of privacy of data.', marks: 1, points: ['Ensuring data can only be accessed by / disclosed to authorised persons // ensuring data cannot be accessed by / disclosed to unauthorised persons'] },
-    { type: 'self', q: 'State the meaning of integrity of data.', marks: 1, points: ['Ensuring the accuracy / completeness / consistency of data (during / after processing)', 'Ensuring the data is up to date'] },
-    { type: 'self', stem: 'A company wants to store data about its employees in a computer system.', q: 'State why data needs to be kept secure.', marks: 1, points: ['To stop the data being lost / corrupted / amended', 'To make sure it can be recovered', 'To prevent unauthorised access'] },
-    { type: 'self', stem: 'A teacher is writing examination papers on a laptop computer connected to the internet.', q: 'State the difference between the security of data and the privacy of data.', marks: 1, points: ['Security prevents against loss while privacy prevents unauthorised access'] },
-    { type: 'self', stem: 'Data is encrypted when it is transmitted within a school network, or externally such as over the internet.', q: 'Describe what is meant by encryption and explain why it is used.', marks: 2, points: ['Data is turned into cipher text // data is encoded', 'Used so that it cannot be understood if intercepted without the decryption key'] },
-    { type: 'self', stem: 'A bank needs to keep its customers\' data private and secure. The bank\'s network has a firewall.', q: 'Explain how a firewall can help protect the customers\' data.', marks: 3, points: ['Compares all incoming and outgoing transmissions…', '… against set criteria / whitelist / blacklist', 'Blocks all transmissions that do not meet rules', 'Blocks data entering from specific ports', 'Blocks unauthorised / unknown internal software transmitting data'] },
-    { type: 'self', stem: 'An assessment board stores digitised exam papers on a server. Exam markers download the papers and upload the marks.', q: 'Identify one security measure that helps to protect the data when it is being transmitted to its destination. Describe how the security measure works.', marks: 3, points: ['Security measure: encryption', 'Encodes / scrambles data…', '… so if it is intercepted it cannot be understood', 'Algorithm / key is required to decode the data'] },
-    { type: 'self', stem: 'A programmer needs to keep program files secure on their computer and during transmission over the internet. The files are protected by a password.', q: 'Identify one other method of keeping the files secure during electronic data transmission and one other method of keeping the files secure on the computer. State how each method protects the data. The methods must be different.', marks: 4, points: ['During transmission: encryption', '… jumble / encode data so it cannot be understood without the key', 'On the computer: firewall / proxy // anti-malware // encryption // a physical method', '… e.g. filter incoming transmissions and stop any attempting unauthorised access // find and delete or quarantine malware // jumble data so it cannot be understood without the key // the computer cannot be accessed without the key to the room'] },
-    { type: 'sort', boss: true, q: 'Match each security feature to its most appropriate description.', cats: ['converts data to an alternative form', 'redirects a user to a fake website', 'verifies the authenticity of data', 'scans files on the hard drive for malicious software', 'accepts or rejects incoming and outgoing packets based on criteria'], items: [
-      { t: 'firewall', a: 'accepts or rejects incoming and outgoing packets based on criteria' }, { t: 'pharming', a: 'redirects a user to a fake website' }, { t: 'anti-virus software', a: 'scans files on the hard drive for malicious software' }, { t: 'encryption', a: 'converts data to an alternative form' }], marks: 4 },
-    { type: 'self', stem: 'A banker receives confidential data across the internet. The data includes a digital signature.', q: 'Explain how a digital signature can make sure the data has not been changed during transmission.', marks: 5, points: ['The sender hashes the document / message…', '… to produce a digest', 'The sender encrypts the digest to create the digital signature', 'The message and the signature are sent to the receiver', 'The receiver decrypts the signature to reproduce the digest', 'The receiver uses the same hashing algorithm on the document received to produce a second digest', 'The receiver compares this digest with the one from the digital signature', 'If both of the receiver\'s digests are the same the document has not changed'] },
+  { id: 98, title: 'Boss level 1 – Lessons 1 to 4', note: 'Exam-style questions. Write your answer, then tick each mark point your answer contains.', qs: () => [
+    { type: 'self', stem: 'A small online bookshop takes customers’ orders and card details through its website.', q: 'Identify **two** threats to the bookshop’s data that come from networks and the internet.', marks: 2, points: ['Malware, such as a virus or spyware', 'Hackers (people gaining unauthorised access to the system)', 'Phishing (emails that trick staff or customers into giving their details to a fake website)', 'Pharming (users are redirected to a fake website without knowing)'] },
+    { type: 'self', stem: 'A sports club keeps its members’ medical details on a laptop.', q: 'State what is meant by the **privacy** of the members’ data.', marks: 1, points: ['Only people who are authorised (allowed) can see / access the data // the data is not shown or given to anyone who is not authorised'] },
+    { type: 'self', stem: 'A school stores its students’ exam results in a database.', q: 'State what is meant by the **integrity** of the exam results.', marks: 1, points: ['The data is accurate / correct and complete', 'The data is consistent and up to date (it stays correct when it is processed, stored or moved)'] },
+    { type: 'self', stem: 'A dental practice stores its patients’ appointment records on a server.', q: 'State **one** reason why the practice needs to keep this data secure.', marks: 1, points: ['So the records are not lost, deleted or corrupted (damaged)', 'So the records can be recovered if something goes wrong', 'So people who are not authorised cannot see or change the records'] },
+    { type: 'self', stem: 'An author is writing a novel on a home computer that is connected to the internet.', q: 'State **one** difference between keeping the novel’s files **secure** and keeping them **private**.', marks: 1, points: ['Security protects the files against being lost or damaged, whereas privacy makes sure only authorised people can see them', 'Security is about protecting the data (and the computer system); privacy is about who is allowed to access the data'] },
+    { type: 'self', stem: 'A travel company’s booking app sends customers’ passport details to the company’s server over the internet. The details are encrypted.', q: 'Describe what encryption does to the passport details and explain why the company uses it.', marks: 2, points: ['The details are scrambled / encoded into cipher text using an algorithm and a key', 'So that if the details are intercepted, they cannot be understood without the decryption key'] },
+    { type: 'self', stem: 'An online shop stores its customers’ card details on a server that is connected to the internet. The server is protected by a firewall.', q: 'Explain how the firewall helps to protect the customers’ data.', marks: 3, points: ['It monitors all traffic (packets) coming into and going out of the server…', '… and compares it with a set of rules / criteria, such as an allow list or a deny list of IP addresses', 'It blocks any traffic that does not meet the rules (and lets the rest through)', 'It can block traffic to or from particular ports', 'It can stop unknown software on the server from sending data out'] },
+    { type: 'self', stem: 'A hospital sends X-ray images from its scanner to a specialist in another city over the internet.', q: 'Identify **one** security measure that protects the images while they are being sent. Describe how this measure works.', marks: 3, points: ['Measure: encryption', 'The images are scrambled / encoded using an algorithm and a key (into cipher text)…', '… so if they are intercepted they cannot be understood', 'Only the receiver with the (decryption) key can turn them back into the original images'] },
+    { type: 'self', stem: 'A photographer keeps her clients’ photos on her laptop and sends them to the clients over the internet. The laptop is protected by a password.', q: 'Identify **one other** method of keeping the photos secure while they are being sent, and **one other** method of keeping them secure on the laptop. State how each method protects the photos. The two methods must be different.', marks: 4, points: ['While being sent: encryption', '… the photos are scrambled so they cannot be understood without the key if they are intercepted', 'On the laptop: a firewall // anti-malware software // biometrics // access rights / user accounts // encryption (if not given above) // locking the laptop in a room or safe', '… a matching description, e.g. the firewall blocks unauthorised incoming traffic // anti-malware finds and quarantines or deletes malware // a fingerprint is needed to log on // files cannot be understood without the key // nobody can reach the laptop without the key to the room'] },
+    { type: 'sort', boss: true, q: 'Choose the most appropriate description for each term. One description is not used.', cats: ['sends a record of the user’s keystrokes to a third party', 'shows who sent a message and that it has not been changed', 'forwards requests to web servers using its own IP address', 'an email that tricks the user into visiting a fake website', 'makes a copy of files so they can be recovered if they are lost'], items: [
+      { t: 'spyware', a: 'sends a record of the user’s keystrokes to a third party' }, { t: 'digital signature', a: 'shows who sent a message and that it has not been changed' }, { t: 'proxy server', a: 'forwards requests to web servers using its own IP address' }, { t: 'phishing', a: 'an email that tricks the user into visiting a fake website' }], marks: 4 },
+    { type: 'self', stem: 'A software company emails an update file to its customers. The email includes a digital signature.', q: 'Explain how the digital signature lets a customer check that the update file has not been altered since the company sent it.', marks: 5, points: ['The company puts the file through a hashing algorithm…', '… to produce a digest (hash value)', 'The company encrypts the digest with its private key; this is the digital signature', 'The file and the digital signature are sent to the customer', 'The customer decrypts the signature with the company’s public key to get the original digest', 'The customer hashes the file they received with the same hashing algorithm to get a second digest', 'The customer compares the two digests', 'If the two digests match, the file has not been altered (and it came from the company)'] },
   ] },
-  { id: 99, title: 'Boss level 2 – Lessons 5 to 7', note: 'Real exam questions. Write your answer, then tick each mark-scheme point your answer contains.', qs: () => [
-    { type: 'self', stem: 'Xanthe uses data verification when entering data on her computer.', q: 'Describe how data verification helps to protect the integrity of the data. Give an example in your answer.', marks: 2, points: ['Verification checks that data is the same as the original', 'An example, e.g. double entry'] },
-    { type: 'self', q: 'A checksum can be used to detect errors during data transmission. Describe how a checksum is used.', marks: 3, points: ['A checksum value is calculated from the data before transmission // a correct description of a checksum algorithm', '… this calculated value is transmitted with the data', 'The receiving computer recalculates the checksum from the received data', 'If the checksum received and calculated match, no error has occurred // if they do not match, an error has occurred'] },
-    { type: 'self', q: 'Data verification is one method of protecting the integrity of data. Describe one other method of protecting the integrity of data.', marks: 2, points: ['Validation // a validation method named or described', '… protects the data by ensuring that the data is reasonable / sensible and within specified bounds'] },
-    { type: 'self', stem: 'Personal data is entered into a computer using a keyboard. The data is validated and verified during data entry.', q: 'Describe two methods of data verification that can be used during data entry.', marks: 4, points: ['Visual check', '… the entered data is compared with the original by a person', 'Double entry', '… enter the data twice and the computer automatically compares if they match'] },
+  { id: 99, title: 'Boss level 2 – Lessons 5 to 7', note: 'Exam-style questions. Write your answer, then tick each mark point your answer contains.', qs: () => [
+    { type: 'self', stem: 'A librarian types the details of new books from the publishers’ paper lists into the library database.', q: 'Describe how verification helps to make sure the book details stored are correct. Give an example in your answer.', marks: 2, points: ['Verification checks that the data entered is the same as the original (the paper list)', 'An example: double entry (typed twice and the computer compares) // visual check (a person compares the screen with the paper list)'] },
+    { type: 'self', stem: 'A weather station sends a file of its readings to a central computer.', q: 'Describe how a checksum can be used to find out whether the file was changed during transmission.', marks: 3, points: ['Before sending, a checksum value is calculated from the data with an algorithm // a correct example, e.g. the total of the bytes MOD 256', 'The checksum is sent with the data', 'The receiving computer calculates the checksum again from the data it receives, using the same algorithm', 'The two checksums are compared: if they match, no error has been detected; if they are different, the data was changed (and is sent again)'] },
+    { type: 'self', stem: 'An online shop collects customers’ delivery addresses on a web form. The shop already uses verification to protect the integrity of this data.', q: 'Describe **one** other method the shop can use to protect the integrity of the data.', marks: 2, points: ['Validation // a named validation check, e.g. presence, format, length or existence check', '… the computer automatically checks that the data entered is reasonable / sensible / follows set rules, and rejects data that does not'] },
+    { type: 'self', stem: 'A hospital receptionist types patients’ details from paper forms into a computer.', q: 'Describe **two** methods of verification the receptionist could use while entering the data.', marks: 4, points: ['Visual check', '… a person compares the data on the screen with the paper form and corrects any differences', 'Double entry', '… the data is typed in twice and the computer compares the two versions; if they do not match, it must be entered again'] },
   ] },
 ];
 
@@ -418,8 +418,8 @@ const ROOMS = {
   5: { name: 'The Catalogue Desk', topic: 'Data validation', story: 'No entry goes into the catalogue unless it passes the checks. But a reasonable entry is not always a correct one.' },
   6: { name: 'The Inventory Office', topic: 'Verification during data entry', story: 'The ledger must match the original delivery notes, line for line. Check it by eye, or type it twice and let the computer compare.' },
   7: { name: 'The Loading Bay', topic: 'Verification during data transfer', story: 'Crates leave sealed with parity bits and checksums. When they arrive, the seals are checked again to see whether anything changed on the way.' },
-  98: { name: 'The East Wing Inspection', topic: 'Real exam questions on Lessons 1 to 4', story: 'The Director wants proof that the east wing is secure. Write each answer as you would in the exam, then mark it against the inspector’s mark scheme.' },
-  99: { name: 'The West Wing Inspection', topic: 'Real exam questions on Lessons 5 to 7', story: 'Now the west wing: is the data in the catalogue and the crates still correct? Write each answer, then mark it against the inspector’s mark scheme.' },
+  98: { name: 'The East Wing Inspection', topic: 'Exam-style questions on Lessons 1 to 4', story: 'The Director wants proof that the east wing is secure. Write each answer as you would in the exam, then mark it against the inspector’s mark points.' },
+  99: { name: 'The West Wing Inspection', topic: 'Exam-style questions on Lessons 5 to 7', story: 'Now the west wing: is the data in the catalogue and the crates still correct? Write each answer, then mark it against the inspector’s mark points.' },
 };
 const ALL = LEVELS.concat(BOSS);
 const isBoss = L => L.id >= 98;
@@ -430,14 +430,32 @@ const TOTAL = Object.values(MAXES).reduce((a, b) => a + b, 0);
 const RANKS = [[0, 'New recruit'], [30, 'Night guard'], [75, 'Senior guard'], [110, 'Head of security'], [140, 'Chief of security']];
 
 // ------------------------------------------------------------------ saved progress (this browser only)
-const KEY = 'museum-after-dark-ch6-v1';
+// Standard Revision Hub shape: localStorage[W.key] = {"best": {"<level id>": best score}}
+window.W = {
+  key: 'museum-after-dark-ch6-v1',
+  legacyKeys: ['ch6-security-game'],
+  levels: [
+    { id: 1, max: 16 }, { id: 2, max: 16 }, { id: 3, max: 16 }, { id: 4, max: 16 },
+    { id: 5, max: 16 }, { id: 6, max: 16 }, { id: 7, max: 16 },
+    { id: 98, max: 27 }, { id: 99, max: 11 }
+  ]
+};
+const KEY = W.key;
 let store = { best: {} };
 try { store = JSON.parse(localStorage.getItem(KEY)) || { best: {} }; } catch (e) { store = { best: {} }; }
-if (!store.best) store.best = {};
-if (!Object.keys(store.best).length) { // bring over best scores from the earlier version of this game
-  try { const old = JSON.parse(localStorage.getItem('ch6-security-game') || '{}'); for (const k in old) if (MAXES[k] != null && typeof old[k] === 'number') store.best[k] = Math.min(old[k], MAXES[k]); } catch (e) {}
-}
+if (!store || typeof store.best !== 'object' || store.best === null) store = { best: {} };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+if (!Object.keys(store.best).length) { // bring over best scores from the earlier version of this game, once
+  W.legacyKeys.forEach(lk => {
+    try { const raw = localStorage.getItem(lk); if (raw == null) return;
+      const old = JSON.parse(raw) || {}; for (const k in old) if (MAXES[k] != null && typeof old[k] === 'number') store.best[k] = Math.max(store.best[k] || 0, Math.min(old[k], MAXES[k]));
+      localStorage.removeItem(lk);
+    } catch (e) {}
+  });
+  if (Object.keys(store.best).length) save();
+}
+// keep the best score for a level; called after every question and at the end of a level
+function record(id, score) { if (store.best[id] == null || score > store.best[id]) { store.best[id] = Math.max(store.best[id] || 0, score); save(); } }
 const totalBest = () => Object.entries(store.best).reduce((a, [k, v]) => a + (MAXES[k] != null ? v : 0), 0);
 const rankOf = t => RANKS.filter(r => t >= r[0]).pop()[1];
 
@@ -461,8 +479,8 @@ function home() {
       <p class="kicker"><span class="plate">AS Computer Science 9618 · Chapter 6</span></p>
       <h1>Museum <em>After Dark</em></h1>
       <p>The doors are locked, the visitors have gone, and you have just started your first night as a security officer. Thieves, tricksters and forgers want the collection. Typing errors and damaged crates want to ruin the catalogue.</p>
-      <p>Walk the seven galleries, one for each lesson, then face the Director’s Inspection: real Paper 1 questions marked against the mark scheme.</p>
-      <div class="row"><button class="btn" id="go">Begin the night shift</button>${totalBest() ? `<span class="muted small">Your rank: <b>${rankOf(totalBest())}</b></span>` : ''}</div>
+      <p>Walk the seven galleries, one for each lesson, then face the Director’s Inspection: exam-style questions with full mark points.</p>
+      <div class="row"><button class="btn" id="go">Begin the night shift</button><span class="muted small">${totalBest() ? `Your rank: <b>${rankOf(totalBest())}</b> · ${totalBest()} / ${TOTAL} points secured. ` : ''}Your progress is saved in this browser.</span></div>
     </div>
     <div class="scene" aria-label="Animation: a crate is checked with a parity bit as it travels between two museums">
       ${heroSVG()}
@@ -474,7 +492,7 @@ function home() {
     <div><b>Seven galleries</b><p>One for each lesson, each with a briefing you can reopen at any time.</p></div>
     <div><b>Two sweeps</b><p>Miss on the first sweep and the guard gives you a tip and one more try. Questions with only two choices get one sweep.</p></div>
     <div><b>Case lamps</b><p>Gold for a first-try answer (2 points), silver for the second sweep (1), dark if it is lost.</p></div>
-    <div><b>Incident reports</b><p>Every answer ends with a report that explains it. Best scores are kept in this browser.</p></div>
+    <div><b>Incident reports</b><p>Every answer ends with a report that explains it. Your progress is saved in this browser.</p></div>
   </section>`));
   $id('go').onclick = map;
   startHero();
@@ -545,12 +563,12 @@ function map() {
   const section = (title, list) => { app.appendChild(el(`<div class="wing"><h3>${title}</h3></div>`)); const g = el('<div class="rooms"></div>'); list.forEach(L => g.appendChild(card(L))); app.appendChild(g); };
   section('East wing · 6.1 Data security', LEVELS.filter(L => L.id <= 4));
   section('West wing · 6.2 Data integrity', LEVELS.filter(L => L.id >= 5));
-  section('The Director’s office · Real exam questions', BOSS);
-  const r = el(`<p class="reset small muted">Scores are kept in this browser only. <button class="linkbtn" id="reset">Reset my scores</button></p>`);
+  section('The Director’s office · Exam-style questions', BOSS);
+  const r = el(`<p class="reset small muted">Your progress is saved in this browser. <button class="linkbtn" id="reset">Reset my scores</button></p>`);
   app.appendChild(r);
   $id('reset').onclick = () => {
     $id('reset').outerHTML = '<span>Are you sure? This clears every best score. <button class="linkbtn" id="yes">Yes, reset</button> <button class="linkbtn" id="no">No</button></span>';
-    $id('yes').onclick = () => { store = { best: {} }; save(); try { localStorage.removeItem('ch6-security-game'); } catch (e) {} map(); };
+    $id('yes').onclick = () => { store = { best: {} }; try { localStorage.removeItem(W.key); W.legacyKeys.forEach(k => localStorage.removeItem(k)); } catch (e) {} map(); };
     $id('no').onclick = map;
   };
 }
@@ -573,7 +591,7 @@ function brief(L) {
 
 function start(L) {
   const qs = L.qs().map(q => (q.type === 'mc' && !q.noShuffle) ? shuffleMC(q) : q);
-  state = { L, qs, i: 0, score: 0, boss: isBoss(L), max: MAXES[L.id], lamps: qs.map(() => '') };
+  state = { L, qs, i: 0, score: 0, boss: isBoss(L), max: MAXES[L.id], lamps: qs.map(() => ''), prevBest: store.best[L.id] };
   show();
 }
 function shuffleMC(q) { const idx = shuffle(q.opts.map((_, i) => i)); return { ...q, opts: idx.map(i => q.opts[i]), a: idx.indexOf(q.a) }; }
@@ -586,7 +604,7 @@ function show() {
   const q = qs[i]; state.tries = 0; state.done = false;
   app.appendChild(el(`<div class="qtop"><span class="where">${ROOMS[L.id].name} · ${state.boss ? 'Question' : 'Artefact'} ${i + 1} of ${qs.length}</span>${lampsHTML()}</div>`));
   const card = el(`<section class="panel qcard" data-type="${q.type}"></section>`);
-  const label = state.boss ? 'Past-paper question' : 'Cambridge-style question (not a past paper)' + (q.mark ? ' · Which answer earns the mark?' : '');
+  const label = 'Exam-style question' + (!state.boss && q.mark ? ' · Which answer earns the mark?' : '');
   card.appendChild(el(`<div class="qmeta"><span class="label">${label}</span><span class="pts">${state.boss ? q.marks + (q.marks === 1 ? ' mark' : ' marks') : '2 points first try · 1 point second try'}</span></div>`));
   if (q.stem) card.appendChild(el(`<div class="stem">${fmt(q.stem)}</div>`));
   const body = el('<div></div>'); card.appendChild(body);
@@ -602,6 +620,7 @@ function say(card, html) { fbBox(card).innerHTML = html; }
 function lockInputs(card) { card.querySelectorAll('select, input, textarea, button.opt, table.grid button').forEach(e => e.disabled = true); card.querySelectorAll('button.check').forEach(b => b.remove()); }
 function closeQ(card, q, gained, lamp, stampHTML) {
   state.done = true; state.score += gained; state.lamps[state.i] = lamp;
+  record(state.L.id, state.score); // save as soon as the score changes
   lockInputs(card);
   let h = stampHTML;
   if (q.exp) h += `<div class="report"><h4>Incident report</h4><p>${fmt(q.exp)}</p></div>`;
@@ -651,7 +670,7 @@ function drawSort(q, body, card) {
   c.querySelector('button').onclick = () => {
     if (rows.some(x => !x.s.value)) return say(card, '<div class="info">Choose an answer for every row first.</div>');
     const right = rows.filter(x => x.s.value === x.it.a).length;
-    if (q.boss) { // past-paper matching: one mark per correct line
+    if (q.boss) { // inspection matching question: one mark per correct line
       showAnswers();
       const lamp = right === q.marks ? 'gold' : right ? 'part' : 'out';
       return closeQ(card, q, right, lamp, `<span class="stamp ${right === q.marks ? 'good' : right ? 'mid' : 'bad'}">Inspector’s mark: ${right} / ${q.marks}</span>`);
@@ -721,11 +740,11 @@ function drawSelf(q, body, card) {
   body.appendChild(el(`<p class="qtext">${fmt(q.q)} <b>[${q.marks}]</b></p>`));
   const ta = el('<textarea aria-label="Your answer" placeholder="Write your answer here, as you would in the exam."></textarea>');
   body.appendChild(ta);
-  const c = checkBtn('Show the inspector’s mark scheme'); body.appendChild(c);
+  const c = checkBtn('Show the inspector’s mark points'); body.appendChild(c);
   c.querySelector('button').onclick = () => {
-    if (ta.value.trim().length < 3) return say(card, '<div class="info">Write your answer first, then open the mark scheme.</div>');
+    if (ta.value.trim().length < 3) return say(card, '<div class="info">Write your answer first, then open the mark points.</div>');
     ta.readOnly = true; c.remove(); say(card, '');
-    const box = el(`<div class="report points"><h4>Inspector’s mark scheme</h4><p>One mark for each point your answer makes (up to ${q.marks}). Select a point only if your answer really says it.</p></div>`);
+    const box = el(`<div class="report points"><h4>Inspector’s mark points</h4><p>One mark for each point your answer makes (up to ${q.marks}). Select a point only if your answer really says it.</p></div>`);
     const cbs = q.points.map(pt => { const l = el(`<label><input type="checkbox"> <span>${fmt(pt)}</span></label>`); box.appendChild(l); return l.querySelector('input'); });
     body.appendChild(box);
     const s = el('<div class="actions"><button class="btn">Record my mark</button></div>'); body.appendChild(s);
@@ -739,8 +758,8 @@ function drawSelf(q, body, card) {
 // ---------- end of a gallery
 function finish() {
   const { L, score, max } = state;
-  const prev = store.best[L.id]; const isNew = prev == null || score > prev;
-  if (isNew) { store.best[L.id] = score; save(); }
+  const prev = state.prevBest; const isNew = prev == null || score > prev;
+  record(L.id, score);
   screen('end');
   const pct = score / max;
   const verdict = state.boss
@@ -775,7 +794,7 @@ var C=window.CSHUB, P='cshub-progress';
 function report(sum){ try{ var all=JSON.parse(localStorage.getItem(P)||'{}')||{}, id=C.course+'/'+C.folder;
   if(sum&&(sum.a>0||sum.s>0)){ sum.t=Date.now(); all[id]=sum; } else delete all[id];
   localStorage.setItem(P,JSON.stringify(all)); }catch(e){} }
-function LEVELS(){ return ALL.map(function(L){ return {id:L.id,max:MAXES[L.id]}; }); }
+function LEVELS(){ return W.levels; }
 
 function store(){ try{ return (JSON.parse(localStorage.getItem(C.key))||{}).best||{}; }catch(e){ return {}; } }
 function summary(){ var b=store(), s=0, a=0, m=0, n=0;
