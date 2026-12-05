@@ -191,11 +191,11 @@ body{background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transpare
 
 </style>
 
-<meta name="description" content="Chapter 1: Deep Space Relay. Free revision and past-paper practice for Cambridge International AS Level Computer Science 9618.">
+<meta name="description" content="Chapter 1: Deep Space Relay. Free revision and exam-style practice for Cambridge International AS Level Computer Science 9618.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Computer Science Revision Hub">
 <meta property="og:title" content="Deep Space Relay – Chapter 1 · Information representation">
-<meta property="og:description" content="Chapter 1: Deep Space Relay. Free revision and past-paper practice for Cambridge International AS Level Computer Science 9618.">
+<meta property="og:description" content="Chapter 1: Deep Space Relay. Free revision and exam-style practice for Cambridge International AS Level Computer Science 9618.">
 <meta property="og:url" content="https://draper1974.github.io/as-cs-revision/ch1-deep-space-relay/">
 <meta property="og:image" content="https://draper1974.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -237,7 +237,7 @@ body{background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transpare
 <script>
 // ---------------- question content (unchanged from the earlier practice game)
 
-// Data Representation practice game: question bank and answer checking (Levels 1–10 + two Boss levels).
+// Data Representation practice game: question bank and answer checking (Levels 1–10 + two Mission Reviews).
 // Answers are computed in code, never typed by hand. Works in the browser and in node (for tests).
 (function (root) {
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -270,7 +270,7 @@ body{background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transpare
   }
 
   // ---- generators: each returns {prompt, type, answer, hint, model, label?} ----
-  const CS = 'Cambridge-style question (not a past paper)';
+  const CS = 'Cambridge-style question';
   const L1 = [
     () => { const n = rnd(130, 255); return { label: CS, prompt: `Convert the denary number ${n} into 8-bit binary.`, type: 'bin', answer: bin(n, 8), hint: 'Use place values 128 64 32 16 8 4 2 1. Write all 8 bits.', model: `${n} = ${bin(n, 8)}` }; },
     () => { const n = rnd(1025, 4095); return { label: CS, prompt: `Convert the 12-bit binary number ${bin(n, 12)} into hexadecimal.`, type: 'hex', answer: hex(n), hint: 'Split into nibbles from the right. Convert each nibble on its own (do not go via denary).', model: `${bin(n, 12)} = ${hex(n)}` }; },
@@ -287,7 +287,7 @@ body{background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transpare
     () => { const n = rnd(1000, 9999); return { label: CS, prompt: `Convert the BCD value ${bcd(n)} into denary.`, type: 'num', answer: n, hint: 'Split into nibbles from the left. Each nibble is one denary digit. BCD is never negative.', model: `${bcd(n)} = ${n}` }; },
     () => { const n = rnd(100, 255); return { label: CS, prompt: `Convert the unsigned binary integer ${bin(n, 8)} into BCD.`, type: 'bin', answer: bcd(n), hint: 'Convert to denary first, then write each denary digit as 4 bits.', model: `${bin(n, 8)} = ${n} = ${bcd(n)}` }; },
     () => { const valid = [bcd(rnd(10, 99)), bcd(rnd(10, 99))]; const bad = ['1010 0011', '0111 1100', '1111 0001']; const opts = [valid[0], pick(bad), valid[1].replace(/^(\d{4})/, '1011')]; const ans = 0; return { label: CS, prompt: 'Which of these could be a BCD value?', type: 'mc', options: opts, answer: ans, hint: 'Every nibble in BCD must be 1001 (9) or less.', model: `${opts[0]} is valid BCD: every nibble is 9 or less.` }; },
-    () => ({ label: CS, prompt: 'Which is the best justification for using BCD in a calculator display?', type: 'mc', options: ['BCD uses fewer bits than binary.', 'The display only needs to show individual digits, and conversion between denary and BCD is straightforward.', 'BCD can store negative numbers.', 'BCD is shorter for people to read than hexadecimal.'], answer: 1, hint: 'Think about what a display shows, digit by digit.', model: 'Visual displays only need to show individual digits; conversion between denary and BCD is straightforward.' }),
+    () => ({ label: CS, prompt: 'Which is the best justification for using BCD in a calculator display?', type: 'mc', options: ['BCD uses fewer bits than binary.', 'A display shows one digit at a time, and each digit converts directly to its own 4-bit group.', 'BCD can store negative numbers.', 'BCD is shorter for people to read than hexadecimal.'], answer: 1, hint: 'Think about what a display shows, digit by digit.', model: 'The display shows separate digits, and each denary digit maps straight onto one 4-bit group, so no full binary conversion is needed.' }),
     () => ({ label: CS, prompt: 'Why is a colour such as #FC238A written in hexadecimal?', type: 'mc', options: ['The computer stores colours in hexadecimal instead of binary.', 'Hexadecimal is a shorter way for people to write the binary, with fewer mistakes.', 'Hexadecimal avoids rounding errors.', 'Hexadecimal uses less memory than binary.'], answer: 1, hint: 'The computer always stores binary. Who is hex for?', model: 'Hexadecimal is a shorthand for binary (one digit per nibble), easier for people to read and write.' }),
   ];
   const L3 = [
@@ -338,7 +338,7 @@ body{background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transpare
     () => { const x = 3 * rnd(10, 400); return { label: CS, prompt: `A bitmap image file is ${x} kB. The colour depth is reduced from 24 bits to 8 bits. Estimate the new file size in kB.`, type: 'num', answer: x / 3, hint: 'Each pixel now uses 8 bits instead of 24: a third of the data.', model: `${x} ÷ 3 = ${x / 3} kB` }; },
     () => { const x = rnd(2, 40); const up = Math.random() < 0.5; return { label: CS, prompt: `A bitmap image file is ${up ? x : 4 * x} MB. The width and the height (in pixels) are both ${up ? 'doubled' : 'halved'}. Estimate the new file size in MB.`, type: 'num', answer: up ? 4 * x : x, hint: 'Doubling (or halving) both the width and the height multiplies (or divides) the number of pixels by 4.', model: up ? `${x} × 4 = ${4 * x} MB` : `${4 * x} ÷ 4 = ${x} MB` }; },
     () => ({ label: CS, prompt: 'The image resolution of a bitmap image is decreased. What happens?', type: 'mc', options: ['Fewer pixels: less detail and a smaller file size', 'Fewer colours: the same detail and a smaller file size', 'More pixels: more detail and a bigger file size', 'No change to the image, but a smaller file size'], answer: 0, hint: 'Resolution is about the number of pixels.', model: 'There are fewer pixels, so less detail can be shown (more pixelated) and there is less data to store.' }),
-    () => ({ label: CS, prompt: 'What is a drawing list in a vector graphic?', type: 'mc', options: ['All the shapes that the software can draw', 'All the drawing objects in the image, with the commands / properties needed to draw each one', 'A list of the colours of every pixel', 'The file header of the image'], answer: 1, hint: 'Not the library of all possible shapes: only the objects in this image.', model: 'All the drawing objects in the image // stores the commands required to draw each object.' }),
+    () => ({ label: CS, prompt: 'What is a drawing list in a vector graphic?', type: 'mc', options: ['All the shapes that the software can draw', 'All the drawing objects in the image, with the commands / properties needed to draw each one', 'A list of the colours of every pixel', 'The file header of the image'], answer: 1, hint: 'Not the library of all possible shapes: only the objects in this image.', model: 'The drawing list holds every drawing object in this image, with the commands and properties needed to draw each one.' }),
     () => ({ label: CS, prompt: 'What is a property of a drawing object?', type: 'mc', options: ['A single pixel of the image', 'One characteristic of a drawing object, e.g. its line colour or fill colour', 'The number of bits used for each colour', 'The list of all objects in the image'], answer: 1, hint: 'A property describes one feature of one object.', model: 'A property defines one characteristic of a drawing object, e.g. line colour, fill colour, radius, coordinates.' }),
     () => { const S = [['a company logo that will be printed on pens and on billboards', 1, 'it can be resized without losing quality (no pixelation)'], ['a photograph of a sunset taken with a digital camera', 0, 'a camera records each pixel; photos have too much varied detail to describe as shapes'], ['a simple diagram of a network made from boxes and lines', 1, 'it is made of simple shapes and can be scaled and edited'], ['a scanned page from a hand-written notebook', 0, 'a scanner records pixels']]; const s = pick(S); return { label: CS, prompt: `Which type of image is more suitable for ${s[0]}?`, type: 'mc', options: ['Bitmap image', 'Vector graphic'], answer: s[1], hint: 'Is it a photo / scan of real-world detail, or simple shapes that may be resized?', model: `${s[1] ? 'Vector graphic' : 'Bitmap image'}: ${s[2]}.` }; },
     () => ({ label: CS, prompt: 'Why does a vector graphic not pixelate when it is enlarged?', type: 'mc', options: ['It has a higher colour depth.', 'Each object is redrawn from its properties at the new size.', 'It is always compressed.', 'It stores more pixels than a bitmap.'], answer: 1, hint: 'A vector graphic stores instructions, not pixels.', model: 'The objects are stored as properties / commands, so they are recalculated and redrawn at the new size.' }),
@@ -369,75 +369,76 @@ body{background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transpare
     () => { const s = randRow(['W', 'B', 'R'], rnd(12, 20)); return { label: CS, prompt: `Each colour and each count is stored in 1 byte. How many bytes are needed for this row after RLE? ${s.split('').join(' ')}`, type: 'num', answer: 2 * runs(s).length, hint: 'Count the runs; each run takes 2 bytes.', model: `${enc(s)}: ${runs(s).length} runs × 2 = ${2 * runs(s).length} bytes (${s.length} bytes before)` }; },
     () => { const s = randRow(['A', 'B', 'C', 'D'], rnd(10, 16)); return { label: CS, prompt: `Encode the text ${s} using RLE (count then character, e.g. 3A2B).`, type: 'txt', answer: enc(s), hint: 'Underline each run of the same character, then count it.', model: `${s} = ${enc(s)}` }; },
     () => ({ label: CS, prompt: 'Why might RLE not reduce the file size of a photograph?', type: 'mc', options: ['RLE is a lossy method.', 'There are few runs of consecutive pixels of the same colour, so each colour needs its own count.', 'Photographs cannot be stored as binary.', 'RLE only works on sound files.'], answer: 1, hint: 'What does RLE need to save space?', model: 'A photo has few runs of the same colour, so every colour is stored with a count (often 1), which can add data.' }),
-    () => ({ label: CS, prompt: 'How does run-length encoding compress a text file?', type: 'mc', options: ['It removes characters that are not needed.', 'Repeated sequences of the same character are replaced by one copy of the character and a count.', 'Each character is stored in fewer bits.', 'It replaces every word with a number.'], answer: 1, hint: 'Text: characters, not pixels.', model: 'Repeated sequences of the same character are replaced by a single copy of the character and the number of times it repeats.' }),
+    () => ({ label: CS, prompt: 'How does run-length encoding compress a text file?', type: 'mc', options: ['It removes characters that are not needed.', 'Each run of the same character is stored as that character once, plus how many times it repeats.', 'Each character is stored in fewer bits.', 'It replaces every word with a number.'], answer: 1, hint: 'Text: characters, not pixels.', model: 'Each run of a repeated character is written once, with a count of how many times it appears in a row.' }),
     () => ({ label: CS, prompt: 'How can a vector graphic be compressed without losing data?', type: 'mc', options: ['Reduce its colour depth', 'Compress its drawing list as text, e.g. with RLE', 'Reduce its sampling rate', 'Remove some drawing objects'], answer: 1, hint: 'A vector graphic is stored as a text drawing list.', model: 'The drawing list is stored as text, so a lossless text method can compress it.' }),
   ];
-  // ---- Boss: unused past-paper parts on 1.1 (L1–L4 content) ----
-  const PP = (ref, prompt, type, answer, hint, model, options) => () => ({ label: 'Past paper: ' + ref, prompt, type, answer, hint, model, options, tol: type === 'dec' ? 0.005 : undefined });
+  // ---- Mission Reviews: original exam-style questions (Lessons 1–4 and 5–10) ----
+  // EX(marks, prompt, type, answer, hint, model, options): marks are shown in bold after the question.
+  const EX = (marks, prompt, type, answer, hint, model, options) => () => ({ label: 'Exam-style question', marks, prompt, type, answer, hint, model, options, tol: type === 'dec' ? 0.005 : undefined });
   const BOSS = [
-    PP('9618/11 Oct/Nov 2021, Question 1(c) [1]', 'Convert the hexadecimal value F0 into denary.', 'num', 0xF0, 'F = 15, in the 16s column.', '240'),
-    PP('9618/11 May/June 2023, Question 3(d)(iii) [1]', 'Convert the positive binary integer 11110010 into hexadecimal.', 'hex', hex(0b11110010), 'Convert each nibble directly to hex (not to denary).', 'F2'),
-    PP('9618/12 May/June 2022, Question 3(c) [1]', 'Convert the following positive binary integer into hexadecimal: 0111 1110', 'hex', hex(0b01111110), 'One hex digit per nibble.', '7E'),
-    PP('9618/13 Oct/Nov 2022, Question 9(a)(ii) [1]', 'Convert the unsigned binary value 10010011 into denary.', 'num', 0b10010011, 'Add the place values where there is a 1.', '147'),
-    PP('9618/12 Oct/Nov 2023, Question 3(b)(iii) [1]', 'Convert the unsigned binary integer 000111010110 into denary.', 'num', 0b000111010110, '12-bit place values start at 2048.', '470'),
-    PP('9618/11 Oct/Nov 2025, Question 1(a)(i) [1]', 'Convert the binary number 101100111010 into hexadecimal.', 'hex', hex(0b101100111010), 'Convert directly, a nibble at a time.', 'B3A'),
-    PP('9618/13 Oct/Nov 2025, Question 2(d) [1]', 'Convert the following positive binary integer into hexadecimal: 1110001100111011', 'hex', hex(0b1110001100111011), 'Four nibbles, four hex digits.', 'E33B'),
-    PP('9618/12 May/June 2023, Question 4(a) [1]', 'State the number of unique binary values that can be represented in 16 bits.', 'num', 2 ** 16, 'n bits give 2ⁿ values.', '2¹⁶ = 65536'),
-    PP('9618/13 May/June 2024, Question 1(b) [1]', 'Convert the denary number 241 to hexadecimal.', 'hex', hex(241), 'Divide by 16, or go via binary.', 'F1'),
-    PP('9618/11 May/June 2023, Question 3(d)(i) [1]', 'Which statement gives the difference between a kibibyte and a kilobyte?', 'mc', 1, 'Give values or the type of prefix.', 'A kibibyte is 1024 bytes and a kilobyte is 1000 bytes // kibibyte is a binary prefix, kilobyte is a denary prefix.', ['A kibibyte is bigger than a kilobyte.', 'A kibibyte is 1024 bytes and a kilobyte is 1000 bytes.', 'A kibibyte is 1000 bytes and a kilobyte is 1024 bytes.', 'A kilobyte is 1000 bits.']),
-    PP('9618/12 May/June 2024, Question 7(a) [1]', 'Identify the largest file size.', 'mc', 0, 'Convert each to bytes. KiB and MiB use 1024; kB and MB use 1000.', '3300 kibibytes (3 379 200 bytes)', ['3300 kibibytes', '0.3 megabytes', '3 mebibytes', '3300 kilobytes']),
-    PP('9618/11 May/June 2023, Question 3(d)(ii) [1]', 'Convert the denary number 964 into Binary Coded Decimal (BCD).', 'bin', bcd(964), 'BCD, not unsigned binary: one nibble per digit.', '1001 0110 0100'),
-    PP('9618/12 Oct/Nov 2023, Question 3(b)(ii) [1]', 'Convert the Binary Coded Decimal (BCD) 100001100101 into denary.', 'num', 865, 'Read it as BCD, not as binary: it is not negative.', '865'),
-    PP('9618/12 Oct/Nov 2021, Question 4(b) [1]', 'The register value 11001101 is a two\'s complement binary integer. Convert it into denary.', 'num', fromTc('11001101'), 'The MSB is worth −128.', '−51'),
-    PP('9618/12 Oct/Nov 2022, Question 2(a)(i) [1]', 'Convert the two\'s complement binary integer 10010110 into denary.', 'num', fromTc('10010110'), 'Not 150: that is unsigned. Do not forget the minus sign.', '−106'),
-    PP('9618/11 Oct/Nov 2024, Question 1(b)(ii) [1]', 'Convert the two\'s complement binary number 100110010111 into denary.', 'num', fromTc('100110010111'), 'In 12 bits the MSB is worth −2048. Keep the minus sign.', '−1641'),
-    PP('9618/11 May/June 2026, Question 1(b) [1]', 'Convert the 8-bit two\'s complement binary integer 01101011 into denary.', 'num', fromTc('01101011'), 'Look at the MSB before you decide it is negative.', '107'),
-    PP('9618/11 May/June 2023, Question 3(d)(iv) [1 of 2]', 'Give the smallest two\'s complement binary number that can be represented using 8 bits.', 'bin', '10000000', 'The answer must be binary, not denary.', '1000 0000'),
-    PP('9618/11 May/June 2022, Question 1(d) [1]', 'Add the following unsigned binary integers: 01010000 + 00111110', 'bin', bin(0b01010000 + 0b00111110, 8), 'Write the carries. Answer in binary.', '1000 1110'),
-    PP('9618/12 Oct/Nov 2022, Question 2(b) [1]', 'Perform the following binary addition: 10001100 + 01000110', 'bin', bin(0b10001100 + 0b01000110, 8), 'Right to left, with carries.', '1101 0010'),
-    PP('9618/11 May/June 2023, Question 3(d)(v) [2]', 'Add the following two binary integers using binary addition: 10110000 + 00011011', 'bin', bin(0b10110000 + 0b00011011, 8), 'Make your working (carries) obvious on paper.', '1100 1011'),
-    PP('9618/11 Oct/Nov 2021, Question 1(b)(i) [2]', 'Perform the following binary addition: 10101010 + 00110111', 'bin', bin(0b10101010 + 0b00110111, 8), 'Several carries in a row: 1 + 1 + 1 = 11.', '1110 0001'),
-    PP('9618/12 Oct/Nov 2025, Question 7(a) [1]', 'The following binary addition is performed using 8-bit registers. Complete the calculation: 10000111 + 00111001', 'bin', bin(0b10000111 + 0b00111001, 8), 'Check whether a 1 is carried out of the MSB.', '1100 0000'),
-    PP('9618/13 May/June 2025, Question 7(b) [1]', 'Complete the following binary addition. Include any overflow bit(s): 11110101 + 10110001', 'bin', '1' + pad((0b11110101 + 0b10110001) & 255, 8), 'The answer has 9 bits: write the overflow bit, e.g. (1).', '(1) 1010 0110'),
-    PP('9618/11 Oct/Nov 2021, Question 1(b)(ii) [1]', 'State how an overflow can occur when adding two binary integers.', 'mc', 2, 'The answer must mention the number of bits.', 'The result is a larger number than can be stored in the given number of bits.', ['The two numbers are both negative.', 'A carry is made in the last column on the right.', 'The result is a larger number than can be stored in the given number of bits.', 'The result is a negative number.']),
-    PP('9618/13 May/June 2024, Question 1(c) [1]', 'State what is meant by an overflow in binary addition.', 'mc', 0, '"Too big" is not enough: compare with the number of bits.', 'The answer is too long to be represented in the same number of bits as the binary numbers being added.', ['The answer is too long to be represented in the same number of bits as the binary numbers being added.', 'The answer is too big.', 'The answer has a 1 in the MSB.', 'The numbers being added are too long.']),
-    PP('9618/11 Oct/Nov 2024, Question 1(d) [1]', 'State one reason why binary addition and subtraction can result in overflow.', 'mc', 3, 'The examiner report: "too big to be stored" is insufficient.', 'The answer cannot be represented in the number of bits available // larger than the maximum positive number // smaller than the most negative number that can be stored in the register.', ['The answer is too big to be stored.', 'Binary has no minus sign.', 'The computer converts the numbers to denary.', 'The answer is smaller than the most negative number that can be stored in the register.']),
+    EX('1', 'A status register holds the hexadecimal value D8. Convert this value into denary.', 'num', 0xD8, 'D stands for 13, and it is in the 16s column.', 'D8 = 13 × 16 + 8 = 216'),
+    EX('1', 'A sensor sends the positive binary integer 10101101. Convert it into hexadecimal.', 'hex', hex(0b10101101), 'Split it into two nibbles and convert each one straight to a hex digit.', '1010 = A and 1101 = D, so AD'),
+    EX('1', 'A memory location contains the positive binary integer 0101 1011. Write this value in hexadecimal.', 'hex', hex(0b01011011), 'One hex digit for each nibble.', '0101 = 5 and 1011 = B, so 5B'),
+    EX('1', 'A byte stores the unsigned binary value 11000110. Convert it into denary.', 'num', 0b11000110, 'Add the place values wherever there is a 1.', '128 + 64 + 4 + 2 = 198'),
+    EX('1', 'A 12-bit register holds the unsigned binary integer 001010011011. Convert it into denary.', 'num', 0b001010011011, 'In 12 bits the place values start at 2048.', '512 + 128 + 16 + 8 + 2 + 1 = 667'),
+    EX('1', 'Convert the 12-bit binary number 110101101001 into hexadecimal.', 'hex', hex(0b110101101001), 'Three nibbles give three hex digits. Convert each nibble on its own.', '1101 = D, 0110 = 6, 1001 = 9, so D69'),
+    EX('1', 'A memory address is stored as the 16-bit binary value 1010011100011100. Give the address in hexadecimal.', 'hex', hex(0b1010011100011100), 'Four nibbles give four hex digits.', '1010 = A, 0111 = 7, 0001 = 1, 1100 = C, so A71C'),
+    EX('1', 'State how many different binary patterns can be made using 12 bits.', 'num', 2 ** 12, 'Each extra bit doubles the number of patterns.', '2¹² = 4096'),
+    EX('1', 'Convert the denary number 189 into hexadecimal.', 'hex', hex(189), 'Find how many 16s fit into the number, then the remainder. Or go via binary.', '189 = 11 × 16 + 13, so B and D: BD'),
+    EX('1', 'Which statement correctly compares a mebibyte and a megabyte?', 'mc', 0, 'Saying one is bigger is not enough: give the number of bytes, or say which prefix is binary and which is decimal.', 'A mebibyte is 1 048 576 (1024 × 1024) bytes and a megabyte is 1 000 000 bytes // mebi is a binary prefix and mega is a decimal prefix.', ['A mebibyte is 1 048 576 bytes and a megabyte is 1 000 000 bytes.', 'A mebibyte is 1 000 000 bytes and a megabyte is 1 048 576 bytes.', 'A mebibyte is bigger than a megabyte.', 'A megabyte is 1 000 000 bits.']),
+    EX('1', 'Identify the smallest file size.', 'mc', 0, 'Change each size into bytes. KiB and MiB use 1024; kB and MB use 1000.', '1500 KiB = 1 536 000 bytes. (1.55 MB = 1 550 000; 1.5 MiB = 1 572 864; 1600 kB = 1 600 000.)', ['1500 KiB', '1.55 MB', '1.5 MiB', '1600 kB']),
+    EX('1', 'Convert the denary number 708 into Binary Coded Decimal (BCD).', 'bin', bcd(708), 'BCD, not unsigned binary: one 4-bit group for each denary digit, including the 0.', '7 = 0111, 0 = 0000, 8 = 1000, so 0111 0000 1000'),
+    EX('1', 'A digital clock stores the value 010110010011 in Binary Coded Decimal (BCD). Convert this value into denary.', 'num', 593, 'Read it as BCD: split it into groups of four from the left, one denary digit per group.', '0101 = 5, 1001 = 9, 0011 = 3, so 593'),
+    EX('1', 'A temperature sensor stores the 8-bit two\'s complement integer 10110110. Convert it into denary.', 'num', fromTc('10110110'), 'The MSB is worth −128. Keep the minus sign.', '−128 + 32 + 16 + 4 + 2 = −74'),
+    EX('1', 'Convert the 8-bit two\'s complement integer 11101001 into denary.', 'num', fromTc('11101001'), 'Not 233: that would be unsigned. The MSB is worth −128.', '−128 + 64 + 32 + 8 + 1 = −23'),
+    EX('1', 'Convert the 12-bit two\'s complement integer 101101001110 into denary.', 'num', fromTc('101101001110'), 'In 12 bits the MSB is worth −2048. Keep the minus sign.', '−2048 + 512 + 256 + 64 + 8 + 4 + 2 = −1202'),
+    EX('1', 'An 8-bit two\'s complement register holds 01011101. Convert it into denary.', 'num', fromTc('01011101'), 'Check the MSB before you decide the number is negative.', 'The MSB is 0, so it is positive: 64 + 16 + 8 + 4 + 1 = 93'),
+    EX('1', 'Give the largest positive integer that can be stored in 10-bit two\'s complement. Give your answer in binary.', 'bin', '0' + '1'.repeat(9), 'The answer must be in binary. The largest value is a 0 followed by all 1s.', '01 1111 1111 (= 511)'),
+    EX('1', 'Add the unsigned binary integers 00101101 and 01000111. Give your answer in binary.', 'bin', bin(0b00101101 + 0b01000111, 8), 'Work from right to left and write the carries. Give the answer in binary.', '0111 0100'),
+    EX('1', 'Perform the binary addition 10010011 + 00110101.', 'bin', bin(0b10010011 + 0b00110101, 8), 'Right to left, with the carries written under the next column.', '1100 1000'),
+    EX('2', 'Add the two unsigned binary integers 10011010 and 01001101 using binary addition. Show your working.', 'bin', bin(0b10011010 + 0b01001101, 8), 'Make the carries clear in your working on paper; type the 8-bit answer here.', '1110 0111. Mark points: correct carries shown [1]; correct answer [1].'),
+    EX('2', 'Perform the binary addition 01101111 + 00111011. Show your working.', 'bin', bin(0b01101111 + 0b00111011, 8), 'There are several carries in a row: 1 + 1 + 1 = 11 (write 1, carry 1).', '1010 1010. Mark points: correct carries shown [1]; correct answer [1].'),
+    EX('1', 'Two values are added in an 8-bit register. Complete the addition: 01101011 + 01010110', 'bin', bin(0b01101011 + 0b01010110, 8), 'Check whether a 1 is carried out of the MSB.', '1100 0001 (no bit is carried out, so the result fits)'),
+    EX('1', 'Complete the binary addition 11011010 + 10100111. Include any overflow bit.', 'bin', '1' + pad((0b11011010 + 0b10100111) & 255, 8), 'The answer has 9 bits: show the overflow bit, e.g. (1).', '(1) 1000 0001'),
+    EX('1', 'A program adds two 8-bit unsigned integers. State how an overflow could occur.', 'mc', 2, 'Your answer must link the result to the number of bits.', 'The sum is greater than the largest value that can be stored in 8 bits (255).', ['Both numbers are odd.', 'A carry moves into the second column.', 'The sum is greater than the largest value that can be stored in 8 bits.', 'The sum has a 0 as its MSB.']),
+    EX('1', 'State what is meant by the term overflow when two binary integers are added.', 'mc', 0, '"The number is too big" is not enough: compare the result with the bits available.', 'The result needs more bits than are available to store it.', ['The result needs more bits than are available to store it.', 'The result is a very large number.', 'The result starts with a 1.', 'One of the numbers being added is negative.']),
+    EX('1', 'A subtraction is carried out in 8-bit two\'s complement. State one reason why the result could overflow.', 'mc', 0, '"Too big to be stored" is not enough: name the limit for the number of bits.', 'The result is smaller than −128, the most negative value 8 bits can hold // larger than +127 // cannot be represented in 8 bits.', ['The result is smaller than −128, the most negative value that 8 bits can store.', 'The result is too big to be stored.', 'Subtraction always produces a carry.', 'Two\'s complement cannot store negative numbers.']),
   ];
   const BOSS2 = [
-    PP('9618/13 May/June 2024, Question 1(d)(i) [1]', 'Identify the number of bits each of the character sets allocates to each character: ASCII, extended ASCII, Unicode.', 'mc', 2, 'ASCII is 7 bits, not 8.', 'ASCII 7; extended ASCII 8; Unicode 16 / 32 (up to 32)', ['ASCII 8; extended ASCII 16; Unicode 32', 'ASCII 7; extended ASCII 7; Unicode 8', 'ASCII 7; extended ASCII 8; Unicode 16 / 32', 'ASCII 8; extended ASCII 8; Unicode 16']),
-    PP('9618/13 May/June 2022, Question 1(a)(i) [2]', 'Describe what is meant by a character set.', 'mc', 0, 'Two points: all the characters, and a unique code for each.', 'All of the characters / symbols that the computer can use / represent; each character has a unique number / binary number.', ['All the characters / symbols the computer can represent, each with a unique binary number', 'The font used to display text on the screen', 'The keys on a keyboard', 'A list of the words in a dictionary']),
-    PP('9618/11 May/June 2025, Question 3(b)(ii) [1]', 'The Unicode character \'❮\' has the binary value 0010 0111 0110 1110. Convert the binary value into denary.', 'num', 0b0010011101101110, '16-bit place values: start at 32768.', '10094'),
-    PP('9618/11 May/June 2025, Question 3(b)(iii) [1]', 'The Unicode character \'⅀\' has the hexadecimal value 2140. Convert the hexadecimal code into denary.', 'num', 0x2140, 'Hex place values 4096, 256, 16, 1.', '8512'),
-    PP('9618/12 May/June 2026, Question 1(a) [1]', 'Identify the correct definition of a pixel in a bitmap image.', 'mc', 3, 'A pixel is an element, not a colour or a code.', 'The smallest element of an image that can be one colour.', ['a colour in an image', 'a row of consecutive identical colours in an image', 'the binary code for one colour in an image', 'the smallest element of an image that can be one colour']),
-    PP('9618/13 Oct/Nov 2024, Question 6(b)(i) [1]', 'The colour of each pixel in a bitmapped image is represented by 8 bits. State the largest number of different colours that can be represented by 8 bits.', 'num', 256, 'n bits give 2ⁿ colours.', '256 // 2⁸'),
-    PP('9618/13 Oct/Nov 2024, Question 6(b)(ii) [1]', 'State one drawback of increasing the number of bits that represents each pixel in the bitmap image.', 'mc', 1, 'More bits per pixel means …', 'Increased file size.', ['Fewer colours can be shown', 'Increased file size', 'The image becomes pixelated', 'The image resolution decreases']),
-    PP('9618/13 May/June 2024, Question 2(a) [2]', 'The photograph has a resolution of 4000 pixels wide by 3000 pixels high. The bit depth is 4 bytes. Calculate an estimate for the file size of the photograph in megabytes.', 'num', 4000 * 3000 * 4 / 1e6, 'The bit depth is in BYTES here: do not divide by 8.', '4000 × 3000 × 4 = 48 000 000 bytes = 48 MB'),
-    PP('9618/13 May/June 2025, Question 1(a)(i) [2]', 'The digital camera creates an image with a resolution of 2 million pixels and uses a bit depth of 16 bits. Calculate the file size of the image in megabytes (MB).', 'num', 2e6 * 16 / 8 / 1e6, 'Bits ÷ 8 for bytes, then ÷ 1 000 000.', '2 000 000 × 16 ÷ (8 × 1000 × 1000) = 4 MB'),
-    PP('9618/12 Oct/Nov 2023, Question 6(c) [2]', 'A bitmap image has a resolution of 2048 pixels wide and 1024 pixels high. The image has a bit depth of 10 bits per pixel. Estimate the file size of the bitmap image in mebibytes.', 'dec', 2048 * 1024 * 10 / 8 / 1048576, 'Divide by 8 for bytes (the most common error was 20).', '(2048 × 1024 × 10) ÷ (8 × 1024 × 1024) = 2.5 MiB'),
-    PP('9618/11 Oct/Nov 2025, Question 7(d)(i) [2]', 'The image has a maximum of 256 colours and measures 512 pixels wide by 2048 pixels high. Calculate an estimate of the file size of the bitmap in kibibytes.', 'num', 512 * 2048 * 8 / 8 / 1024, '256 colours need 8 bits per pixel.', '(512 × 2048 × 8) ÷ (8 × 1024) = 1024 KiB'),
-    PP('9618/13 May/June 2024, Question 2(c) [2]', 'Identify two elements of a bitmap image that can be changed to reduce its file size.', 'mc', 0, 'Both elements are used in the file-size calculation.', 'Colour / bit depth; image resolution.', ['Colour depth and image resolution', 'Screen resolution and file header', 'Drawing list and properties', 'Sampling rate and sampling resolution']),
-    PP('9618/12 May/June 2026, Question 1(d)(i) [1]', 'The bitmap image uses three colours: R (red), W (white) and B (blue). Identify the smallest bit depth that can be used for the image.', 'num', 2, '2 bits give 4 colours.', 'Two // 2'),
-    PP('9618/13 Oct/Nov 2023, Question 1(a) [1]', 'State what is meant by analogue data.', 'mc', 2, 'Analogue: continuous.', 'Data values that are continuously changing // can be any value.', ['Data stored in binary', 'Data with only two values', 'Data values that are continuously changing // can be any value', 'Data that has been sampled']),
-    PP('9618/11 Oct/Nov 2022, Question 1(d)(i) [1]', 'State what is meant by sampling rate.', 'mc', 0, 'Rate = per unit of time.', 'The number of samples taken per unit time / per second.', ['The number of samples taken per second', 'The number of bits per sample', 'The length of the recording', 'The difference between the real and stored amplitude']),
-    PP('9618/13 May/June 2026, Question 3(a) [1]', 'The sound is recorded with a sampling resolution of 2 bytes. State what is meant by a sampling resolution of 2 bytes.', 'mc', 1, '2 bytes = 16 bits.', 'Each sample is stored as a 16-bit binary number // there are 2¹⁶ / 65 536 different amplitudes that can be recorded.', ['2 samples are taken every second', 'Each sample is stored as a 16-bit binary number', 'Each sample is stored in 2 bits', 'The file is 2 bytes long']),
-    PP('9618/11 Oct/Nov 2021, Question 7(b)(i) [2]', 'Bobby compresses the sound file before emailing it. Explain the reasons why Bobby compresses the sound file.', 'mc', 3, 'Reasons for this scenario: size, transfer time, attachment limits.', 'Reduces the file size; faster to transmit / download; original file may be too large for email storage / attachment.', ['To improve the sound quality', 'To change the sampling rate', 'To convert the file to text', 'To reduce the file size, so it takes less time to send and fits the attachment limit']),
-    PP('9618/12 Oct/Nov 2022, Question 8(c)(ii) [2]', 'RLE is an example of lossless compression. Explain why lossless compression is more appropriate than lossy compression for a text file.', 'mc', 0, 'What happens to text if data is lost?', 'All the data is required // no data can be lost … otherwise the text file will be corrupted / not make sense.', ['No data can be lost, otherwise the text file would be corrupted / not make sense', 'Lossless gives a smaller file than lossy', 'Text files are always small', 'Lossy compression only works on sound']),
-    PP('9618/12 Oct/Nov 2024, Question 7(a)(iii) [1]', 'Identify one lossless method of compressing an image.', 'mc', 2, 'Lossless: nothing removed.', 'Run-length encoding (RLE).', ['Reduce the colour depth', 'Reduce the image resolution', 'Run-length encoding (RLE)', 'Remove sounds outside human hearing']),
-    PP('9618/11 Oct/Nov 2022, Question 7(c) [3]', 'An Operating System may include a utility program to compress text files. Describe one appropriate method of compressing a text file.', 'mc', 1, 'A text file needs lossless compression.', 'Lossless compression: run-length encoding; repeated sequences of characters are replaced by a single copy of the character and a counter of the number of characters.', ['Lossy compression: remove some of the characters', 'Run-length encoding: repeated sequences of characters are replaced by a single copy of the character and a count', 'Reduce the number of bits per pixel', 'Reduce the sampling rate']),
+    EX('1', 'A text editor can save a file using ASCII, extended ASCII or Unicode. Identify the number of bits each uses to store one character.', 'mc', 0, 'Standard ASCII uses 7 bits, not 8.', 'ASCII 7 bits; extended ASCII 8 bits; Unicode 8, 16 or 32 bits (up to 32).', ['ASCII 7; extended ASCII 8; Unicode up to 32', 'ASCII 8; extended ASCII 16; Unicode 32', 'ASCII 7; extended ASCII 7; Unicode 16', 'ASCII 8; extended ASCII 8; Unicode 8']),
+    EX('2', 'A web browser displays text in many languages. Describe what is meant by the character set it uses.', 'mc', 0, 'Two ideas: every character that can be shown, and a code for each one.', 'Mark points: all the characters / symbols that the computer can represent [1]; each character has its own unique binary code [1].', ['Every character the computer can represent, each given its own unique binary code', 'The style and size of the letters shown on the screen', 'The order of the keys on a keyboard', 'A list of words used to check spelling']),
+    EX('1', 'The Unicode character \'Ω\' has the code 0000001110101001 in binary. Convert this code into denary.', 'num', 0b0000001110101001, 'In 16 bits the place values start at 32768. Only the lower bits are set here.', '512 + 256 + 128 + 32 + 8 + 1 = 937'),
+    EX('1', 'The Unicode character \'€\' has the hexadecimal code 20AC. Convert this code into denary.', 'num', 0x20AC, 'Hex place values are 4096, 256, 16 and 1.', '2 × 4096 + 0 × 256 + 10 × 16 + 12 = 8364'),
+    EX('1', 'Identify the best description of a pixel.', 'mc', 0, 'A pixel is a part of the image, not a colour or a code.', 'The smallest addressable part of a bitmap image, which is one colour.', ['The smallest addressable part of a bitmap image, which has one colour', 'The number of colours in a bitmap image', 'A line of pixels that are all the same colour', 'The number of bits used to store one colour']),
+    EX('1', 'A bitmap image uses a colour depth of 6 bits. State the largest number of different colours the image can contain.', 'num', 2 ** 6, 'n bits give 2ⁿ colours.', '2⁶ = 64'),
+    EX('1', 'A photographer increases the colour depth of a bitmap image from 16 bits to 24 bits. State one drawback of this change.', 'mc', 0, 'Each pixel now needs more bits.', 'The file size increases (more bits are stored for every pixel).', ['The file size increases.', 'Fewer colours can be shown.', 'The image has fewer pixels.', 'The image resolution decreases.']),
+    EX('2', 'A camera takes photographs 5000 pixels wide by 2000 pixels high. Each pixel is stored using 3 bytes. Calculate an estimate of the file size in megabytes.', 'num', 5000 * 2000 * 3 / 1e6, 'The colour depth is given in bytes here, so do not divide by 8.', 'Mark points: 5000 × 2000 × 3 = 30 000 000 bytes [1]; ÷ 1 000 000 = 30 MB [1].'),
+    EX('2', 'A scanner creates images of 3 million pixels with a colour depth of 24 bits. Calculate the file size of one image in megabytes (MB).', 'num', 3e6 * 24 / 8 / 1e6, 'Divide the bits by 8 for bytes, then by 1 000 000 for MB.', 'Mark points: 3 000 000 × 24 ÷ 8 = 9 000 000 bytes [1]; = 9 MB [1].'),
+    EX('2', 'A bitmap image is 1024 pixels wide and 1024 pixels high, with a colour depth of 12 bits. Estimate the file size in mebibytes.', 'dec', 1024 * 1024 * 12 / 8 / 1048576, 'Divide by 8 for bytes, then by 1024 × 1024 for MiB. Forgetting the 8 is the most common slip.', 'Mark points: (1024 × 1024 × 12) ÷ (8 × 1024 × 1024) [1]; = 1.5 MiB [1].'),
+    EX('2', 'A bitmap image can show up to 16 colours. It is 256 pixels wide and 512 pixels high. Calculate an estimate of the file size in kibibytes.', 'num', 256 * 512 * 4 / 8 / 1024, '16 colours need 4 bits per pixel. Then ÷ 8 and ÷ 1024.', 'Mark points: 16 colours = 4 bits; 256 × 512 × 4 ÷ (8 × 1024) [1]; = 64 KiB [1].'),
+    EX('2', 'A website designer needs a smaller bitmap file. Identify two properties of the image that could be reduced to make the file smaller.', 'mc', 0, 'Both properties appear in the file-size calculation.', 'Mark points: image resolution [1]; colour depth / bit depth [1].', ['Image resolution and colour depth', 'Screen resolution and the file header', 'The drawing objects and their properties', 'Sampling rate and sampling resolution']),
+    EX('1', 'A flag is drawn as a bitmap image using five colours. Identify the smallest colour depth, in bits, that can be used.', 'num', 3, '2 bits give only 4 colours.', '3 bits (2³ = 8 colours, enough for 5)'),
+    EX('1', 'A microphone produces analogue data. State what is meant by analogue data.', 'mc', 0, 'Analogue means continuous.', 'Data that changes continuously and can take any value within a range.', ['Data that varies continuously and can take any value in a range', 'Data that is stored as binary numbers', 'Data that can only be one of two values', 'Data that is measured at regular intervals']),
+    EX('1', 'A recording studio chooses a sampling rate for a song. State what is meant by sampling rate.', 'mc', 0, 'A rate is something per unit of time.', 'The number of samples taken each second.', ['The number of samples taken each second', 'The number of bits used to store each sample', 'The length of time the recording lasts', 'The difference between a sample and the real amplitude']),
+    EX('1', 'A sound is recorded with a sampling resolution of 12 bits. State what is meant by a sampling resolution of 12 bits.', 'mc', 0, 'Resolution is about bits per sample, not samples per second.', 'Each sample is stored as a 12-bit binary number // 2¹² = 4096 different amplitudes can be recorded.', ['Each sample is stored using 12 bits, so 4096 different amplitudes can be recorded', '12 samples are taken every second', 'Each sample is stored using 12 bytes', 'The recording lasts 12 seconds']),
+    EX('2', 'A musician uploads a recording of her band to a website. Explain why she compresses the sound file before uploading it.', 'mc', 0, 'Give reasons that fit this situation: the size of the file, the time to upload, the storage on the website.', 'Mark points: the file size is reduced [1]; so it takes less time to upload / download [1]; so it uses less storage space on the server [1].', ['To make the file smaller, so it uploads in less time and uses less storage on the server', 'To improve the sound quality', 'To increase the sampling rate', 'To turn the sound into text']),
+    EX('2', 'A program\'s source code is compressed before it is sent to another developer. Explain why lossless compression must be used.', 'mc', 0, 'What would happen to the code if any of the data were lost?', 'Mark points: every character must be restored exactly / no data can be lost [1]; otherwise the code would be corrupted and would not make sense or run [1].', ['Every character must be restored exactly; losing any data would stop the code making sense or working', 'Lossless compression always makes the smallest file', 'Source code files are already small', 'Lossy compression can only be used on images']),
+    EX('1', 'Identify a lossless method that could be used to compress a cartoon image with large areas of one colour.', 'mc', 0, 'Lossless means nothing is removed.', 'Run-length encoding (RLE).', ['Run-length encoding (RLE)', 'Reducing the colour depth', 'Reducing the image resolution', 'Removing detail the eye cannot see']),
+    EX('3', 'A backup utility compresses log files that contain long runs of repeated characters, such as rows of dashes. Describe a suitable compression method for these files.', 'mc', 0, 'A text file must not lose any data.', 'Mark points: lossless compression [1]; run-length encoding [1]; each run of the same character is stored as one copy of the character [1] and a count of how many times it repeats [1] (max 3).', ['Lossless run-length encoding: each run of the same character is stored as one copy of the character and a count of how many times it repeats', 'Lossy compression: delete some of the repeated characters', 'Reduce the number of bits per pixel', 'Reduce the sampling rate']),
   ];
   const LEVELS = [
     { id: 1, name: 'Level 1: Bases and prefixes', lesson: 'Lesson 1', gens: L1, count: 8 },
     { id: 2, name: 'Level 2: BCD and uses of hexadecimal', lesson: 'Lesson 2', gens: L2, count: 7 },
     { id: 3, name: 'Level 3: One\'s and two\'s complement', lesson: 'Lesson 3', gens: L3, count: 8 },
     { id: 4, name: 'Level 4: Binary addition, subtraction and overflow', lesson: 'Lesson 4', gens: L4, count: 8 },
-    { id: 99, name: 'Boss level 1: past-paper questions', lesson: 'Lessons 1–4', gens: BOSS, count: BOSS.length, fixed: true },
+    { id: 99, name: 'Mission Review I: exam-style questions', lesson: 'Lessons 1–4', gens: BOSS, count: BOSS.length, fixed: true },
     { id: 5, name: 'Level 5: Character sets', lesson: 'Lesson 5', gens: L5, count: 8 },
     { id: 6, name: 'Level 6: Bitmap images and file size', lesson: 'Lesson 6', gens: L6, count: 8 },
     { id: 7, name: 'Level 7: Changing bitmaps, and vector graphics', lesson: 'Lesson 7', gens: L7, count: 8 },
     { id: 8, name: 'Level 8: Sound', lesson: 'Lesson 8', gens: L8, count: 8 },
     { id: 9, name: 'Level 9: Lossy and lossless compression', lesson: 'Lesson 9', gens: L9, count: 7 },
     { id: 10, name: 'Level 10: Run-length encoding and compression methods', lesson: 'Lesson 10', gens: L10, count: 8 },
-    { id: 98, name: 'Boss level 2: past-paper questions', lesson: 'Lessons 5–10', gens: BOSS2, count: BOSS2.length, fixed: true },
+    { id: 98, name: 'Mission Review II: exam-style questions', lesson: 'Lessons 5–10', gens: BOSS2, count: BOSS2.length, fixed: true },
   ];
   const api = { LEVELS, check, bin, bcd, tc, ones, fromTc, hex, clean };
   if (typeof module !== 'undefined') module.exports = api; else root.DR = api;
@@ -449,14 +450,14 @@ const RECAP = {
   2: 'BCD stores each denary digit as 4 bits; nibbles above 1001 are never used. Unsigned binary to BCD: go through denary. BCD is used where exact digits matter (money, electronic displays). Hexadecimal is a shorthand for binary that people read and write.',
   3: 'One’s complement: flip every bit of the positive number. Two’s complement: flip and add 1; the MSB is worth −128 in 8 bits. The range of n-bit two’s complement is −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1.',
   4: 'Add right to left: 1 + 1 = 10 (write 0, carry 1), 1 + 1 + 1 = 11. Subtract by adding the two’s complement and drop the 1 carried out of the MSB. Overflow: the result cannot be represented in the number of bits available.',
-  99: 'Real past-paper questions from Lessons 1–4. Read each question carefully: which representation are the bits in?',
+  99: 'Exam-style questions on Lessons 1–4. Read each question carefully: which representation are the bits in?',
   5: 'Each character has a unique code, and the codes are in sequence (A = 65, a = 97, \'0\' = 48 = 30 in hex). ASCII uses 7 bits (128 characters), extended ASCII 8 bits (256), Unicode up to 32 bits, so it covers many more languages and symbols.',
   6: 'n bits per pixel give 2ⁿ colours. File size = width × height × colour depth (bits) ÷ 8 bytes; then ÷ 1000 for kB / MB, or ÷ 1024 for KiB / MiB. The file header stores metadata such as resolution and colour depth.',
   7: 'Fewer pixels: less detail, smaller file. Fewer bits per pixel: fewer colours, smaller file. A vector graphic stores a drawing list of drawing objects and their properties, so it can be resized without pixelation; photos are bitmaps.',
   8: 'Sampling: measure the amplitude at regular intervals. Sampling rate = samples per second (kHz × 1000). Sampling resolution = bits per sample (2ⁿ values). More of either: more accurate, bigger file. File size = rate × seconds × bits ÷ 8.',
   9: 'Lossless: no data lost, the original can be recreated (text, programs). Lossy: data permanently removed, much smaller file, often not noticed (photos, streams). A smaller file takes less time to send; the transmission speed does not change.',
   10: 'RLE stores each run of consecutive identical data as a count and one copy of the data (e.g. 4R2W). It is lossless, and it only helps when there are long runs. Match the example to the file: pixels for images, characters for text.',
-  98: 'Real past-paper questions from Lessons 5–10. Check the units (bits or bytes, MB or MiB) and answer in terms of the file type in the question.'
+  98: 'Exam-style questions on Lessons 5–10. Check the units (bits or bytes, MB or MiB) and answer in terms of the file type in the question.'
 };
 
 </script>
@@ -483,13 +484,13 @@ const $id = id => document.getElementById(id);
 <script>
 // Deep Space Relay: Chapter 1 Information representation. Wraps the existing question generators (DR) unchanged.
 (function () {
-  const CS = 'Cambridge-style question (not a past paper)';
+  const CS = 'Cambridge-style question';
   const sentences = s => s.split(/(?<=\.)\s+(?=[A-Z'"‘(])/).filter(Boolean);
   const PH = { bin: 'Binary, e.g. 0101 1100', hex: 'Hexadecimal, e.g. 3F', num: 'A whole number', dec: 'A number', txt: 'Your answer' };
   const norm = (o, boss) => {
-    const marks = (o.label.match(/\[(\d+(?: of \d+)?)\]/) || [])[1];
+    const marks = o.marks;
     const q = boss && marks ? `${o.prompt} **[${marks}]**` : o.prompt;
-    const base = { label: boss ? 'Past-paper question' : CS, q, hint: o.hint, exp: 'Model answer: ' + o.model };
+    const base = { label: boss ? 'Exam-style question' : CS, q, hint: o.hint, exp: 'Model answer: ' + o.model };
     if (o.type === 'mc') return { ...base, type: 'mc', opts: o.options, a: o.answer };
     return { ...base, type: 'input', check: v => DR.check(o, v), answerText: String(o.answer), placeholder: PH[o.type], numeric: o.type === 'num' || o.type === 'dec' };
   };
@@ -514,8 +515,8 @@ const $id = id => document.getElementById(id);
     8: ['The Listening Dish', 'Sound', 'The dish samples the probe’s sound recordings. Work out sampling rates, sampling resolutions and file sizes.'],
     9: ['The Narrow Link', 'Lossy and lossless compression', 'The link home is narrow, so every file must be made smaller. Choose lossy or lossless compression for each one.'],
     10: ['The Packing Bay', 'Run-length encoding and compression methods', 'Repeated data is packed into runs before it travels. Encode and decode with RLE, and choose a method for each type of file.'],
-    99: ['Mission Review I', 'Real exam questions on Lessons 1 to 4', 'Mission control checks your number work with real Paper 1 questions. Every answer is marked automatically.'],
-    98: ['Mission Review II', 'Real exam questions on Lessons 5 to 10', 'Now your work on text, images, sound and compression is reviewed with real Paper 1 questions.'],
+    99: ['Mission Review I', 'Exam-style questions on Lessons 1 to 4', 'Mission control checks your number work with exam-style Paper 1 questions. Every answer is marked automatically.'],
+    98: ['Mission Review II', 'Exam-style questions on Lessons 5 to 10', 'Now your work on text, images, sound and compression is reviewed with exam-style Paper 1 questions.'],
   };
   const sectionOf = id => id <= 5 ? 1 : id <= 8 ? 2 : id <= 10 ? 3 : 4;
   const rooms = {};
@@ -555,6 +556,7 @@ const $id = id => document.getElementById(id);
         (s.nib ? `<div class="nibs"><span>F</span><span>2</span></div>` : '<div class="nibs"><span>&nbsp;</span><span>&nbsp;</span></div>');
       cap.innerHTML = s.cap; i = (i + 1) % steps.length;
     };
+    try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { const sv = document.querySelector('.scene svg'); if (sv && sv.pauseAnimations) sv.pauseAnimations(); } } catch (e) {}
     show(); return setInterval(show, 3300);
   }
 
@@ -570,20 +572,20 @@ const $id = id => document.getElementById(id);
     legacy(best, MAX) { const old = JSON.parse(localStorage.getItem('dr-progress') || '{}'); for (const k in old) if (MAX[k] != null && old[k] && typeof old[k].best === 'number') best[k] = Math.min(Math.round(old[k].best * 2), MAX[k]); },
     titleHTML: 'Deep Space <em>Relay</em>', kicker: 'AS Computer Science 9618 · Chapter 1',
     intro: ['The probe <b>Halcyon-7</b> is leaving the solar system, sending everything home as 1s and 0s. You run the relay station on the far side of the Moon.',
-      'Decode its numbers, messages, pictures and sounds at ten stations, one for each lesson, then pass two Mission Reviews of real Paper 1 questions.'],
+      'Decode its numbers, messages, pictures and sounds at ten stations, one for each lesson, then pass two Mission Reviews of exam-style Paper 1 questions.'],
     startLabel: 'Open the star chart', heroHTML, heroStart,
     how: [['Ten stations', 'One for each lesson, with a mission brief you can reopen at any time. New numbers every time you play.'],
       ['Two passes', 'Miss on the first pass and mission control sends a tip and one more try. Questions with only two choices get one pass.'],
       ['Signal lamps', 'Gold for a first-try answer (2 points), silver for the second pass (1), dark if the signal is lost.'],
-      ['Decoder logs', 'Every answer ends with the model answer. Best scores are kept in this browser.']],
+      ['Decoder logs', 'Every answer ends with the model answer. Your progress is saved in this browser.']],
     mapKicker: 'Star chart', mapTitle: 'Choose a station',
     sections: [{ title: 'Inner orbit · 1.1 Data representation', ids: [1, 2, 3, 4, 5] }, { title: 'Outer orbit · 1.2 Multimedia', ids: [6, 7, 8] },
-      { title: 'Deep space · 1.3 Compression', ids: [9, 10] }, { title: 'Mission control · Real exam questions', ids: [99, 98] }],
+      { title: 'Deep space · 1.3 Compression', ids: [9, 10] }, { title: 'Mission control · Exam-style questions', ids: [99, 98] }],
     rooms, cardTop, levels,
     words: { counter: 'SIGNAL', levelCounter: 'STATION', counterLong: 'Total signal', pointsSecured: 'points decoded', q: 'Transmission', qPlural: 'transmissions', notYet: 'Not tuned in yet',
       brief: 'Mission brief', bossRules: 'Review rules', startLevel: 'Open the channel', startBoss: 'Start the review', backToMap: 'Back to the star chart',
       first: 'Decoded · +2', second: 'Decoded on the second pass · +1', lost: 'Signal lost · +0', alarm: 'Static on the line.', tipName: 'Mission control', retry: 'One more pass.',
-      report: 'Decoder log', next: 'Next transmission', toReport: 'See the station report', bossMark: 'Review mark', showScheme: 'Show the mark scheme', askTip: 'Ask mission control', scheme: 'Mark scheme',
+      report: 'Decoder log', next: 'Next transmission', toReport: 'See the station report', bossMark: 'Review mark', showScheme: 'Show the mark points', askTip: 'Ask mission control', scheme: 'Mark points',
       levelReport: 'Station report', bossReport: 'Review report', again: 'Replay this station', againBoss: 'Sit it again' },
     ranks: [[0, 'Cadet'], [0.2, 'Radio operator'], [0.5, 'Signal analyst'], [0.75, 'Flight controller'], [0.93, 'Mission director']],
     verdicts: { hi: 'Every transmission decoded cleanly: Mission director standard.', mid: 'Most of the signal came through. Read the decoder logs for the transmissions you lost, then replay the station.', lo: 'Too much static. Reopen the mission brief, then replay the station.',
@@ -605,8 +607,10 @@ const $id = id => document.getElementById(id);
   let store = { best: {} };
   try { store = JSON.parse(localStorage.getItem(W.key)) || { best: {} }; } catch (e) { store = { best: {} }; }
   if (!store.best) store.best = {};
-  if (!Object.keys(store.best).length && W.legacy) { try { W.legacy(store.best, MAXES); } catch (e) {} }
   const save = () => { try { localStorage.setItem(W.key, JSON.stringify(store)); } catch (e) {} };
+  // carry over scores from the older version once, then clear the old key so a reset starts cleanly
+  if (!Object.keys(store.best).length && W.legacy) { try { W.legacy(store.best, MAXES); if (Object.keys(store.best).length) save(); } catch (e) {} }
+  try { (W.legacyKeys || []).forEach(k => localStorage.removeItem(k)); } catch (e) {}
   const totalBest = () => Object.entries(store.best).reduce((a, [k, v]) => a + (MAXES[k] != null ? Math.min(v, MAXES[k]) : 0), 0);
   const rankOf = t => W.ranks.filter(r => t >= r[0] * TOTAL).pop()[1];
 
@@ -626,7 +630,7 @@ const $id = id => document.getElementById(id);
     app.appendChild(el(`<section class="hero"><div>
       <p class="kicker"><span class="plate">${W.kicker}</span></p><h1>${W.titleHTML}</h1>
       ${W.intro.map(p => `<p>${p}</p>`).join('')}
-      <div class="row"><button class="btn" id="go">${W.startLabel}</button>${totalBest() ? `<span class="pmuted small">Your rank: <b>${rankOf(totalBest())}</b></span>` : ''}</div></div>
+      <div class="row"><button class="btn" id="go">${W.startLabel}</button>${totalBest() ? `<span class="pmuted small">Your rank: <b>${rankOf(totalBest())}</b> · ${totalBest()} / ${TOTAL} ${wd.pointsSecured}</span>` : ''}</div></div>
       <div class="scene">${W.heroHTML()}</div></section>`));
     app.appendChild(el(`<section class="how">${W.how.map(h => `<div><b>${h[0]}</b><p>${h[1]}</p></div>`).join('')}</section>`));
     $id('go').onclick = map;
@@ -652,7 +656,7 @@ const $id = id => document.getElementById(id);
       });
       app.appendChild(g);
     });
-    app.appendChild(el(`<p class="reset small pmuted">Scores are kept in this browser only. <button class="linkbtn" id="reset">Reset my scores</button></p>`));
+    app.appendChild(el(`<p class="reset small pmuted">Your progress is saved in this browser. <button class="linkbtn" id="reset">Reset my scores</button></p>`));
     $id('reset').onclick = () => {
       $id('reset').outerHTML = '<span>Are you sure? This clears every best score. <button class="linkbtn" id="yes">Yes, reset</button> <button class="linkbtn" id="no">No</button></span>';
       $id('yes').onclick = () => { store = { best: {} }; save(); try { (W.legacyKeys || []).forEach(k => localStorage.removeItem(k)); } catch (e) {} map(); };
@@ -661,7 +665,7 @@ const $id = id => document.getElementById(id);
   }
 
   const notesHTML = L => L.boss
-    ? `<div class="notes"><h3>${wd.bossRules}</h3><ul><li>Real past-paper questions. Write your answer as you would in the exam, then select each mark-scheme point your answer makes.</li><li>Select a point only if your answer really makes it. Your mark for each question is capped at its marks.</li><li>Use the key words, and apply your answer to the situation in the question.</li></ul></div>`
+    ? `<div class="notes"><h3>${wd.bossRules}</h3><ul><li>Exam-style questions. Write your answer as you would in the exam, then select each mark point your answer makes.</li><li>Select a point only if your answer really makes it. Your mark for each question is capped at its marks.</li><li>Use the key words, and apply your answer to the situation in the question.</li></ul></div>`
     : `<div class="notes"><h3>${wd.brief}</h3><ul>${L.recap.map(r => `<li>${fmt(r)}</li>`).join('')}</ul></div>`;
   const bossAuto = L => L.boss && L.auto;
   const notesFor = L => bossAuto(L) ? `<div class="notes"><h3>${wd.bossRules}</h3><ul>${L.recap.map(r => `<li>${fmt(r)}</li>`).join('')}</ul></div>` : notesHTML(L);
@@ -678,7 +682,7 @@ const $id = id => document.getElementById(id);
 
   function start(L) {
     const qs = L.make().map(q => q.type === 'mc' && !q.noShuffle ? shuffleMC(q) : q);
-    state = { L, qs, i: 0, score: 0, max: L.max, lamps: qs.map(() => '') };
+    state = { L, qs, i: 0, score: 0, max: L.max, lamps: qs.map(() => ''), prevBest: store.best[L.id] };
     show();
   }
   const shuffleMC = q => { const idx = shuffle(q.opts.map((_, i) => i)); return { ...q, opts: idx.map(i => q.opts[i]), a: idx.indexOf(q.a) }; };
@@ -692,7 +696,7 @@ const $id = id => document.getElementById(id);
     const q = qs[i]; state.tries = 0; state.done = false;
     app.appendChild(el(`<div class="qtop"><span class="where">${W.rooms[L.id].name} · ${L.boss ? 'Question' : wd.q} ${i + 1} of ${qs.length}</span>${lampsHTML()}</div>`));
     const card = el(`<section class="panel qcard" data-type="${q.type}"></section>`);
-    const label = q.label || (L.boss ? 'Past-paper question' : 'Cambridge-style question (not a past paper)');
+    const label = q.label || (L.boss ? 'Exam-style question' : 'Cambridge-style question');
     const pts = selfMarked(q) ? `${q.marks} ${q.marks === 1 ? 'mark' : 'marks'}` : (q.type === 'mc' && q.opts.length <= 2 ? '2 points · one try' : '2 points first try · 1 point second try');
     card.appendChild(el(`<div class="qmeta"><span class="label">${label}</span><span class="pts">${pts}</span></div>`));
     if (q.stem) card.appendChild(el(`<div class="stem">${fmt(q.stem)}</div>`));
@@ -707,6 +711,8 @@ const $id = id => document.getElementById(id);
   const say = (card, html) => { card.querySelector('.fb').innerHTML = html; };
   function closeQ(card, q, gained, lamp, stampHTML) {
     state.done = true; state.score += gained; state.lamps[state.i] = lamp;
+    // save the best score as soon as it changes, so closing the tab mid-level loses nothing
+    if (state.score > (store.best[state.L.id] || 0) || store.best[state.L.id] == null) { store.best[state.L.id] = Math.max(store.best[state.L.id] || 0, state.score); save(); }
     card.querySelectorAll('select, input, textarea, button.opt').forEach(e => e.disabled = true);
     card.querySelectorAll('.check').forEach(b => b.remove());
     let h = stampHTML;
@@ -764,7 +770,7 @@ const $id = id => document.getElementById(id);
         attempt(card, q, right === rows.length, reveal, `${right} of ${rows.length} are right.`);
       };
     },
-    bossmatch(q, body, card) { // past-paper matching or choose-from-list, auto-marked with a mark scale
+    bossmatch(q, body, card) { // exam-style matching or choose-from-list, auto-marked with a mark scale
       body.appendChild(el(`<p class="qtext">${fmt(q.q)} <b>[${q.marks}]</b></p>`));
       const rows = q.items.map(it => {
         const r = el(`<div class="srow"><span class="t">${fmt(it.t)}</span></div>`);
@@ -822,7 +828,7 @@ const $id = id => document.getElementById(id);
       const c = el(`<div class="actions check"><button class="btn" id="showms">${wd.showScheme}</button>${q.hint ? `<button class="btn sec" id="hintb">${wd.askTip}</button>` : ''}</div>`); body.appendChild(c);
       if (q.hint) c.querySelector('#hintb').onclick = () => say(card, `<div class="tip"><b>${wd.tipName}:</b> ${fmt(q.hint)}</div>`);
       c.querySelector('#showms').onclick = () => {
-        if (ta.value.trim().length < 3) return say(card, '<div class="info">Write your answer first, then open the mark scheme.</div>');
+        if (ta.value.trim().length < 3) return say(card, '<div class="info">Write your answer first, then open the mark points.</div>');
         ta.readOnly = true; c.remove(); say(card, '');
         const box = el(`<div class="report points"><h4>${wd.scheme}</h4><p>One mark for each point your answer makes (up to ${q.marks}${q.max ? '; ' + esc(q.max) : ''}). Select a point only if your answer really says it.</p></div>`);
         const cbs = q.points.map(pt => { const l = el(`<label><input type="checkbox"> <span>${fmt(pt)}</span></label>`); box.appendChild(l); return l.querySelector('input'); });
@@ -839,8 +845,8 @@ const $id = id => document.getElementById(id);
 
   function finish() {
     const { L, score, max } = state;
-    const prev = store.best[L.id]; const isNew = prev == null || score > prev;
-    if (isNew) { store.best[L.id] = score; save(); }
+    const prev = state.prevBest; const isNew = prev == null || score > prev;
+    store.best[L.id] = Math.max(store.best[L.id] || 0, score); save();
     screen('end');
     const pct = score / max, v = W.verdicts;
     const verdict = L.boss ? (pct >= 0.8 ? v.bossHi : pct >= 0.5 ? v.bossMid : v.bossLo) : (pct >= 0.875 ? v.hi : pct >= 0.5 ? v.mid : v.lo);
