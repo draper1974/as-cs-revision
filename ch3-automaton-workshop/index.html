@@ -308,12 +308,12 @@ const CIRC = {
   barrier: { inX: 0.5, inputs: { T: 0.335, A: 0.665, C: 1.065, P: 1.7 }, gates: [{ id: 'g1', t: 'OR', x: 1.5, cy: 0.5, in: ['T', 'A'] }, { id: 'g2', t: 'AND', x: 2.9, cy: 0.9, in: ['g1', 'C'] }, { id: 'n1', t: 'NOT', x: 1.5, cy: 1.7, in: ['P'] }, { id: 'g3', t: 'AND', x: 4.3, cy: 1.3, in: ['g2', 'n1'] }], outputs: [{ n: 'X', from: 'g3', x: 5.6 }], w: 6.0, h: 2.05 },
   sprinkler: { inX: 0.5, inputs: { S: 0.335, N: 0.9, M: 1.6, F: 2.2 }, gates: [{ id: 'n1', t: 'NOT', x: 0.9, cy: 0.9, in: ['N'] }, { id: 'g1', t: '?', slot: 1, x: 2.0, cy: 0.5, in: ['S', 'n1'] }, { id: 'n3', t: 'NOT', x: 0.9, cy: 2.2, in: ['F'] }, { id: 'g2', t: '?', slot: 2, x: 2.0, cy: 1.9, in: ['M', 'n3'] }, { id: 'g3', t: '?', slot: 3, x: 3.5, cy: 1.2, in: ['g1', 'g2'] }], outputs: [{ n: 'X', from: 'g3', x: 4.8 }], w: 5.2, h: 2.5 },
   // Guild Exam 3 circuits (written for this game)
-  exP1: { inX: 0.5, inputs: { P: 0.335, Q: 0.665, R: 1.565 }, gates: [{ id: 'n1', t: 'NOT', x: 0.95, cy: 0.665, in: ['Q'] }, { id: 'g1', t: 'OR', x: 2.0, cy: 0.5, in: ['P', 'n1'] }, { id: 'g2', t: 'XOR', x: 2.0, cy: 1.4, in: [{ s: 'Q', mx: 0.75 }, 'R'] }, { id: 'g3', t: 'NAND', x: 3.4, cy: 0.95, in: ['g1', 'g2'] }], outputs: [{ n: 'X', from: 'g3', x: 4.8 }], w: 5.2, h: 1.9 },
   exP2: { inX: 0.5, inputs: { A: 0.335, B: 0.665, C: 1.565 }, gates: [{ id: 'n1', t: 'NOT', x: 0.95, cy: 0.335, in: ['A'] }, { id: 'g1', t: 'AND', x: 2.0, cy: 0.5, in: ['n1', 'B'] }, { id: 'g2', t: 'NOR', x: 2.0, cy: 1.4, in: [{ s: 'B', mx: 1.4 }, 'C'] }, { id: 'g3', t: 'XOR', x: 3.4, cy: 0.95, in: ['g1', 'g2'] }], outputs: [{ n: 'X', from: 'g3', x: 4.8 }], w: 5.2, h: 1.9 },
-  exP3: { inX: 0.5, inputs: { A: 0.335, B: 0.665, C: 1.565 }, gates: [{ id: 'n1', t: 'NOT', x: 0.95, cy: 0.665, in: ['B'] }, { id: 'g1', t: 'AND', x: 2.0, cy: 0.5, in: ['A', 'n1'] }, { id: 'n2', t: 'NOT', x: 0.95, cy: 1.565, in: ['C'] }, { id: 'g2', t: 'OR', x: 2.0, cy: 1.4, in: [{ s: 'A', mx: 0.75 }, 'n2'] }, { id: 'g3', t: 'NOR', x: 3.4, cy: 0.95, in: ['g1', 'g2'] }], outputs: [{ n: 'X', from: 'g3', x: 4.8 }], w: 5.2, h: 1.9 },
-  exP4: { inX: 0.5, inputs: { A: 0.335, B: 0.665, C: 1.4 }, gates: [{ id: 'g1', t: 'OR', x: 1.5, cy: 0.5, in: ['A', 'B'] }, { id: 'n1', t: 'NOT', x: 1.6, cy: 1.4, in: ['C'] }, { id: 'g2', t: 'NAND', x: 3.0, cy: 0.95, in: ['g1', 'n1'] }], outputs: [{ n: 'X', from: 'g2', x: 4.4 }], w: 4.8, h: 1.75 },
-  exP5: { inX: 0.5, inputs: { J: 0.335, K: 0.665, L: 1.2, M: 2.0 }, gates: [{ id: 'g1', t: 'NAND', x: 1.5, cy: 0.5, in: ['J', 'K'] }, { id: 'g2', t: 'OR', x: 3.0, cy: 0.85, in: ['g1', 'L'] }, { id: 'g3', t: 'XOR', x: 1.5, cy: 1.75, in: [{ s: 'L', mx: 1.1 }, 'M'] }, { id: 'g4', t: 'AND', x: 3.0, cy: 2.0, in: ['g3', { s: 'M', mx: 1.0 }] }], outputs: [{ n: 'X', from: 'g2', x: 4.4 }, { n: 'Y', from: 'g4', x: 4.4 }], w: 4.8, h: 2.4 },
-  exP6: { inX: 0.5, inputs: { A: 0.335, B: 0.665, C: 2.2 }, gates: [{ id: 'g1', t: 'AND', x: 2.0, cy: 0.5, in: ['A', 'B'] }, { id: 'g2', t: 'XOR', x: 2.0, cy: 1.3, in: [{ s: 'A', mx: 1.6 }, { s: 'B', mx: 1.25 }] }, { id: 'g3', t: 'OR', x: 3.4, cy: 0.9, in: ['g1', 'g2'] }, { id: 'g4', t: 'OR', x: 3.4, cy: 2.035, in: [{ s: 'B', mx: 0.9 }, 'C'] }, { id: 'g5', t: 'NOR', x: 4.8, cy: 1.47, in: ['g3', 'g4'] }], outputs: [{ n: 'X', from: 'g5', x: 6.1 }], w: 6.5, h: 2.45 },
+  exQ19: { inX: 0.5, inputs: { A: 0.75, B: 1.08, C: 1.65 }, gates: [{ id: 'n1', t: 'NOT', x: 1.6, cy: 0.25, in: [{ s: 'A', mx: 0.9 }] }, { id: 'g1', t: 'XOR', x: 1.5, cy: 0.915, in: ['A', 'B'] }, { id: 'g2', t: 'AND', x: 2.9, cy: 1.35, in: ['g1', 'C'] }, { id: 'g3', t: 'OR', x: 4.2, cy: 0.8, in: ['n1', 'g2'] }], outputs: [{ n: 'X', from: 'g3', x: 5.5 }], w: 5.9, h: 2.0 },
+  exQ21: { inX: 0.5, inputs: { A: 0.335, B: 0.665, C: 1.565 }, gates: [{ id: 'g1', t: 'NOR', x: 1.5, cy: 0.5, in: ['A', 'B'] }, { id: 'n1', t: 'NOT', x: 2.75, cy: 0.5, in: ['g1'] }, { id: 'n2', t: 'NOT', x: 0.95, cy: 1.565, in: ['C'] }, { id: 'g2', t: 'OR', x: 2.0, cy: 1.4, in: [{ s: 'B', mx: 1.3 }, 'n2'] }, { id: 'g3', t: 'AND', x: 4.0, cy: 0.95, in: ['n1', 'g2'] }], outputs: [{ n: 'X', from: 'g3', x: 5.3 }], w: 5.7, h: 1.9 },
+  exQ22: { inX: 0.5, inputs: { A: 0.335, B: 0.665, C: 1.3 }, gates: [{ id: 'g1', t: 'NOR', x: 1.5, cy: 0.5, in: ['A', 'B'] }, { id: 'g2', t: 'XOR', x: 2.9, cy: 0.9, in: ['g1', 'C'] }, { id: 'g3', t: 'OR', x: 4.4, cy: 1.4, in: ['g2', { s: 'B', mx: 1.1 }] }], outputs: [{ n: 'X', from: 'g3', x: 5.7 }], w: 6.1, h: 1.9 },
+  exQ23: { inX: 0.5, inputs: { A: 0.335, B: 0.665, C: 1.3, D: 1.95 }, gates: [{ id: 'g1', t: 'AND', x: 1.5, cy: 0.5, in: ['A', 'B'] }, { id: 'n1', t: 'NOT', x: 1.2, cy: 1.3, in: ['C'] }, { id: 'g2', t: 'OR', x: 3.0, cy: 0.85, in: ['g1', 'n1'] }, { id: 'g3', t: 'NAND', x: 3.0, cy: 1.75, in: [{ s: 'n1', mx: 2.3 }, 'D'] }], outputs: [{ n: 'X', from: 'g2', x: 4.5 }, { n: 'Y', from: 'g3', x: 4.5 }], w: 4.9, h: 2.25 },
+  exQ24: { inX: 0.5, inputs: { A: 0.335, B: 0.665, C: 1.565 }, gates: [{ id: 'g1', t: 'NAND', x: 1.5, cy: 0.5, in: ['A', 'B'] }, { id: 'g2', t: 'XOR', x: 1.5, cy: 1.4, in: [{ s: 'B', mx: 1.1 }, 'C'] }, { id: 'g3', t: 'AND', x: 2.9, cy: 0.95, in: ['g1', 'g2'] }, { id: 'n1', t: 'NOT', x: 1.6, cy: 2.1, in: [{ s: 'C', mx: 1.0 }] }, { id: 'g4', t: 'OR', x: 4.3, cy: 1.4, in: [{ s: 'g3', mx: 4.0 }, { s: 'n1', mx: 4.0 }] }], outputs: [{ n: 'X', from: 'g4', x: 5.6 }], w: 6.0, h: 2.45 },
 };
 // test helpers (used by the automatic test script)
 function qVars(q) { return q.vars || Object.keys(q.c.inputs); }
@@ -446,6 +446,46 @@ const LEVELS = [
     { type:'num', q:'A lift controller has five inputs, P to T. How many rows does its truth table need?', a:32, tol:0, unit:'rows', hint:'2 to the power of the number of inputs.', ex:'2⁵ = 32 rows.' },
    ] },
 ];
+// ---------- automatic marking for the Guild Exam 3 written answers
+// Reads a typed expression: AND / OR / NOT / NAND / NOR / XOR, brackets, and the symbols . * & + | ^ ¬ ~ ! or a bar over a single letter.
+function uParse(text, vars) {
+  let s = String(text).normalize('NFD').toUpperCase().replace(/^\s*[A-Z]\s*=/, '').replace(/([A-Z])[̄̅]/g, ' NOT $1 ');
+  s = s.replace(/[¬~!]/g, ' NOT ').replace(/[·.*&∧]/g, ' AND ').replace(/[+|∨]/g, ' OR ').replace(/[⊕^]/g, ' XOR ').replace(/\(/g, ' ( ').replace(/\)/g, ' ) ');
+  const t = s.trim().split(/\s+/).filter(Boolean); let i = 0;
+  const BIN = [['OR', 'NOR'], ['XOR'], ['AND', 'NAND']];
+  const lv = k => { if (k === 3) return un(); let a = lv(k + 1); while (BIN[k].includes(t[i])) { const op = t[i++]; a = { op, a, b: lv(k + 1) }; } return a; };
+  const un = () => { const x = t[i++]; if (x === 'NOT') return { op: 'NOT', a: un() }; if (x === '(') { const e = lv(0); if (t[i++] !== ')') throw 0; return e; } if (vars.includes(x)) return { v: x }; throw 0; };
+  try { if (!t.length) return null; const e = lv(0); return i === t.length ? e : null; } catch (e) { return null; }
+}
+// Same expression written another way: brackets, order of terms, NAND as NOT (… AND …), NOR as NOT (… OR …). Nothing is simplified.
+function uNorm(n) {
+  if (n.v) return { k: n.v };
+  if (n.op === 'NOT') return { k: 'N', kids: [uNorm(n.a)] };
+  if (n.op === 'NAND' || n.op === 'NOR') return { k: 'N', kids: [uNorm({ op: n.op === 'NAND' ? 'AND' : 'OR', a: n.a, b: n.b })] };
+  const kids = []; [n.a, n.b].forEach(c => { const m = uNorm(c); if (m.k === n.op) kids.push(...m.kids); else kids.push(m); });
+  return { k: n.op, kids };
+}
+const uKey = m => m.kids ? m.k + '(' + m.kids.map(uKey).sort().join(',') + ')' : m.k;
+const uKeys = (m, s = new Set()) => { s.add(uKey(m)); const K = m.kids || [];
+  if (m.k !== 'N' && K.length > 2) for (let b = 1; b < (1 << K.length) - 1; b++) { const sub = K.filter((_, j) => b >> j & 1); if (sub.length > 1) s.add(uKey({ k: m.k, kids: sub })); } // a part inside a longer AND / OR chain
+  K.forEach(c => uKeys(c, s)); return s; };
+const tKey = e => uKey(uNorm(lparse(e)));
+const EXPR_HELP = 'Type it like X = (A AND B) OR NOT C. You can also use ¬ or ~ for NOT, or a bar over a single letter.';
+const autoTT = (out, want) => ({ help: `Type the eight values of ${out} in order, from row 000 to row 111, for example 0 1 1 0 1 0 0 1.`,
+  mark(text) { const d = String(text).replace(/^\s*[A-Z]\s*=/, '').replace(/[^01]/g, ''); if (d.length !== 8) return { error: 'Type exactly eight 1s and 0s, one for each row from 000 to 111.' };
+    const w = want(), t = [d.slice(0, 4) === w.slice(0, 4), d.slice(4) === w.slice(4)]; return { ticks: t, mark: t.filter(Boolean).length }; } });
+const autoExpr = (vars, target, parts) => ({ help: EXPR_HELP,
+  mark(text, marks) { const e = uParse(text, vars); if (!e) return { error: 'Your expression could not be read. Use the input letters, the gate names (AND, OR, NOT, NAND, NOR, XOR) and brackets.' };
+    const m = uNorm(e), keys = uKeys(m), whole = uKey(m) === tKey(target);
+    const t = parts.map(p => whole || keys.has(tKey(p))); t.push(whole);
+    return { ticks: t, mark: whole ? marks : Math.min(t.filter(Boolean).length, marks - 1) }; } });
+const autoTwo = (vars, outs) => ({ help: 'Write two lines, one starting X = and one starting Y =. ' + EXPR_HELP.replace('Type it like X = (A AND B) OR NOT C. ', ''),
+  mark(text) { const ls = String(text).normalize('NFD').toUpperCase().split(/\n|;/);
+    const got = outs.map(([o]) => { const l = ls.find(s => new RegExp('^\\s*' + o + '\\s*=').test(s)); return l ? uParse(l, vars) : null; });
+    if (got.every(g => !g)) return { error: 'Write two lines: X = … and Y = …, using the input letters, the gate names and brackets.' };
+    const t = outs.map(([o, tg], k) => !!got[k] && uKey(uNorm(got[k])) === tKey(tg)); return { ticks: t, mark: t.filter(Boolean).length }; } });
+const ACCEPT = 'Accept the terms in any order, extra brackets, NAND written as NOT (… AND …) and NOR as NOT (… OR …), and NOT written as a bar.';
+
 const BOSS = [
  { id: 99, title: 'Boss level 1: Lessons 1–3', lesson: 'Exam-style questions',
    qs: [
@@ -471,14 +511,14 @@ const BOSS = [
    ] },
  { id: 97, title: 'Boss level 3: Logic (Lessons 7–10)', lesson: 'Exam-style questions',
    qs: [
-    { q:'Complete the truth table for the logic expression S = (A OR B) AND NOT (B AND C). Write the S column for the rows 000 to 111.', marks:2, points:['First four rows: S = 0, 0, 1, 0','Second four rows: S = 1, 1, 1, 0'] },
-    { q:'Complete the truth table for the logic expression X = (A NOR B) OR (A AND B AND C). Write the X column for the rows 000 to 111.', marks:2, points:['First four rows: X = 1, 1, 0, 0','Second four rows: X = 0, 0, 0, 1'] },
-    { c: 'exP1', q:'Write the logic expression for the given logic circuit.', marks:3, points:['P OR NOT Q','Q XOR R','NAND, with the rest correct: X = (P OR NOT Q) NAND (Q XOR R)'] },
+    { stem:'The inventor’s clockwork owl opens its eyes (S = 1) when its three feathers A, B and C are set to match this rule: S = (A XOR C) OR (NOT A AND NOT B).', q:'Complete the truth table for the logic expression. Write the S column for the rows 000 to 111.', marks:2, auto: autoTT('S', () => exprCol('(A XOR C) OR (NOT A AND NOT B)', ['A','B','C']).join('')), points:['First four rows (000 to 011): S = 1, 1, 0, 1','Last four rows (100 to 111): S = 1, 0, 1, 0'] },
+    { stem:'A steam whistle on the workshop wall sounds (X = 1) according to the rule X = (A OR C) NAND (NOT B AND C).', q:'Complete the truth table for the logic expression. Write the X column for the rows 000 to 111.', marks:2, auto: autoTT('X', () => exprCol('(A OR C) NAND (NOT B AND C)', ['A','B','C']).join('')), points:['First four rows (000 to 011): X = 1, 0, 1, 1','Last four rows (100 to 111): X = 1, 0, 1, 1'] },
+    { c: 'exQ19', stem:'This circuit lights the lamp X on the inventor’s model lighthouse.', q:'Write the logic expression for the given logic circuit.', marks:3, auto: autoExpr(['A','B','C'], '((A XOR B) AND C) OR NOT A', ['A XOR B', '(A XOR B) AND C']), points:['A XOR B','(A XOR B) AND C','Joined to NOT A by OR, all correct: X = ((A XOR B) AND C) OR NOT A. ' + ACCEPT] },
     { c: 'exP2', q:'Write the logic expression that corresponds to the following logic circuit.', marks:3, points:['NOT A AND B','B NOR C','XOR, with the rest correct: X = (NOT A AND B) XOR (B NOR C)'] },
-    { c: 'exP3', q:'Write the logic expression for the logic circuit. Do not simplify the expression.', marks:2, points:['(A AND NOT B) and (A OR NOT C)','Joined by NOR: X = (A AND NOT B) NOR (A OR NOT C)'] },
-    { c: 'exP4', q:'Complete the truth table for this logic circuit. Write the X column for the rows 000 to 111.', marks:2, points:['First four rows: X = 1, 1, 0, 1','Second four rows: X = 0, 1, 0, 1'] },
-    { c: 'exP5', q:'Write the logic expressions for the following logic circuit (outputs X and Y).', marks:2, points:['X = (J NAND K) OR L','Y = (L XOR M) AND M'] },
-    { c: 'exP6', q:'Write the logic expression for the logic circuit.', marks:2, points:['((A AND B) OR (A XOR B))','NOR (B OR C): X = ((A AND B) OR (A XOR B)) NOR (B OR C)'] },
+    { c: 'exQ21', stem:'This circuit unlocks the Guild’s display cabinet (X = 1).', q:'Write the logic expression for the logic circuit. Do not simplify the expression.', marks:2, auto: autoExpr(['A','B','C'], 'NOT (A NOR B) AND (B OR NOT C)', ['NOT (A NOR B)', 'B OR NOT C']), points:['NOT (A NOR B)','B OR NOT C','Both joined by AND, with nothing simplified: X = NOT (A NOR B) AND (B OR NOT C). Writing A OR B in place of NOT (A NOR B) is a simplification. ' + ACCEPT] },
+    { c: 'exQ22', stem:'This circuit decides when the automaton drummer strikes its drum (X = 1).', q:'Complete the truth table for this logic circuit. Write the X column for the rows 000 to 111.', marks:2, auto: autoTT('X', () => circCol(CIRC.exQ22, ['A','B','C'], 'X').join('')), points:['First four rows (000 to 011): X = 1, 0, 1, 1','Last four rows (100 to 111): X = 0, 1, 1, 1'] },
+    { c: 'exQ23', stem:'This circuit drives the two signal lamps, X and Y, on the workshop’s model railway.', q:'Write the logic expressions for the following logic circuit (outputs X and Y).', marks:2, auto: autoTwo(['A','B','C','D'], [['X', '(A AND B) OR NOT C'], ['Y', 'NOT C NAND D']]), points:['X = (A AND B) OR NOT C','Y = (NOT C) NAND D, or Y = NOT (NOT C AND D). ' + ACCEPT] },
+    { c: 'exQ24', stem:'This circuit opens the vent on the workshop furnace (X = 1).', q:'Write the logic expression for the logic circuit.', marks:2, auto: autoExpr(['A','B','C'], '((A NAND B) AND (B XOR C)) OR NOT C', ['(A NAND B) AND (B XOR C)']), points:['(A NAND B) AND (B XOR C)','Joined to NOT C by OR, all correct: X = ((A NAND B) AND (B XOR C)) OR NOT C. ' + ACCEPT] },
    ] },
 ];
 const COMING = [];
@@ -528,7 +568,7 @@ const $id = id => document.getElementById(id);
   const levels = ORDER.map(id => {
     const L = LEVELS.find(x => x.id === id), B = BOSS.find(x => x.id === id);
     if (B) return { id, boss: true, count: B.qs.length, max: B.qs.reduce((a, q) => a + q.marks, 0), recap: [],
-      make: () => B.qs.map(q => ({ type: 'self', stem: q.stem, q: q.q, marks: q.marks, points: q.points, html: q.c ? svgCircuit(CIRC[q.c]) : '' })) };
+      make: () => B.qs.map(q => ({ type: 'self', stem: q.stem, q: q.q, marks: q.marks, points: q.points, auto: q.auto, html: q.c ? svgCircuit(CIRC[q.c]) : '' })) };
     return { id, boss: false, count: L.qs.length, max: L.qs.length * 2, recap: L.recap, make: () => L.qs.map(norm) };
   });
 
@@ -890,17 +930,21 @@ const $id = id => document.getElementById(id);
       if (q.html) body.appendChild(el(`<div class="tablewrap">${q.html}</div>`));
       const ta = el('<textarea aria-label="Your answer" placeholder="Write your answer here, as you would in the exam."></textarea>');
       body.appendChild(ta);
+      if (q.auto) body.appendChild(el(`<p class="small muted">${esc(q.auto.help)}</p>`));
       const c = el(`<div class="actions check"><button class="btn" id="showms">${wd.showScheme}</button>${q.hint ? `<button class="btn sec" id="hintb">${wd.askTip}</button>` : ''}</div>`); body.appendChild(c);
       if (q.hint) c.querySelector('#hintb').onclick = () => say(card, `<div class="tip"><b>${wd.tipName}:</b> ${fmt(q.hint)}</div>`);
       c.querySelector('#showms').onclick = () => {
         if (ta.value.trim().length < 3) return say(card, '<div class="info">Write your answer first, then open the mark points.</div>');
+        const r = q.auto ? q.auto.mark(ta.value, q.marks) : null;
+        if (r && r.error) return say(card, `<div class="info">${esc(r.error)}</div>`);
         ta.readOnly = true; c.remove(); say(card, '');
-        const box = el(`<div class="report points"><h4>${wd.scheme}</h4><p>One mark for each point your answer makes (up to ${q.marks}${q.max ? '; ' + esc(q.max) : ''}). Select a point only if your answer really says it.</p></div>`);
+        const box = el(`<div class="report points"><h4>${wd.scheme}</h4><p>${r ? `Your answer has been checked against these points. It earns ${r.mark} of ${q.marks} ${q.marks === 1 ? 'mark' : 'marks'}.` : `One mark for each point your answer makes (up to ${q.marks}${q.max ? '; ' + esc(q.max) : ''}). Select a point only if your answer really says it.`}</p></div>`);
         const cbs = q.points.map(pt => { const l = el(`<label><input type="checkbox"> <span>${fmt(pt)}</span></label>`); box.appendChild(l); return l.querySelector('input'); });
+        if (r) cbs.forEach((x, k) => { x.checked = !!r.ticks[k]; x.disabled = true; });
         body.appendChild(box);
         const s = el('<div class="actions"><button class="btn">Record my mark</button></div>'); body.appendChild(s);
         s.querySelector('button').onclick = () => {
-          const m = Math.min(q.marks, cbs.filter(x => x.checked).length); s.remove();
+          const m = r ? r.mark : Math.min(q.marks, cbs.filter(x => x.checked).length); s.remove();
           closeQ(card, { exp: null }, m, markLamp(m, q.marks), markStamp(m, q.marks) + (m < q.marks ? '<div class="info">Read the points you missed before the next question.</div>' : ''));
         };
       };
