@@ -207,11 +207,11 @@ code{font-weight:600}
 
 </style>
 
-<meta name="description" content="Chapter 4: Deep Dive Command. Free revision and past-paper practice for Cambridge International AS Level Computer Science 9618.">
+<meta name="description" content="Chapter 4: Deep Dive Command. Free revision and exam-style practice for Cambridge International AS Level Computer Science 9618.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Computer Science Revision Hub">
 <meta property="og:title" content="Deep Dive Command – Chapter 4 · Processor fundamentals">
-<meta property="og:description" content="Chapter 4: Deep Dive Command. Free revision and past-paper practice for Cambridge International AS Level Computer Science 9618.">
+<meta property="og:description" content="Chapter 4: Deep Dive Command. Free revision and exam-style practice for Cambridge International AS Level Computer Science 9618.">
 <meta property="og:url" content="https://draper1974.github.io/as-cs-revision/ch4-deep-dive-command/">
 <meta property="og:image" content="https://draper1974.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -261,7 +261,7 @@ code{font-weight:600}
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const b8 = n => (((n % 256) + 256) % 256).toString(2).padStart(8, '0');
   const nib = s => s.replace(/(.{4})(?=.)/g, '$1 ');
-  const CS = 'Cambridge-style question (not a past paper)';
+  const CS = 'Exam-style question';
 
   // ---------------- assembly simulator ----------------
   // prog: {addr: 'LDD 100', ...}; mem: {addr: value}; returns rows [{addr, w:{col:val}, same:{col:bool}}]
@@ -412,7 +412,7 @@ code{font-weight:600}
     () => { const k = rnd(0, REG.length - 1); const opts = shuffle([k].concat(shuffle([...REG.keys()].filter(x => x !== k)).slice(0, 3))); return MC(`What does the ${REG[k][0]} store?`, opts.map(i => 'It stores ' + REG[i][1] + '.'), opts.indexOf(k), 'Registers store; they never "send" or "count".', `${REG[k][0]}: stores ${REG[k][1]}.`); },
     () => { const k = rnd(0, 3); return MC(`Which component ${COMP[k][1]}?`, COMP.map(c => c[0]), k, 'The ALU calculates; the CU does not calculate, it coordinates.', `${COMP[k][0]}: ${COMP[k][1]}.`); },
     () => MC('What is meant by the stored program concept?', ['Instructions and data are stored in the same memory space / in main memory.', 'Programs are stored on secondary storage so they are not lost.', 'Instructions are stored in the CPU\'s registers.', 'Instructions and data are kept in two separate memories.'], 0, 'Think about where instructions are kept while the program runs.', 'Instructions and data are stored in the same memory space / in main memory.'),
-    () => MC('A student writes: "The Program Counter counts the number of instructions that have been executed." Which correction is right?', ['The PC stores the address of the next instruction to be fetched.', 'The PC counts the number of F-E cycles per second.', 'The PC stores the instruction currently being executed.', 'The statement is correct.'], 0, 'Examiner reports: the PC does not count instructions.', 'The PC stores the address of the next instruction to be fetched.'),
+    () => MC('A student writes: "The Program Counter counts the number of instructions that have been executed." Which correction is right?', ['The PC stores the address of the next instruction to be fetched.', 'The PC counts the number of F-E cycles per second.', 'The PC stores the instruction currently being executed.', 'The statement is correct.'], 0, 'A common mistake is to say the PC counts instructions. It does not.', 'The PC stores the address of the next instruction to be fetched.'),
     () => MC('Which statement about general purpose and special purpose registers is correct?', ['A special purpose register has a specified role in the machine; a general purpose register can be used for all purposes defined by the programmer.', 'A general purpose register can only hold addresses.', 'A special purpose register can be used for anything the programmer wants.', 'The PC is a general purpose register.'], 0, 'In 9618 questions, the ACC is the one general purpose register.', 'Special purpose: a specified role (e.g. PC, MAR). General purpose: used for all purposes defined by the programmer (the ACC).'),
     () => MC('Which statement about the Status Register is correct?', ['It contains bits (flags) that can be set or cleared depending on the result of an operation, e.g. overflow.', 'It sends the status of the CPU to the operating system.', 'It stores the address of the next instruction.', 'It holds the result of the last calculation.'], 0, 'Each bit of the Status Register is a flag.', 'Flags (bits) set or cleared depending on the result of an operation, e.g. an overflow flag.'),
     () => MC('Which statement about the Immediate Access Store (IAS) is correct?', ['It holds all the data and instructions currently in use; it is main memory (RAM).', 'It is secondary storage used to keep programs when the power is off.', 'It is a register inside the CU.', 'It only stores instructions, never data.'], 0, 'IAS = primary memory that the CPU can access directly.', 'The IAS holds all the data and instructions currently in use; it is main memory.'),
@@ -426,7 +426,7 @@ code{font-weight:600}
     () => { const t = pick(RTN); return { label: CS, prompt: `Write the register transfer notation for this stage of the fetch stage: ${t[0]}.`, type: 'text', answer: t[1], accept: [t[1].replace('← [PC] + 1', '← [PC]+1')], hint: 'Use ← and square brackets: [X] is the contents of X; [[MAR]] is the contents of the address held in the MAR.', model: t[1], input: 'rtn' }; },
     () => { const n = rnd(2, 5) * 10 + rnd(0, 9) + 100; const m = rnd(200, 260); const r = pick([['PC', n + 1], ['MAR', n]]); return { label: CS, prompt: `The PC contains ${n}. Address ${n} holds the instruction LDD ${m}. State the contents of the ${r[0]} at the end of the fetch stage.`, type: 'num', answer: r[1], hint: 'Fetch: MAR ← [PC]; PC ← [PC] + 1; MDR ← [[MAR]]; CIR ← [MDR].', model: `${r[0]} = ${r[1]}` }; },
     () => { const n = pick([12, 16, 20, 24, 32]); return { label: CS, prompt: `An address bus has ${n} lines. How many different memory locations can it address?`, type: 'num', answer: 2 ** n, hint: 'Each line carries one bit of the address: n bits give 2ⁿ addresses.', model: `2^${n} = ${(2 ** n).toLocaleString('en-GB').replace(/,/g, ' ')}` }; },
-    () => MC('Which statement about the control bus is correct?', ['It carries signals such as memory read, memory write, interrupt request and timing signals.', 'It carries data from memory to the CU so that the CU can control it.', 'It carries the address of the location to be read.', 'It carries each instruction to the Control Unit.'], 0, 'Examiner reports: the control bus does not carry data or instructions.', 'Signals only: memory read, memory write, interrupt request, timing signals (bidirectional).'),
+    () => MC('Which statement about the control bus is correct?', ['It carries signals such as memory read, memory write, interrupt request and timing signals.', 'It carries data from memory to the CU so that the CU can control it.', 'It carries the address of the location to be read.', 'It carries each instruction to the Control Unit.'], 0, 'A common mistake is to say the control bus carries data or instructions. It carries signals only.', 'Signals only: memory read, memory write, interrupt request, timing signals (bidirectional).'),
     () => { const order = ['MAR ← [PC]', 'PC ← [PC] + 1', 'MDR ← [[MAR]]', 'CIR ← [MDR]']; const k = rnd(1, 3); const opts = order.filter((_, i) => i !== k - 1); return MC(`In the fetch stage, which step comes straight after ${order[k - 1]}?`, opts, opts.indexOf(order[k]), 'MAR first; the PC is incremented; then memory is read into the MDR; then the CIR.', order[k]); },
     () => MC('Why is the address bus unidirectional?', ['Addresses are only ever sent from the CPU (MAR) to memory or input/output.', 'Memory sends addresses back to the CPU after each read.', 'It carries data in both directions.', 'The clock only sends pulses one way.'], 0, 'Who decides which location to use: the CPU or memory?', 'Addresses only travel from the CPU (MAR) to memory / I/O.'),
   ];
@@ -451,7 +451,7 @@ code{font-weight:600}
     () => MC('Why does increasing the clock speed improve performance?', ['More F-E cycles are carried out per second.', 'More instructions can be stored in the cache.', 'More cores can be used.', 'More bits are carried in each transfer.'], 0, 'Say F-E cycles, not "instructions" or "faster".', 'More F-E cycles per second.'),
     () => MC('Why does a larger cache improve performance?', ['More frequently used instructions/data can be stored close to the CPU, so they are fetched faster than from RAM.', 'Cache stores data permanently.', 'Cache increases the clock speed.', 'Cache adds more cores.'], 0, 'Cache stores frequently used instructions and data.', 'More frequently used instructions/data are stored in faster cache, so there are fewer slower fetches from RAM.'),
     () => MC('Which is a drawback of increasing the number of cores?', ['Not all software is designed to use multiple cores.', 'Each core has a lower clock speed.', 'The data bus becomes narrower.', 'The cache becomes smaller.'], 0, 'Think about the software, and about the cores communicating.', 'Not all software can use multiple cores // cores must communicate, adding latency.'),
-    () => MC('How is data transmitted through a USB port?', ['Serially: 1 bit is transferred at a time.', 'In parallel: 8 bits at a time.', 'As an analogue signal.', 'Only from the computer to the device.'], 0, 'Examiner report: many candidates wrongly said parallel.', 'Serially: 1 bit is transferred at a time.'),
+    () => MC('How is data transmitted through a USB port?', ['Serially: 1 bit is transferred at a time.', 'In parallel: 8 bits at a time.', 'As an analogue signal.', 'Only from the computer to the device.'], 0, 'A common mistake is to say USB sends bits in parallel.', 'Serially: 1 bit is transferred at a time.'),
   ];
 
   // ================= Level 5: assembly language and instruction groups =================
@@ -545,22 +545,22 @@ code{font-weight:600}
     () => MC('How can bit manipulation be used to control a device?', ['Each bit represents the state of one device; setting / clearing / toggling a single bit changes the state of that device.', 'The whole program is stored in one bit.', 'Shifting the bits makes the device run faster.', 'The device sends its address on the data bus.'], 0, 'Monitoring = testing a bit; controlling = changing a bit.', 'Change the state of a device by setting / clearing / toggling a single bit.'),
   ];
 
-  // ================= Boss: unused past-paper questions =================
-  const PP = 'Past paper: ';
+  // ================= Boss: exam-style questions on Lessons 1 to 10 =================
+  const ES = 'Exam-style question ';
   const BOSS = [
-    () => ({ label: PP + '9618/11 May/June 2021, Question 3(a) [5]', prompt: 'Complete the description of the role of the registers in the fetch-execute cycle by writing the missing registers. The (1) ___ holds the address of the next instruction to be loaded. This address is sent to the (2) ___. The (3) ___ holds the data fetched from this address. This data is sent to the (4) ___ and the Control Unit decodes the instruction\'s opcode. The (5) ___ is incremented.', type: 'gaps', gaps: [['PC', 'Program Counter'], ['MAR', 'Memory Address Register'], ['MDR', 'Memory Data Register'], ['CIR', 'Current Instruction Register'], ['PC', 'Program Counter']].map((a, i) => ({ label: '(' + (i + 1) + ')', type: 'text', answer: a[0], accept: [a[1]] })), hint: 'Follow the fetch stage: PC to MAR, MAR to MDR, MDR to CIR, and the PC is incremented.', model: '(1) Program Counter (2) Memory Address Register (3) Memory Data Register (4) Current Instruction Register (5) Program Counter' }),
-    () => mkTrace({ label: PP + '9618/11 May/June 2021, Question 3(b) [6]', prompt: 'Complete the trace table for the program currently in main memory. The IX contains 0.', prog: { 200: 'LDD 365', 201: 'CMP 366', 202: 'JPE 209', 203: 'INC ACC', 204: 'STO 365', 205: 'MOV IX', 206: 'LDX 365', 207: 'OUT', 208: 'JMP 200', 209: 'END' }, mem: { 365: 1, 366: 3, 367: 65, 368: 66 }, cols: ['ACC', '365', '366', '367', '368', 'IX', 'Output'], start: 200, ix: 0, ascii: [[65, 'A'], [66, 'B'], [67, 'C'], [68, 'D']], hint: 'MOV IX copies the ACC into the IX. LDX 365 then uses address 365 + IX.' }),
-    () => mkTrace({ label: PP + '9618/12 Oct/Nov 2022, Question 7(a) [5]', prompt: 'Trace the program currently in memory using the trace table, stopping when line 90 is executed for a second time.', prog: { 75: 'LDR #0', 76: 'LDX 110', 77: 'CMI 102', 78: 'JPE 91', 79: 'CMP 103', 80: 'JPN 84', 81: 'ADD 101', 82: 'STO 101', 83: 'JMP 86', 84: 'INC ACC', 85: 'STO 101', 86: 'LDD 100', 87: 'INC ACC', 88: 'STO 100', 89: 'INC IX', 90: 'JMP 76', 91: 'END' }, mem: { 100: 0, 101: 0, 102: 112, 103: 4, 110: 1, 111: 4, 112: 0 }, cols: ['ACC', 'IX', '100', '101', '102', '103', '110', '111', '112'], start: 75, stopAt: [90, 2], hint: 'CMI 102: address 102 holds 112, so compare the ACC with the contents of address 112.' }),
-    () => mkTrace({ label: PP + '9618/13 Oct/Nov 2022, Question 6(a)(i) [4]', prompt: 'Trace the program currently in memory using the trace table.', prog: { 75: 'LDR #0', 76: 'LDD 100', 77: 'CMP #2', 78: 'JPE 91', 79: 'LDX 110', 80: 'SUB #32', 81: 'CMP #65', 82: 'JPN 86', 83: 'LDM #1', 84: 'ADD 101', 85: 'STO 101', 86: 'LDM #1', 87: 'ADD 100', 88: 'STO 100', 89: 'INC IX', 90: 'JMP 76', 91: 'LDD 101', 92: 'ADD #48', 93: 'OUT', 94: 'END' }, mem: { 100: 1, 101: 0, 110: 97, 111: 98, 112: 97 }, cols: ['ACC', 'IX', '100', '101', '110', '111', '112', 'Output'], start: 75, ascii: [[49, '1'], [50, '2'], [51, '3'], [52, '4'], [65, 'A'], [66, 'B'], [67, 'C'], [68, 'D']], hint: 'The loop stops when address 100 contains 2. ADD #48 turns a number into its ASCII digit.' }),
-    () => mkTrace({ label: PP + '9618/11 Oct/Nov 2022, Question 6(a)(i) [4]', prompt: 'Trace the program currently in memory using the trace table.', prog: { 77: 'LDR #0', 78: 'LDX 110', 79: 'CMP #35', 80: 'JPE 92', 81: 'ADD 100', 82: 'STO 101', 83: 'LDM #1', 84: 'ADD 100', 85: 'STO 100', 86: 'INC IX', 87: 'LDX 110', 88: 'CMP #35', 89: 'JPN 81', 90: 'LDD 100', 91: 'ADD #48', 92: 'OUT', 93: 'END' }, mem: { 100: 0, 101: 0, 110: 66, 111: 65, 112: 35 }, cols: ['ACC', 'IX', '100', '101', '110', '111', '112', 'Output'], start: 77, ascii: [[49, '1'], [50, '2'], [51, '3'], [52, '4'], [65, 'A'], [66, 'B'], [67, 'C'], [68, 'D']], hint: 'The loop ends when the character loaded is 35. 90 LDD 100 then ADD #48 makes an ASCII digit.' }),
-    () => ({ label: PP + '9618/11 Oct/Nov 2022, Question 6(a)(ii) [1]', prompt: 'State the purpose of this part of an assembly language program: LDD 100 · STO 165 · LDD 101 · STO 100 · LDD 165 · STO 101', type: 'mc', options: ['It swaps the contents of memory addresses 100 and 101.', 'It copies address 100 into address 101.', 'It adds the contents of 100 and 101.', 'It clears addresses 100 and 101.'], answer: 0, hint: 'Address 165 is used to hold a value for a while.', model: 'Swaps the contents of memory address 100 and 101.' }),
-    () => ({ label: PP + '9618/13 May/June 2022, Question 3(a) [3]', prompt: 'Main memory: 100: 101 · 101: 67 · 102: 104 · 103: 100 · 104: 68. Write the value stored in the accumulator after the execution of each instruction.', type: 'gaps', gaps: [['LDM #103', 103], ['LDD 102', 104], ['LDI 103', 101]].map(g => ({ label: g[0], type: 'num', answer: run({ 0: g[0], 1: 'END' }, { 100: 101, 101: 67, 102: 104, 103: 100, 104: 68 }, { start: 0 }).acc })), hint: 'LDI: follow the address twice.', model: 'LDM #103: 103 · LDD 102: 104 · LDI 103: 101' }),
-    () => { const mem = { 10: 1, 11: 3, 12: 5, 13: 11, 14: 10, 15: 16, 16: 12 }; const progs = [['1: LDI 15 · SUB #1', ['LDI 15', 'SUB #1']], ['2: LDD 14 · ADD 11', ['LDD 14', 'ADD 11']], ['3: LDM #11 · ADD #3 · SUB 16', ['LDM #11', 'ADD #3', 'SUB 16']], ['4: LDR #2 · LDX 14 · ADD #2', ['LDR #2', 'LDX 14', 'ADD #2']]]; return { label: PP + '9618/12 May/June 2024, Question 5(a) [4]', prompt: 'Memory: 10: 1 · 11: 3 · 12: 5 · 13: 11 · 14: 10 · 15: 16 · 16: 12. The ACC contains 10 and the IX contains 0. Write the content of the ACC after each program has run (each program starts from these values).', type: 'gaps', gaps: progs.map(p => ({ label: 'Program ' + p[0], type: 'num', answer: run(Object.fromEntries(p[1].concat(['END']).map((x, i) => [i, x])), mem, { start: 0, acc: 10, ix: 0 }).acc })), hint: 'LDI: two steps. LDX: add the IX first. SUB 16 subtracts the contents of address 16.', model: '11 · 13 · 2 · 14' }; },
-    () => { const mem = { 25: 0b11000110, 26: 0b11100001, 27: 0b10000001, 28: 0b11001101, 29: 0b00001111 }; const progs = ['XOR 29', 'AND #29', 'OR B11111111']; return { label: PP + '9618/12 May/June 2024, Question 5(b) [3]', prompt: 'Memory: 25: 11000110 · 26: 11100001 · 27: 10000001 · 28: 11001101 · 29: 00001111. The binary number 01000110 is reloaded into the ACC before each program is run. Write the content of the ACC after each program.', type: 'gaps', gaps: progs.map(p => ({ label: p, type: 'bin', answer: b8(run({ 0: p, 1: 'END' }, mem, { start: 0, acc: 0b01000110 }).acc) })), hint: 'XOR 29 uses the contents of address 29; AND #29 uses the number 29 (00011101).', model: '0100 1001 · 0000 0100 · 1111 1111' }; },
-    () => ({ label: PP + '9618/13 May/June 2022, Question 3(c) [3]', prompt: 'The binary value 00111101 is stored in memory address 200. Each instruction is performed on the data in address 200. Write the result of each instruction.', type: 'gaps', gaps: [['XOR B11110000', 0b11110000, 'x'], ['OR B01010101', 0b01010101, 'o'], ['AND B11111111', 0b11111111, 'a']].map(g => ({ label: g[0], type: 'bin', answer: b8(g[2] === 'x' ? 0b00111101 ^ g[1] : g[2] === 'o' ? 0b00111101 | g[1] : 0b00111101 & g[1]) })), hint: 'Work one column at a time.', model: '1100 1101 · 0111 1101 · 0011 1101' }),
-    () => { const mem = { 50: 0b01001101, 51: 0b10001111 }; const ins = ['XOR B00011111', 'AND 50', 'LSL #3', 'OR 51']; return { label: PP + '9618/12 Oct/Nov 2022, Question 7(b)(i)–(iv) [4]', prompt: 'Address 50 contains 01001101 and address 51 contains 10001111. The ACC contains 01010011 before each instruction. Show the contents of the ACC after each instruction.', type: 'gaps', gaps: ins.map(p => ({ label: p, type: 'bin', answer: b8(run({ 0: p, 1: 'END' }, mem, { start: 0, acc: 0b01010011 }).acc) })), hint: 'AND 50 and OR 51 use the contents of those addresses.', model: '0100 1100 · 0100 0001 · 1001 1000 · 1101 1111' }; },
-    () => ({ label: PP + '9618/13 Oct/Nov 2022, Question 6(b)(i)–(iii) [3]', prompt: 'Show the contents of the ACC after each instruction.', type: 'gaps', gaps: [['00110110', 'AND B01001100'], ['10010101', 'OR B01001111'], ['10011101', 'LSR #2']].map(g => ({ label: `ACC ${g[0]}, then ${g[1]}`, type: 'bin', answer: b8(run({ 0: g[1], 1: 'END' }, {}, { start: 0, acc: parseInt(g[0], 2) }).acc) })), hint: 'LSR: zeros come in on the left.', model: '0000 0100 · 1101 1111 · 0010 0111' }),
-    () => ({ label: PP + '9618/11 Oct/Nov 2022, Question 6(b)(i)–(iii) [3]', prompt: 'The ACC contains 10010011 before each instruction. Show the result after each instruction.', type: 'gaps', gaps: ['XOR B00011111', 'AND B11110000', 'OR B11001100'].map(p => ({ label: p, type: 'bin', answer: b8(run({ 0: p, 1: 'END' }, {}, { start: 0, acc: 0b10010011 }).acc) })), hint: 'XOR toggles where the mask has a 1.', model: '1000 1100 · 1001 0000 · 1101 1111' }),
+    () => ({ label: ES + '[5]', prompt: 'The processor is about to fetch the instruction stored at address 40. Write the name of the register described by each statement. (1) It held the value 40 before the fetch began. (2) It is given the value 40 so that memory location 40 can be accessed. (3) It receives the instruction that is read from location 40. (4) It holds the instruction while the Control Unit decodes it. (5) It holds the value 41 at the end of the fetch stage.', type: 'gaps', gaps: [['PC', 'Program Counter'], ['MAR', 'Memory Address Register'], ['MDR', 'Memory Data Register'], ['CIR', 'Current Instruction Register'], ['PC', 'Program Counter']].map((a, i) => ({ label: '(' + (i + 1) + ')', type: 'text', answer: a[0], accept: [a[1]] })), hint: 'Follow the address: it starts in the PC, is copied to the MAR, the instruction arrives in the MDR and moves to the CIR. Which register is then incremented?', model: '(1) Program Counter (PC) (2) Memory Address Register (MAR) (3) Memory Data Register (MDR) (4) Current Instruction Register (CIR) (5) Program Counter (PC)' }),
+    () => mkTrace({ label: ES + '[6]', prompt: 'The IX contains 0. Complete the trace table for the program currently in main memory.', prog: { 300: 'LDD 400', 301: 'MOV IX', 302: 'LDX 401', 303: 'OUT', 304: 'LDD 400', 305: 'DEC ACC', 306: 'STO 400', 307: 'CMP #0', 308: 'JPN 300', 309: 'END' }, mem: { 400: 2, 401: 87, 402: 69, 403: 83 }, cols: ['ACC', 'IX', '400', '401', '402', '403', 'Output'], start: 300, ix: 0, ascii: [[65, 'A'], [69, 'E'], [83, 'S'], [87, 'W']], hint: 'MOV IX copies the ACC into the IX, so LDX 401 loads from address 401 + IX. The loop repeats while the counter in address 400 is not 0.' }),
+    () => mkTrace({ label: ES + '[5]', prompt: 'Trace the program currently in memory using the trace table. Stop when the instruction at address 57 has been executed for the second time.', prog: { 50: 'LDR #0', 51: 'LDX 120', 52: 'CMI 110', 53: 'JPE 58', 54: 'ADD 111', 55: 'STO 111', 56: 'INC IX', 57: 'JMP 51', 58: 'END' }, mem: { 110: 123, 111: 2, 120: 5, 121: 6, 122: 9, 123: 9 }, cols: ['ACC', 'IX', '110', '111', '120', '121', '122', '123'], start: 50, stopAt: [57, 2], hint: 'CMI 110: address 110 holds 123, so the ACC is compared with the contents of address 123.' }),
+    () => mkTrace({ label: ES + '[4]', prompt: 'Trace the program currently in memory using the trace table.', prog: { 20: 'LDR #0', 21: 'LDX 70', 22: 'CMP #0', 23: 'JPE 31', 24: 'CMP #65', 25: 'JPN 29', 26: 'LDD 61', 27: 'INC ACC', 28: 'STO 61', 29: 'INC IX', 30: 'JMP 21', 31: 'LDD 61', 32: 'ADD #48', 33: 'OUT', 34: 'END' }, mem: { 61: 0, 70: 65, 71: 66, 72: 0 }, cols: ['ACC', 'IX', '61', '70', '71', '72', 'Output'], start: 20, ascii: [[48, '0'], [49, '1'], [50, '2'], [65, 'A'], [66, 'B']], hint: 'The loop stops when the character loaded is 0. Address 61 counts the letters A; ADD #48 turns that count into the ASCII code of a digit.' }),
+    () => mkTrace({ label: ES + '[4]', prompt: 'Trace the program currently in memory using the trace table.', prog: { 40: 'LDR #0', 41: 'LDX 95', 42: 'CMP #0', 43: 'JPE 48', 44: 'ADD 90', 45: 'STO 90', 46: 'INC IX', 47: 'JMP 41', 48: 'LDD 90', 49: 'ADD #48', 50: 'OUT', 51: 'END' }, mem: { 90: 1, 95: 3, 96: 2, 97: 0 }, cols: ['ACC', 'IX', '90', '95', '96', '97', 'Output'], start: 40, ascii: [[52, '4'], [53, '5'], [54, '6'], [55, '7']], hint: 'Each value loaded is added to the running total in address 90. The loop ends when the value loaded is 0.' }),
+    () => ({ label: ES + '[1]', prompt: 'State the purpose of this part of an assembly language program: LDD 150 · ADD 150 · STO 150', type: 'mc', options: ['It doubles the value stored in memory address 150.', 'It adds 150 to the value stored in address 150.', 'It copies the value in address 150 into the ACC and leaves memory unchanged.', 'It stores the number 300 in address 150.'], answer: 0, hint: 'ADD 150 has no #, so it adds the contents of address 150, not the number 150.', model: 'It doubles the contents of address 150 (the value is added to itself and stored back).' }),
+    () => { const mem = { 60: 63, 61: 25, 62: 60, 63: 41, 64: 62 }; return { label: ES + '[3]', prompt: 'Main memory: 60: 63 · 61: 25 · 62: 60 · 63: 41 · 64: 62. Write the value in the accumulator after each instruction is executed. Each instruction is executed separately.', type: 'gaps', gaps: ['LDD 61', 'LDI 64', 'LDM #63'].map(g => ({ label: g, type: 'num', answer: run({ 0: g, 1: 'END' }, mem, { start: 0 }).acc })), hint: 'LDM uses the number itself, LDD the contents of the address, and LDI follows the address twice.', model: 'LDD 61: 25 · LDI 64: 60 · LDM #63: 63' }; },
+    () => { const mem = { 20: 4, 21: 9, 22: 23, 23: 2, 24: 7, 25: 21 }; const progs = [['1: LDI 25 · ADD #3', ['LDI 25', 'ADD #3']], ['2: LDD 22 · SUB 24', ['LDD 22', 'SUB 24']], ['3: LDM #20 · ADD 21 · INC ACC', ['LDM #20', 'ADD 21', 'INC ACC']], ['4: LDR #3 · LDX 20 · ADD 23', ['LDR #3', 'LDX 20', 'ADD 23']]]; return { label: ES + '[4]', prompt: 'Memory: 20: 4 · 21: 9 · 22: 23 · 23: 2 · 24: 7 · 25: 21. Before each program runs, the ACC contains 5 and the IX contains 0. Write the content of the ACC after each program has run.', type: 'gaps', gaps: progs.map(p => ({ label: 'Program ' + p[0], type: 'num', answer: run(Object.fromEntries(p[1].concat(['END']).map((x, i) => [i, x])), mem, { start: 0, acc: 5, ix: 0 }).acc })), hint: 'LDI takes two steps; LDX adds the IX to the address first; an operand with no # means the contents of that address.', model: '12 · 16 · 30 · 4' }; },
+    () => { const mem = { 40: 0b10110001, 41: 0b00111100 }; const progs = ['AND 41', 'XOR #40', 'OR B00000101']; return { label: ES + '[3]', prompt: 'Address 40 contains 10110001 and address 41 contains 00111100. The ACC is reset to 11001010 before each instruction is run. Write the content of the ACC after each instruction.', type: 'gaps', gaps: progs.map(p => ({ label: p, type: 'bin', answer: b8(run({ 0: p, 1: 'END' }, mem, { start: 0, acc: 0b11001010 }).acc) })), hint: 'AND 41 uses the contents of address 41; XOR #40 uses the number 40 (00101000).', model: '0000 1000 · 1110 0010 · 1100 1111' }; },
+    () => ({ label: ES + '[3]', prompt: 'Memory address 75 holds the binary value 10100110. Each instruction is applied to this value separately. Write the result of each instruction.', type: 'gaps', gaps: [['XOR B00001111', 'x', 0b00001111], ['AND B11000011', 'a', 0b11000011], ['OR B00011000', 'o', 0b00011000]].map(g => ({ label: g[0], type: 'bin', answer: b8(g[1] === 'x' ? 0b10100110 ^ g[2] : g[1] === 'a' ? 0b10100110 & g[2] : 0b10100110 | g[2]) })), hint: 'Line the mask up under the value and work one column at a time.', model: '1010 1001 · 1000 0010 · 1011 1110' }),
+    () => { const mem = { 70: 0b11100100, 71: 0b00010111 }; const ins = ['AND 70', 'LSR #2', 'OR 71', 'XOR B11110000']; return { label: ES + '[4]', prompt: 'Address 70 contains 11100100 and address 71 contains 00010111. The ACC contains 10110010 before each instruction. Show the contents of the ACC after each instruction.', type: 'gaps', gaps: ins.map(p => ({ label: p, type: 'bin', answer: b8(run({ 0: p, 1: 'END' }, mem, { start: 0, acc: 0b10110010 }).acc) })), hint: 'AND 70 and OR 71 use the contents of those addresses. LSR #2 moves every bit two places right and brings in zeros on the left.', model: '1010 0000 · 0010 1100 · 1011 0111 · 0100 0010' }; },
+    () => ({ label: ES + '[3]', prompt: 'Show the contents of the ACC after each instruction.', type: 'gaps', gaps: [['01110001', 'OR B10000100'], ['11011010', 'AND B00111100'], ['00101011', 'LSL #2']].map(g => ({ label: `ACC ${g[0]}, then ${g[1]}`, type: 'bin', answer: b8(run({ 0: g[1], 1: 'END' }, {}, { start: 0, acc: parseInt(g[0], 2) }).acc) })), hint: 'LSL: every bit moves left, zeros come in on the right and bits that leave the left end are lost.', model: '1111 0101 · 0001 1000 · 1010 1100' }),
+    () => ({ label: ES + '[3]', prompt: 'The ACC contains 01101100 before each instruction. Show the result after each instruction.', type: 'gaps', gaps: ['AND B00001111', 'XOR B11111111', 'OR B00110000'].map(p => ({ label: p, type: 'bin', answer: b8(run({ 0: p, 1: 'END' }, {}, { start: 0, acc: 0b01101100 }).acc) })), hint: 'XOR with all 1s flips every bit; AND with 0 clears a bit; OR with 1 sets a bit.', model: '0000 1100 · 1001 0011 · 0111 1100' }),
   ];
 
   const LEVELS = [
@@ -574,7 +574,7 @@ code{font-weight:600}
     { id: 8, name: 'Level 8: The two-pass assembler', lesson: 'Lesson 8', gens: L8, count: 6 },
     { id: 9, name: 'Level 9: Binary shifts', lesson: 'Lesson 9', gens: L9, count: 7 },
     { id: 10, name: 'Level 10: Bit manipulation', lesson: 'Lesson 10', gens: L10, count: 6 },
-    { id: 11, name: 'Boss level: past-paper questions', lesson: 'Lessons 1–10', gens: BOSS, count: BOSS.length, fixed: true },
+    { id: 11, name: 'Boss level: exam-style questions', lesson: 'Lessons 1–10', gens: BOSS, count: BOSS.length, fixed: true },
   ];
   const api = { LEVELS, check, run, runInstr, traceModel, traceRowOk, b8, nib, listing, OPC, asr, csl, csr };
   if (typeof module !== 'undefined') module.exports = api; else root.PF = api;
@@ -592,7 +592,7 @@ const RECAP = {
   8: 'First pass: reads the source code one line at a time, removes comments and white space, checks the opcode, adds labels and their addresses to the symbol table. Second pass: reads each line again, replaces mnemonics with opcodes and labels with addresses, and generates the object code.',
   9: 'Logical shifts: zeros come in, bits shifted out are lost (LSL #n × 2ⁿ, LSR #n ÷ 2ⁿ). Arithmetic right shift: the sign bit is copied into the MSB. Cyclic shift: bits that leave one end come back in at the other.',
   10: 'AND with 0 clears a bit, AND with 1 keeps it. OR with 1 sets a bit. XOR with 1 toggles a bit. To test a bit: AND with a mask that has a 1 in that bit only, then compare with 0. Monitor = test a bit; control = set / clear / toggle a bit.',
-  11: 'Real past-paper questions that are not used in the lessons, including the long trace tables. Read every instruction carefully: # or no #? Which register changes?',
+  11: 'Exam-style questions on all ten lessons, including long trace tables. Read every instruction carefully: # or no #? Which register changes?',
 };
 const fmtPF = s => esc(s).replace(/\b([01]{8})\b/g, m => '<code>' + PF.nib(m) + '</code>').replace(/\b((?:LDM|LDD|LDI|LDX|LDR|STO|ADD|SUB|INC|DEC|JMP|JPE|JPN|CMP|CMI|AND|OR|XOR|LSL|LSR|MOV|OUT|IN|END)(?: (?:#\d+|B[01]+|&[0-9A-F]+|IX|ACC|\d+|[A-Z]+))?)\b/g, '<code>$1</code>');
 function tbl(head, rows, cls = '') { return `<table class="t ${cls}"><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`; }
@@ -644,13 +644,13 @@ const $id = id => document.getElementById(id);
 <script>
 // Deep Dive Command: Chapter 4 Processor fundamentals. Wraps the existing Processor game (PF simulator, generators, checker) unchanged.
 (function () {
-  const CS = 'Cambridge-style question (not a past paper)';
+  const CS = 'Exam-style question';
   const sentences = s => s.split(/(?<=\.)\s+(?=[A-Z'"‘(])/).filter(Boolean);
   const marksOf = label => (label.match(/\[(\d+)\]/) || [])[1];
   const norm = (o, boss) => {
     const m = boss ? marksOf(o.label) : null;
     const qhtml = fmtPF(o.prompt) + (m ? ` <b>[${m}]</b>` : '');
-    const label = boss ? 'Past-paper question' : CS;
+    const label = CS;
     const modelHTML = o.type === 'trace' ? '<p>Model answer (values in brackets do not change the register or location: you may write them or leave them blank):</p>' + traceGrid(o, null, null, PF.traceModel(o))
       : `<p>Model answer: ${o.input === 'rtn' ? esc(o.model) : fmtPF(o.model)}</p>`;
     if (o.type === 'mc') return { ...o, type: 'mc', label, qhtml, html: sideTables(o), opts: o.options, a: o.answer, expHTML: modelHTML };
@@ -719,7 +719,7 @@ const $id = id => document.getElementById(id);
     8: ['The Codebook', 'The two-pass assembler', 'The first pass writes the codebook of labels; the second pass turns every line into object code.'],
     9: ['The Ballast Tanks', 'Binary shifts', 'Shift the bits left and right, logically, arithmetically and cyclically, to trim the boat.'],
     10: ['The Switch Panel', 'Bit manipulation', 'Eight switches, eight devices. Test, set, clear and toggle single bits with AND, OR and XOR masks.'],
-    11: ['The Admiralty Inspection', 'Real exam questions on Lessons 1 to 10', 'Surface for inspection: real Paper 1 questions, including the long trace tables. Every answer is marked automatically.'],
+    11: ['The Admiralty Inspection', 'Exam-style questions on Lessons 1 to 10', 'Surface for inspection: exam-style questions on every station, including long trace tables. Every answer is marked automatically.'],
   };
   const rooms = {};
   for (const id in ROOMS) {
@@ -756,22 +756,22 @@ const $id = id => document.getElementById(id);
 
   window.W = {
     key: 'deep-dive-command-ch4-v1', legacyKeys: ['pf-progress'],
-    legacy(best, MAX) { const old = JSON.parse(localStorage.getItem('pf-progress') || '{}'); for (const k in old) if (MAX[k] != null && old[k] && typeof old[k].best === 'number') best[k] = Math.min(Math.round(old[k].best * 2), MAX[k]); },
+    legacy(best, MAX) { let old = {}; try { old = JSON.parse(localStorage.getItem('pf-progress') || '{}'); } catch (e) { old = {}; } for (const k in old) if (MAX[k] != null && old[k] && typeof old[k].best === 'number') best[k] = Math.min(Math.round(old[k].best * 2), MAX[k]); },
     titleHTML: 'Deep Dive <em>Command</em>', kicker: 'AS Computer Science 9618 · Chapter 4',
     intro: ['You have command of the research submarine <b>Nautilus Seven</b>. Its processor runs every pump, valve and light, one fetch-execute cycle at a time.',
-      'Dive deeper through ten stations, one for each lesson, from the registers to the switch panel, then surface for the Admiralty Inspection of real Paper 1 questions.'],
+      'Dive deeper through ten stations, one for each lesson, from the registers to the switch panel, then surface for the Admiralty Inspection of exam-style questions.'],
     startLabel: 'Take the controls', heroHTML, heroStart,
     how: [['Ten dives', 'One for each lesson, each with a briefing you can reopen at any time. New numbers and programs every time you dive.'],
       ['Two soundings', 'Miss on the first sounding and the captain gives you a tip and one more try. Questions with only two choices get one sounding.'],
       ['Depth lamps', 'Gold for a first-try answer (2 points), silver for the second sounding (1), half gold if half a trace or table is right, dark if off course.'],
-      ['Live simulator', 'Every answer is worked out by a built-in assembly simulator. Best scores are kept in this browser.']],
+      ['Live simulator', 'Every answer is worked out by a built-in assembly simulator. Your progress is saved in this browser.']],
     mapKicker: 'Dive plan', mapTitle: 'Choose a dive',
-    sections: [{ title: '4.1 CPU architecture', ids: [1, 2, 3, 4] }, { title: '4.2 Assembly language', ids: [5, 6, 7, 8] }, { title: '4.3 Bit manipulation', ids: [9, 10] }, { title: 'Surface · Real exam questions', ids: [11] }],
+    sections: [{ title: '4.1 CPU architecture', ids: [1, 2, 3, 4] }, { title: '4.2 Assembly language', ids: [5, 6, 7, 8] }, { title: '4.3 Bit manipulation', ids: [9, 10] }, { title: 'Surface · Exam-style questions', ids: [11] }],
     rooms, levels, cardTop, extraRenderers,
     words: { counter: 'DEPTH', levelCounter: 'DIVE', counterLong: 'Total depth', pointsSecured: 'metres dived', q: 'Task', qPlural: 'tasks', notYet: 'Not dived yet',
       brief: 'Captain’s briefing', bossRules: 'Inspection rules', startLevel: 'Dive', startBoss: 'Start the inspection', backToMap: 'Back to the dive plan',
       first: 'Course correct · +2', second: 'Correct on the second sounding · +1', lost: 'Off course · +0', alarm: 'Sonar warning.', tipName: 'The captain says', retry: 'Take one more sounding.',
-      report: 'Logbook', next: 'Next task', toReport: 'See the dive report', bossMark: 'Inspection mark', showScheme: 'Show the mark scheme', askTip: 'Ask the captain', scheme: 'Mark scheme',
+      report: 'Logbook', next: 'Next task', toReport: 'See the dive report', bossMark: 'Inspection mark', showScheme: 'Show the mark points', askTip: 'Ask the captain', scheme: 'Mark points',
       levelReport: 'Dive report', bossReport: 'Inspection report', again: 'Dive again', againBoss: 'Sit it again' },
     ranks: [[0, 'Deckhand'], [0.2, 'Sonar operator'], [0.5, 'Navigator'], [0.75, 'First officer'], [0.93, 'Captain']],
     verdicts: { hi: 'A perfect dive: captain standard.', mid: 'Back safely, with a few wrong turns. Read the logbook for the tasks you missed, then dive again.', lo: 'Off course. Reopen the captain’s briefing, then dive again.',
@@ -840,7 +840,7 @@ const $id = id => document.getElementById(id);
       });
       app.appendChild(g);
     });
-    app.appendChild(el(`<p class="reset small pmuted">Scores are kept in this browser only. <button class="linkbtn" id="reset">Reset my scores</button></p>`));
+    app.appendChild(el(`<p class="reset small pmuted">Your progress is saved in this browser. <button class="linkbtn" id="reset">Reset my scores</button></p>`));
     $id('reset').onclick = () => {
       $id('reset').outerHTML = '<span>Are you sure? This clears every best score. <button class="linkbtn" id="yes">Yes, reset</button> <button class="linkbtn" id="no">No</button></span>';
       $id('yes').onclick = () => { store = { best: {} }; save(); try { (W.legacyKeys || []).forEach(k => localStorage.removeItem(k)); } catch (e) {} map(); };
@@ -849,7 +849,7 @@ const $id = id => document.getElementById(id);
   }
 
   const notesHTML = L => L.boss
-    ? `<div class="notes"><h3>${wd.bossRules}</h3><ul><li>Real past-paper questions. Write your answer as you would in the exam, then select each mark-scheme point your answer makes.</li><li>Select a point only if your answer really makes it. Your mark for each question is capped at its marks.</li><li>Use the key words, and apply your answer to the situation in the question.</li></ul></div>`
+    ? `<div class="notes"><h3>${wd.bossRules}</h3><ul><li>Exam-style questions. Write your answer as you would in the exam, then select each mark point your answer makes.</li><li>Select a point only if your answer really makes it. Your mark for each question is capped at its marks.</li><li>Use the key words, and apply your answer to the situation in the question.</li></ul></div>`
     : `<div class="notes"><h3>${wd.brief}</h3><ul>${L.recap.map(r => `<li>${fmt(r)}</li>`).join('')}</ul></div>`;
   const bossAuto = L => L.boss && L.auto;
   const notesFor = L => bossAuto(L) ? `<div class="notes"><h3>${wd.bossRules}</h3><ul>${L.recap.map(r => `<li>${fmt(r)}</li>`).join('')}</ul></div>` : notesHTML(L);
@@ -866,7 +866,7 @@ const $id = id => document.getElementById(id);
 
   function start(L) {
     const qs = L.make().map(q => q.type === 'mc' && !q.noShuffle ? shuffleMC(q) : q);
-    state = { L, qs, i: 0, score: 0, max: L.max, lamps: qs.map(() => '') };
+    state = { L, qs, i: 0, score: 0, max: L.max, lamps: qs.map(() => ''), prevBest: store.best[L.id] };
     show();
   }
   const shuffleMC = q => { const idx = shuffle(q.opts.map((_, i) => i)); return { ...q, opts: idx.map(i => q.opts[i]), a: idx.indexOf(q.a) }; };
@@ -880,7 +880,7 @@ const $id = id => document.getElementById(id);
     const q = qs[i]; state.tries = 0; state.done = false;
     app.appendChild(el(`<div class="qtop"><span class="where">${W.rooms[L.id].name} · ${L.boss ? 'Question' : wd.q} ${i + 1} of ${qs.length}</span>${lampsHTML()}</div>`));
     const card = el(`<section class="panel qcard" data-type="${q.type}"></section>`);
-    const label = q.label || (L.boss ? 'Past-paper question' : 'Cambridge-style question (not a past paper)');
+    const label = q.label || 'Exam-style question';
     const pts = q.ptsText || (selfMarked(q) ? `${q.marks} ${q.marks === 1 ? 'mark' : 'marks'}` : (q.type === 'mc' && q.opts.length <= 2 ? '2 points · one try' : '2 points first try · 1 point second try'));
     card.appendChild(el(`<div class="qmeta"><span class="label">${label}</span><span class="pts">${pts}</span></div>`));
     if (q.stem) card.appendChild(el(`<div class="stem">${fmt(q.stem)}</div>`));
@@ -895,6 +895,7 @@ const $id = id => document.getElementById(id);
   const say = (card, html) => { card.querySelector('.fb').innerHTML = html; };
   function closeQ(card, q, gained, lamp, stampHTML) {
     state.done = true; state.score += gained; state.lamps[state.i] = lamp;
+    if (state.score > (store.best[state.L.id] || 0)) { store.best[state.L.id] = Math.min(state.score, state.max); save(); }
     card.querySelectorAll('select, input, textarea, button.opt').forEach(e => e.disabled = true);
     card.querySelectorAll('.check').forEach(b => b.remove());
     let h = stampHTML;
@@ -968,7 +969,7 @@ const $id = id => document.getElementById(id);
         attempt(card, q, ok, () => Object.entries(btns).forEach(([k, b]) => { if (q.a.includes(+k)) b.classList.add('right'); else if (chosen.has(+k)) b.classList.add('wrong'); }), `${right} of your ${chosen.size} choices ${right === 1 ? 'is' : 'are'} right; there ${q.a.length === 1 ? 'is' : 'are'} ${q.a.length} to find.`);
       };
     },
-    bossmatch(q, body, card) { // past-paper matching or choose-from-list, auto-marked with a mark scale
+    bossmatch(q, body, card) { // exam-style matching or choose-from-list, auto-marked with a mark scale
       body.appendChild(el(`<p class="qtext">${fmt(q.q)} <b>[${q.marks}]</b></p>`));
       const rows = q.items.map(it => {
         const r = el(`<div class="srow"><span class="t">${fmt(it.t)}</span></div>`);
@@ -1027,7 +1028,7 @@ const $id = id => document.getElementById(id);
       const c = el(`<div class="actions check"><button class="btn" id="showms">${wd.showScheme}</button>${q.hint ? `<button class="btn sec" id="hintb">${wd.askTip}</button>` : ''}</div>`); body.appendChild(c);
       if (q.hint) c.querySelector('#hintb').onclick = () => say(card, `<div class="tip"><b>${wd.tipName}:</b> ${fmt(q.hint)}</div>`);
       c.querySelector('#showms').onclick = () => {
-        if (ta.value.trim().length < 3) return say(card, '<div class="info">Write your answer first, then open the mark scheme.</div>');
+        if (ta.value.trim().length < 3) return say(card, '<div class="info">Write your answer first, then open the mark points.</div>');
         ta.readOnly = true; c.remove(); say(card, '');
         const box = el(`<div class="report points"><h4>${wd.scheme}</h4><p>One mark for each point your answer makes (up to ${q.marks}${q.max ? '; ' + esc(q.max) : ''}). Select a point only if your answer really says it.</p></div>`);
         const cbs = q.points.map(pt => { const l = el(`<label><input type="checkbox"> <span>${fmt(pt)}</span></label>`); box.appendChild(l); return l.querySelector('input'); });
@@ -1044,8 +1045,8 @@ const $id = id => document.getElementById(id);
 
   function finish() {
     const { L, score, max } = state;
-    const prev = store.best[L.id]; const isNew = prev == null || score > prev;
-    if (isNew) { store.best[L.id] = score; save(); }
+    const prev = state.prevBest; const isNew = prev == null || score > prev;
+    store.best[L.id] = Math.max(store.best[L.id] || 0, score); save();
     screen('end');
     const pct = score / max, v = W.verdicts;
     const verdict = L.boss ? (pct >= 0.8 ? v.bossHi : pct >= 0.5 ? v.bossMid : v.bossLo) : (pct >= 0.875 ? v.hi : pct >= 0.5 ? v.mid : v.lo);
