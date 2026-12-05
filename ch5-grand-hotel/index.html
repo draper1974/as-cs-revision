@@ -188,11 +188,11 @@ pre.code{background:var(--tint);border-radius:10px;padding:12px 14px;font-family
 
 </style>
 
-<meta name="description" content="Chapter 5: The Grand Hotel. Free revision and past-paper practice for Cambridge International AS Level Computer Science 9618.">
+<meta name="description" content="Chapter 5: The Grand Hotel. Free revision and exam-style practice for Cambridge International AS Level Computer Science 9618.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Computer Science Revision Hub">
 <meta property="og:title" content="The Grand Hotel – Chapter 5 · System software">
-<meta property="og:description" content="Chapter 5: The Grand Hotel. Free revision and past-paper practice for Cambridge International AS Level Computer Science 9618.">
+<meta property="og:description" content="Chapter 5: The Grand Hotel. Free revision and exam-style practice for Cambridge International AS Level Computer Science 9618.">
 <meta property="og:url" content="https://draper1974.github.io/as-cs-revision/ch5-grand-hotel/">
 <meta property="og:image" content="https://draper1974.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -245,30 +245,30 @@ const LEVELS = [
       { type: 'mc', q: 'Which of these is system software?', opts: ['A web browser', 'An operating system', 'A spreadsheet', 'A video game'], a: 1,
         hint: 'System software manages and controls the hardware. The others each do a task for the user.',
         ex: 'The operating system is system software. A web browser, a spreadsheet and a game are application software: they carry out a task for the user.' },
-      { type: 'mc', q: 'A question asks: "State one purpose of the Operating System." Which answer earns the mark?', opts: ['Memory management', 'It runs the computer', 'To provide a platform for software to run', 'To store the user’s files'], a: 2,
+      { type: 'mc', q: 'An exam question asks for one reason why a laptop needs an operating system. Which answer gives a purpose of the OS?', opts: ['Memory management', 'It runs the computer', 'It gives application software a platform to run on', 'It stores the user’s files'], a: 2,
         hint: 'A purpose says why the OS is needed. One option is a management task, one is too vague, and one is what secondary storage does.',
-        ex: '"To provide a platform for software to run" is a purpose (mark scheme 9618/12 Oct/Nov 2023). Memory management is a task, "runs the computer" is too vague, and storing files is done by secondary storage.' },
+        ex: 'Giving software a platform to run on is a purpose: it says why the OS is needed. Memory management is a task, "runs the computer" is too vague, and storing files is done by secondary storage.' },
       { type: 'drop', q: 'Sort each statement: a purpose of the OS, a key management task, or not done by the OS.', choices: ['Purpose of the OS', 'Key management task', 'Not done by the OS'],
         rows: [['Provides a user interface', 0], ['Process management', 1], ['Converts assembly language into machine code', 2], ['Hides the complexities of the hardware', 0], ['File management', 1], ['Stores data permanently when the power is off', 2]],
         hint: 'A task is named "… management". Converting assembly language is done by an assembler; storing data permanently is done by secondary storage hardware.',
         ex: 'Purposes: user interface, hiding the complexities of the hardware. Tasks: process management, file management. Not the OS: the assembler converts assembly language; secondary storage keeps data when the power is off.' },
-      { type: 'drop', q: 'Match each key management task to what it does.', choices: ['Dynamically allocates memory (RAM) to processes', 'Allocates space on secondary storage to files', 'Validates user and process authenticity', 'Installs device drivers for devices connected to external ports', 'Decides which process runs next on the processor'],
+      { type: 'drop', q: 'Match each key management task to what it does.', choices: ['Gives each running process its own share of RAM', 'Decides where on secondary storage each file is kept', 'Checks that users are who they say they are and controls what they can access', 'Looks after devices such as printers, using device drivers', 'Chooses which process uses the processor next'],
         rows: [['Memory management', 0], ['File management', 1], ['Security management', 2], ['Hardware management', 3], ['Process management', 4]],
         hint: 'Memory means RAM. File means secondary storage. Security is about users. Hardware is about devices. Process is about who uses the processor next.',
-        ex: 'Memory: RAM to processes. File: storage space to files. Security: validates users and processes. Hardware: device drivers. Process: which process runs next (and lets processes share data).' },
-      { type: 'multi', q: 'A question says: "Memory management is one key management task. Give three other key management tasks." Choose the three answers that would earn marks.', opts: ['File management', 'Memory management', 'Process management', 'The processor', 'Security management', 'Application management'], a: [0, 2, 4],
+        ex: 'Memory: shares out RAM. File: decides where files are kept on storage. Security: checks users and controls access. Hardware: looks after devices through device drivers. Process: chooses which process runs next.' },
+      { type: 'multi', q: 'A student must list three of the operating system’s key management tasks, but the question has already given memory management. Choose the three answers that would earn marks.', opts: ['File management', 'Memory management', 'Process management', 'The processor', 'Security management', 'Application management'], a: [0, 2, 4],
         hint: 'A task given in the question earns no mark. Every answer must be one of the five key management tasks.',
         ex: 'File, process and security management (hardware management would also earn a mark). Memory management is in the question, the processor is hardware, and "application management" is not a key management task.' },
       { type: 'gap', q: 'Complete the sentence about why a computer system requires an OS.', parts: ['The OS hides the ', ' of the hardware from the user, provides a ', ' for software to run, and provides a user ', ' so that the user can communicate with the hardware.'],
         choices: [['complexities', 'colours', 'memory', 'files'], ['platform', 'processor', 'password', 'printer'], ['interface', 'account', 'driver', 'program']], a: [0, 0, 0],
-        hint: 'These are the mark-scheme phrases from the lesson: "hides the complexities", "a platform for software", "user interface".',
+        hint: 'Use the phrases from the lesson: the OS hides how complicated the hardware is, gives software somewhere to run, and lets the user communicate with the computer.',
         ex: 'The OS hides the complexities of the hardware, provides a platform for software to run, and provides a user interface.' },
       { type: 'mc', q: 'Sam plugs in a new printer and the OS installs the program that lets it communicate with the printer. Which key management task is this?', opts: ['Security management', 'File management', 'Process management', 'Hardware management'], a: 3,
         hint: 'The program is a device driver. Which task looks after devices connected to external ports?',
-        ex: 'Hardware management installs device drivers (programs for devices connected to external ports). The examiner report (Nov 2022) says students often confused this with allocating file storage.' },
-      { type: 'mc', q: 'A question asks: "Describe the purpose of an OS in a computer." Which line earns two marks?', opts: ['It manages memory.', 'Memory, files, processes.', 'It manages memory so that data can be stored and accessed and multi-tasking is possible.', 'It does lots of things for the computer.'], a: 2,
+        ex: 'Hardware management installs device drivers (programs that let the OS work with devices such as printers). A common mistake is to confuse this with allocating file storage, which is file management.' },
+      { type: 'mc', q: 'An exam question asks you to describe one purpose of an operating system, for 2 marks. Which line would earn both marks?', opts: ['It manages memory.', 'Memory, files, processes.', 'It shares out RAM between programs, so that several programs can run at the same time.', 'It does lots of things for the computer.'], a: 2,
         hint: 'Describe needs more than a name. Look for a task followed by "so that …".',
-        ex: 'Mark scheme 9618/11 May/June 2025: "To manage memory [1] … so that data can be stored and accessed and multi-tasking is possible [1]". A name on its own earns at most one mark, and "lots of things" earns none.' },
+        ex: 'Mark points: one for what the OS does (shares out RAM) and one for why it matters (several programs can run at once). A name on its own earns at most one mark, and "lots of things" earns none.' },
     ] },
   { id: 2, title: 'Level 2: Memory and process management', lesson: 'Lesson 2',
     recap: [
@@ -281,7 +281,7 @@ const LEVELS = [
         hint: 'Memory means RAM. Which option is about RAM?',
         ex: 'Memory management allocates RAM to processes and frees it when they finish. The others are process, file and security management.' },
       { type: 'mc', q: 'A question asks: "Describe memory management." Which answer earns marks?', opts: ['It manages the memory.', 'It saves files to the hard disk.', 'It allocates RAM to processes and frees it when they finish, so that several programs can be in memory at the same time.', 'It manages the processes.'], a: 2,
-        hint: '"Memory management manages memory" is too vague (examiner report). Look for what it does with RAM, and why.',
+        hint: '"Memory management manages memory" is too vague: it only repeats the name. Look for what it does with RAM, and why.',
         ex: 'A description says what it does (allocates and frees RAM) and why (several programs in memory: multi-tasking). Saving files is file management.' },
       { type: 'drop', q: 'Sort each job: memory management, process management or file management.', choices: ['Memory management', 'Process management', 'File management'],
         rows: [['Gives a program blocks of RAM when it opens', 0], ['Decides which process runs next', 1], ['Saves a document to secondary storage', 2], ['Gives each process a time slice', 1], ['Stops one process using another process’s RAM', 0], ['Keeps track of where each file is stored on the disk', 2]],
@@ -309,14 +309,14 @@ const LEVELS = [
       'File management: names files, keeps a directory structure, allocates file allocation units on secondary storage and records where each file is.',
       'Hardware management: installs device drivers, sends data through buffers, and handles interrupts from devices.',
       'Security management: authentication of users, access rights, OS security updates, provision for recovery, activity logs.',
-      'Anti-virus software and firewalls are separate software, not the OS’s security management (examiner report Nov 2025).'],
+      'Anti-virus software and firewalls are separate software, not the OS’s security management. Mixing them up is a common mistake.'],
     qs: [
       { type: 'drop', q: 'Which key management task does each job?', choices: ['File management', 'Hardware management', 'Security management'],
         rows: [['Installs a device driver for a new printer', 1], ['Asks for a password before a user can log on', 2], ['Gives each file a name and a place in a directory', 0], ['Sends data to a buffer and handles the interrupt when the printer is ready', 1], ['Gives a user read-only access to a folder', 2], ['Allocates file allocation units on the disk to a file', 0]],
         hint: 'Devices = hardware. Users and access = security. Files and directories = file.',
         ex: 'Hardware: drivers, buffers, interrupts. Security: passwords (authentication), access rights. File: names, directories, allocation units.' },
       { type: 'mc', q: 'Which of these is part of the OS’s security management?', opts: ['A firewall program bought separately', 'Anti-virus software', 'Defragmentation software', 'Authentication of users, e.g. user names and passwords'], a: 3,
-        hint: 'The examiner report says confusing security management with anti-virus software and firewalls is wrong.',
+        hint: 'A common mistake is to treat anti-virus software or a firewall as the OS’s security management. They are separate programs.',
         ex: 'Authentication is security management. Firewalls and anti-virus software are separate programs, and defragmentation is a utility.' },
       { type: 'num', q: 'A disk uses 4 KiB file allocation units. How many units does a 10 KiB file need?', a: 3, unit: 'units',
         hint: 'A file takes whole units: 2 units hold only 8 KiB.',
@@ -350,7 +350,7 @@ const LEVELS = [
         hint: 'Each utility is used once.',
         ex: 'Formatter: new disk. Compression: large attachment. Defragmentation: scattered parts. Disk contents analysis: what uses space. Virus checker: malware. Back-up: a copy in case of failure.' },
       { type: 'mc', q: 'Why does defragmentation improve the performance of a computer?', opts: ['It makes the files smaller', 'Each file’s parts are moved into contiguous blocks, so the head moves less and the access time is shorter', 'It makes data transfer faster along the bus', 'It deletes files that are not needed'], a: 1,
-        hint: 'The examiner report: defragmentation does not make files smaller or transfer faster.',
+        hint: 'Careful: defragmentation does not make files smaller, and it does not make data travel faster.',
         ex: 'Contiguous blocks mean less head movement, so files are accessed faster. Compression makes files smaller; transfer speed is not changed.' },
       { type: 'num', q: 'File A is stored in 4 separate parts, file B in 3 parts and file C in 2 parts. Counting one jump each time the head moves to the next part of the same file, how many jumps are needed to read all three files?', a: 6, unit: 'jumps',
         hint: 'A file in n parts needs n − 1 jumps.',
@@ -361,9 +361,9 @@ const LEVELS = [
       { type: 'num', q: 'A 300 MB file is compressed to 90 MB and uploaded at 8 megabits per second. How many seconds does the compressed upload take?', a: 90, unit: 'seconds',
         hint: 'Change megabytes to megabits (× 8), then divide by the speed.',
         ex: '90 MB × 8 = 720 megabits; 720 ÷ 8 = 90 seconds (the uncompressed file would take 300 seconds).' },
-      { type: 'mc', q: 'A question asks: "State the purpose of utility software in a computer." Which answer earns the mark?', opts: ['To translate source code into machine code', 'To perform housekeeping / maintenance tasks, improving the performance of the computer', 'To carry out a task for the user, such as editing photos', 'A disk formatter, a virus checker and back-up software'], a: 1,
-        hint: 'A purpose says why it is needed, not a list of examples (examiner report).',
-        ex: 'Mark scheme 9618/13 May/June 2026: perform housekeeping / maintenance tasks // improving / optimising overall performance. A list of utilities is not a purpose.' },
+      { type: 'mc', q: 'Why is utility software supplied with an operating system? Which answer would earn the mark?', opts: ['To translate source code into machine code', 'To carry out maintenance jobs that keep the computer running well', 'To carry out a task for the user, such as editing photos', 'A disk formatter, a virus checker and back-up software'], a: 1,
+        hint: 'A purpose says why it is needed, not a list of examples.',
+        ex: 'Utility software looks after the computer: maintenance (housekeeping) jobs that keep it working well and improve its performance. A list of utilities is not a purpose.' },
       { type: 'gap', q: 'Complete the sentence about back-up software.', parts: ['Back-up software makes a ', ' of data at regular intervals, so that if the original is lost or ', ' it can be restored.'],
         choices: [['copy', 'compression', 'defragmentation', 'driver'], ['corrupted', 'compressed', 'formatted', 'encrypted']], a: [0, 0],
         hint: 'Why is a back-up needed?',
@@ -391,17 +391,17 @@ const LEVELS = [
         hint: 'Which translator is for mnemonics? Which one leaves a file behind?',
         ex: 'An assembler translates assembly language; a compiler translates the whole program and produces an executable file.' },
       { type: 'mc', q: 'An interpreter reaches a syntax error on line 40. What happens?', opts: ['It corrects the error and carries on', 'It reports all the errors at the end', 'It skips line 40 and runs the rest', 'It stops at line 40 and displays the error, so the programmer can correct it in real time and continue'], a: 3,
-        hint: 'The programmer corrects errors, not the translator (examiner report June 2024).',
+        hint: 'The programmer corrects errors, not the translator. This is a common mistake.',
         ex: 'The interpreter has already run lines 1–39; it stops at line 40 and shows the error; the programmer corrects it and it continues from that point.' },
       { type: 'mc', q: 'A program with one syntax error is translated by a compiler. What happens?', opts: ['The lines before the error run', 'Nothing runs: the error is listed in an error report and no executable file is produced', 'The program runs but skips the error', 'The compiler fixes the error'], a: 1,
         hint: 'Does a compiler produce an executable file if there are errors?',
         ex: 'A compiler only produces an executable file if there are no errors, so none of the program runs.' },
-      { type: 'multi', n: 2, q: 'A question asks for two drawbacks of using a compiler compared to an interpreter during program development. Choose the two that earn marks.', opts: ['The code must be recompiled every time it is changed', 'The compiled program runs faster', 'One error can cause false errors to be reported', 'It produces an executable file', 'The source code is not given to users'], a: [0, 2],
+      { type: 'multi', n: 2, q: 'Which two are drawbacks of a compiler, compared with an interpreter, while a program is still being written?', opts: ['Every change means the whole program has to be compiled again', 'The compiled program runs faster', 'A single mistake can make the compiler list errors that are not really there', 'It produces an executable file', 'The source code is not given to users'], a: [0, 2],
         hint: 'Drawbacks while developing, not benefits for users.',
-        ex: 'Recompiling after every change and false (dependent) errors are drawbacks during development. The others are benefits of a compiler.' },
+        ex: 'Compiling again after every change, and extra errors caused by one mistake (dependent errors), slow down development. The other three are benefits of a compiler.' },
       { type: 'mc', q: 'Which sentence compares the two translators, as a "compared to" question needs?', opts: ['An interpreter is easier to debug.', 'A compiler is a type of translator.', 'An interpreter stops at the first error, whereas a compiler reports all the errors at the end of the translation.', 'An interpreter translates.'], a: 2,
         hint: 'Look for "whereas".',
-        ex: 'Every point in a comparison says what each translator does (examiner report Nov 2023).' },
+        ex: 'Every point in a comparison says what each translator does. A common mistake is to describe only one of them.' },
       { type: 'num', q: 'A loop of 3 lines runs 100 times. How many line translations does an interpreter carry out for the loop?', a: 300, unit: 'translations',
         hint: 'An interpreter translates each line every time it is executed.',
         ex: '3 × 100 = 300 translations; a compiled program translated those 3 lines once, which is why it runs faster.' },
@@ -418,17 +418,17 @@ const LEVELS = [
         hint: 'Is the program still being written, or finished?',
         ex: 'Interpreter while coding (unfinished, real-time correction, immediate effect). Compiler for the finished program (repeated testing, distribution).' },
       { type: 'mc', q: 'Which answer justifies using an interpreter while coding?', opts: ['An interpreter translates one line at a time.', 'It is used when developing the program.', 'It is faster.', 'While coding, it lets the programmer test the unfinished program, because it stops at each error so it can be corrected in real time.'], a: 3,
-        hint: 'Justify, do not describe; say "while coding", not "when developing" (examiner report Nov 2025).',
+        hint: 'Justify, do not describe; say "while coding", not "when developing", because the whole process is development.',
         ex: 'A justification says why it suits that stage. Describing the translator or saying "faster" earns nothing.' },
-      { type: 'mc', q: 'Why use a compiler when testing the final program?', opts: ['It stops at each error', 'It shows the effect of each change immediately', 'It creates an executable file, so the program can be tested many times without having to recompile', 'It corrects the errors automatically'], a: 2,
+      { type: 'mc', q: 'Why use a compiler when testing the final program?', opts: ['It stops at each error', 'It shows the effect of each change immediately', 'It makes an executable file, which can be run for every test without translating the program again', 'It corrects the errors automatically'], a: 2,
         hint: 'What does the compiler leave behind?',
-        ex: 'Mark scheme 9618/12 May/June 2024: creates an executable file, so it can be tested multiple times without recompiling, so repeated testing takes less time.' },
+        ex: 'Mark points: the compiler makes an executable file; the program can then be run for test after test without translating it again, so repeated testing takes less time.' },
       { type: 'mc', q: 'Which describes Java’s partial compilation correctly?', opts: ['The source code is compiled into intermediate code, which is interpreted when the program runs', 'An interpreter is used first, then a compiler', 'The program is compiled twice', 'Only part of the program is translated'], a: 0,
-        hint: 'The examiner reports: it is not "interpreter first, then compiler".',
+        hint: 'A common mistake is to say "an interpreter first, then a compiler". Which happens first?',
         ex: 'Compiled once into intermediate code (bytecode), then interpreted by a virtual machine when it runs.' },
-      { type: 'multi', n: 2, q: 'A question asks why some languages are partially compiled and partially interpreted. Choose the two answers that earn marks.', opts: ['The programmer uses an interpreter first, then a compiler', 'The intermediate code can be used on different platforms, as it is interpreted when run', 'The program can have no errors', 'The code is optimised for the CPU, as machine code is generated at run time', 'The source code is given to the user'], a: [1, 3],
+      { type: 'multi', n: 2, q: 'Why are some languages partially compiled and partially interpreted? Choose the two answers that would earn marks.', opts: ['The programmer uses an interpreter first, then a compiler', 'The same intermediate code can run on many types of computer, because each one interprets it when the program runs', 'The program can have no errors', 'Each computer turns the code into machine code for its own processor as the program runs', 'The source code is given to the user'], a: [1, 3],
         hint: 'Think about different computers, and about the CPU the program runs on.',
-        ex: 'Different platforms (interpreted when run) and optimised for the CPU (machine code generated at run time).' },
+        ex: 'One file works on different platforms (it is interpreted on each one), and the machine code suits each processor (it is produced at run time).' },
       { type: 'gap', q: 'Complete the sentences about Java.', parts: ['Java source code is compiled into ', ' (bytecode). On each computer a ', ' interprets it into ', ' for that processor.'],
         choices: [['intermediate code', 'machine code', 'an executable file', 'assembly language'], ['virtual machine', 'compiler', 'assembler', 'device driver'], ['machine code', 'source code', 'bytecode', 'Java']], a: [0, 0, 0],
         hint: 'What is bytecode? What interprets it?',
@@ -442,14 +442,14 @@ const LEVELS = [
     ] },
   { id: 7, title: 'Level 7: Program libraries and DLLs', lesson: 'Lesson 7',
     recap: [
-      'A program library is a set of pre-written / pre-compiled / pre-tested subroutines that can be called in other programs, by importing the library.',
+      'A program library is a collection of ready-made subroutines, already written, compiled and tested, that other programs can import and call.',
       'Benefits: less code to write and test, routines likely to work, complex routines the programmer could not write. Drawbacks: compatibility, may not be tested, may not match needs.',
       'A static library is copied into each executable file when it is compiled. A DLL is kept separate and linked when the program runs.',
       'DLL benefits: smaller executable file; less main memory (loaded when required, shared); no recompiling when the DLL changes. A DLL never updates itself.'],
     qs: [
-      { type: 'mc', q: 'Which is a definition of a program library that earns marks?', opts: ['Programs that anyone can use', 'A single subroutine', 'A set of pre-written, pre-tested subroutines that can be imported and called in other programs', 'A folder of documents'], a: 2,
-        hint: '"Programs that anyone can use" is too vague; a library is a collection (examiner reports).',
-        ex: 'Set of pre-written / pre-compiled / pre-tested subroutines, which can be called in other programs, by importing the library.' },
+      { type: 'mc', q: 'Which definition of a program library would earn marks?', opts: ['Programs that anyone can use', 'A single subroutine', 'A collection of ready-made subroutines, already written and tested, that a program can import and use', 'A folder of documents'], a: 2,
+        hint: '"Programs that anyone can use" is too vague, and a library is a collection, not one routine.',
+        ex: 'Mark points: a collection of subroutines that are already written (and compiled and tested), which other programs can import and call.' },
       { type: 'drop', q: 'Benefit or drawback of using library routines?', choices: ['Benefit', 'Drawback'],
         rows: [['The routine has already been tested', 0], ['The routine may not work with the version of the language being used', 1], ['The programmer can use a routine they could not write', 0], ['The routine does almost, but not exactly, what is needed', 1], ['Less code has to be written', 0], ['Someone else changes the routine and the program gives unexpected results', 1]],
         hint: 'Does it save time and effort, or could it cause a problem?',
@@ -457,12 +457,12 @@ const LEVELS = [
       { type: 'drop', q: 'Is each benefit true of any program library, or only of a DLL?', choices: ['Any program library', 'DLL only'],
         rows: [['Less code needs to be written', 0], ['The executable file is smaller, because the routines are linked when it runs', 1], ['The routines have already been tested', 0], ['One copy in memory can be shared by several running programs', 1], ['When the library file is corrected, programs that use it do not need recompiling', 1], ['Programmers can use routines they could not write themselves', 0]],
         hint: 'A DLL benefit depends on the library being separate and linked at run time.',
-        ex: 'DLL only: smaller executable, shared memory, no recompiling. True of any library: less code, tested, routines you could not write (examiner report June 2024).' },
+        ex: 'DLL only: smaller executable, shared memory, no recompiling. True of any library: less code, tested, routines you could not write. A common mistake is to give a general library benefit when a DLL benefit is asked for.' },
       { type: 'mc', q: 'Which of these is a DLL-specific benefit?', opts: ['It saves time because less code is written', 'The routines are pre-tested', 'Programmers can use routines they could not write', 'The executable file is smaller because the library routines are linked when it runs'], a: 3,
         hint: 'Which one would not be true of a static library?',
         ex: 'Only the smaller executable file depends on the DLL being linked at run time. The rest are true of any library.' },
       { type: 'mc', q: 'The creator of a DLL corrects a bug in it. What happens?', opts: ['The DLL updates itself automatically', 'Every program that uses it must be recompiled', 'The new DLL file is installed, and every program that uses it uses the new version next time it runs, without being recompiled', 'The programs stop working'], a: 2,
-        hint: 'The June 2026 examiner report: many believed DLLs update themselves.',
+        hint: 'A common mistake is to think that a DLL updates itself. Who changes it?',
         ex: 'The DLL file is replaced; the programs are linked to it at run time, so they use the corrected version without recompiling.' },
       { type: 'num', q: 'Four programs run at the same time and each uses the same 6 MB library. If it is a static library, how many MB of memory does the library code use?', a: 24, unit: 'MB',
         hint: 'Each executable file contains its own copy.',
@@ -490,10 +490,10 @@ const LEVELS = [
         rows: [['Keywords, variables and strings are shown in different colours', 0], ['A procedure is hidden so only its first line shows', 1], ['Lines inside a loop move to the right as they are typed', 2], ['A misspelt keyword is changed to the right spelling as it is typed', 3], ['Shows the values in variables and data structures as each line runs', 4]],
         hint: 'Each feature is used once.',
         ex: 'Colours: prettyprint. Hiding a block: collapse. Moving lines right: auto-indentation. Fixing spelling: auto-correct. Values as lines run: report window.' },
-      { type: 'mc', q: 'Which description of dynamic syntax checks would earn the mark?', opts: ['It checks the syntax of the code dynamically', 'It suggests the code to add as the user types', 'Syntax errors are highlighted or underlined as the code is entered', 'It runs the code one line at a time so that errors can be found'], a: 2,
+      { type: 'mc', q: 'Which description of dynamic syntax checks would earn the mark?', opts: ['It checks the syntax of the code dynamically', 'It suggests the code to add as the user types', 'Mistakes in the rules of the language are underlined straight away, while the code is being typed', 'It runs the code one line at a time so that errors can be found'], a: 2,
         hint: 'Which one does not just repeat the name?',
-        ex: 'Mark scheme 9618/12 May/June 2023: highlight / underline / colour syntax errors as the code is entered.' },
-      { type: 'mc', q: 'A question asks how a student uses breakpoints. Which answer earns both marks?', opts: ['Breakpoints break the program.', 'To check for errors.', 'It runs one line at a time.', 'The student inserts a breakpoint to stop the code at a set line, so they can check the values of the variables.'], a: 3,
+        ex: 'Mark point: syntax errors are picked out (underlined, highlighted or coloured) as the code is typed, before it is run. The first option only repeats the name.' },
+      { type: 'mc', q: 'A question asks how a student uses breakpoints. Which answer earns both marks?', opts: ['Breakpoints break the program.', 'To check for errors.', 'It runs one line at a time.', 'The student puts a breakpoint on a line so the program pauses there, then looks at what each variable holds.'], a: 3,
         hint: '"Check for errors" is what debugging means; "breaks the program" rewords the name.',
         ex: 'Name the use (stop at a set line) and what the student then does (check the values / program flow).' },
       { type: 'mc', q: 'A program runs without errors but outputs 4 instead of 10. Which statement is true?', opts: ['It is a syntax error, so single stepping will not find it', 'It is a logic error, so dynamic syntax checks will not find it', 'It is a syntax error, so the compiler will find it', 'It is a logic error, so prettyprint will correct it'], a: 1,
@@ -504,65 +504,65 @@ const LEVELS = [
         ex: 'Result: 1 × 5 = 5, × 4 = 20, × 3 = 60, × 2 = 120. The loop stops when N = 1.' },
       { type: 'mc', q: 'What is the difference between single stepping and a dry run?', opts: ['They are the same thing', 'A dry run is an IDE feature', 'Single stepping is done on paper', 'Single stepping runs the program in the IDE one line at a time; a dry run is done by hand with a trace table'], a: 3,
         hint: 'Which one runs the program?',
-        ex: 'Single stepping is an IDE debugging feature; a dry run is a trace by hand (Paper 2). Examiner reports note this confusion.' },
+        ex: 'Single stepping is an IDE debugging feature; a dry run is a trace by hand (Paper 2). Mixing them up is a common mistake.' },
       { type: 'multi', n: 3, q: 'Choose the three features that support debugging.', opts: ['Breakpoints', 'Prettyprint', 'Single stepping', 'Context-sensitive prompts', 'Watch window', 'Auto-correct'], a: [0, 2, 4],
         hint: 'Debugging features are used while the program runs.',
         ex: 'Breakpoints, single stepping and the watch window. Prettyprint is presentation; prompts and auto-correct are for coding.' },
     ] },
-  { id: 91, boss: true, title: 'Boss level 1: Lessons 1–4', lesson: 'Past-paper questions',
+  { id: 91, boss: true, title: 'Boss level 1: Lessons 1–4', lesson: 'Exam-style questions',
     recap: [
-      'These are real exam questions. Write your answer, then mark it yourself against the mark scheme.',
+      'These are exam-style questions with full mark points. Write your answer, then mark it yourself against the mark points.',
       'Tick only the points your answer really makes. Your mark is capped at the marks for the question.',
       'Use the exam habits: describe, do not just name; give a reason ("so that …", "because …"); do not repeat what the question gives you.'],
     qs: [
-      { type: 'write', q: 'A computer has an Operating System (OS). Hardware management is one key management task carried out by the Operating System. Identify two other key management tasks carried out by the Operating System.', marks: 2,
-        pts: ['Memory management', 'File management', 'Security management', 'Process management', 'Error checking and recovery (also credited by this mark scheme)'] },
-      { type: 'write', q: 'A student uses a laptop for school work. The laptop contains system software including an Operating System (OS) and utility software. Hardware management is one key management task that the OS performs. Identify two tasks the OS performs as part of hardware management.', marks: 2,
-        pts: ['Transfer data between peripheral devices', 'Translate data from input / output / peripheral devices', 'Loading and installation of device drivers', 'Hardware abstraction: hiding hardware differences from applications', 'Power management: sleep states, CPU throttling, battery control'] },
-      { type: 'write', q: 'A disk formatter is an example of utility software. State the purpose of utility software in a computer.', marks: 1,
-        pts: ['Perform housekeeping / maintenance tasks // improving / optimising overall performance'] },
-      { type: 'write', q: 'Describe the purpose of a disk formatter.', marks: 2,
-        pts: ['Prepares a disk for future use // initialising', '… by changing / setting the file system // directory structure // allocation tables', '… naming the disk (volume label)', '… creating a boot sector', '… erasing all data', '… creating partitions'] },
-      { type: 'write', q: 'Utility software is a type of system software. Describe the purpose of back-up software and defragmentation software. (Max 2 marks for each.)', marks: 4,
-        pts: ['Back-up: to make a copy of data at regular intervals', 'Back-up: so that if it is lost / corrupted it can be retrieved', 'Defragmentation: makes individual files occupy contiguous blocks // moves free space together', 'Defragmentation: improves disk access times // data / files can be loaded faster'] },
-      { type: 'write', q: 'Give one other example of utility software (not back-up or defragmentation software).', marks: 1,
-        pts: ['Compression software // (hard) disk formatter // virus checker // disk analysis software // disk repair software'] },
-      { type: 'write', q: 'The Operating System has utility software including defragmentation software. Explain how defragmentation can improve the performance of the computer.', marks: 3,
-        pts: ['Rearranges blocks of individual files (on the HDD) so they are contiguous // moves the free space together', 'Accessing each file is faster', '… because there is no need to search for the next fragment / block of the file', '… so less head movement is needed'] },
+      { type: 'write', q: 'A games console runs an operating system. File management is one of the key management tasks it carries out. Identify two other key management tasks that the operating system carries out.', marks: 2,
+        pts: ['Memory management', 'Process management', 'Security management', 'Hardware management (input / output / peripherals)'] },
+      { type: 'write', q: 'The computers in a school office share a printer and a scanner. Identify two jobs that the operating system carries out as part of hardware management.', marks: 2,
+        pts: ['Installs / loads the device driver for each device', 'Sends data to and receives data from the devices (for example, through a buffer)', 'Handles the interrupts that the devices send (for example, the printer is out of paper)', 'Translates between the operating system and the device, so the device receives data in a form it can use', 'Manages the power used by the devices (for example, putting them into sleep mode)'] },
+      { type: 'write', q: 'An operating system is supplied with several utility programs. State why utility software is provided.', marks: 1,
+        pts: ['To carry out maintenance / housekeeping jobs that keep the computer working well // to improve (optimise) the computer’s performance'] },
+      { type: 'write', q: 'A technician is preparing a new external hard disk before it is used for the first time. Describe the purpose of the disk formatter that the technician runs.', marks: 2,
+        pts: ['It prepares / initialises the disk so that it can be used', '… by setting up a file system // directory structure // file allocation table on it', '… by dividing the disk into partitions', '… by giving the disk a name (volume label)', '… by creating a boot sector', '… by erasing any data already on the disk', '… by checking for bad sectors and marking them so they are not used'] },
+      { type: 'write', q: 'A small office keeps its customer records on a hard disk. Describe the purpose of back-up software and the purpose of defragmentation software for this office. (Max 2 marks for each.)', marks: 4,
+        pts: ['Back-up: makes a copy of the records, for example every night // at regular intervals', 'Back-up: so the records can be restored if the originals are lost, deleted or corrupted', 'Defragmentation: moves the parts of each file so that they are stored in contiguous blocks // gathers the free space together', 'Defragmentation: so files are read with less head movement // files are accessed faster'] },
+      { type: 'write', q: 'The office manager already has a back-up program and a defragmenter. Give one other type of utility software she could use.', marks: 1,
+        pts: ['Virus checker // disk formatter // file compression software // disk contents analysis software // disk repair software'] },
+      { type: 'write', q: 'A photographer’s laptop has a magnetic hard disk, and large image files have become slow to open. Explain how running defragmentation software could improve the laptop’s performance.', marks: 3,
+        pts: ['The fragments of each file are moved so that they are stored next to each other // in contiguous blocks', 'The read / write head does not have to move around the disk to find each fragment', '… so each file is read in less time // the access time is reduced', 'The free space is joined together, so new files are less likely to be split into fragments'] },
     ] },
-  { id: 92, boss: true, title: 'Boss level 2: Lessons 5–8', lesson: 'Past-paper questions',
+  { id: 92, boss: true, title: 'Boss level 2: Lessons 5–8', lesson: 'Exam-style questions',
     recap: [
-      'These are real exam questions. Write your answer, then mark it yourself against the mark scheme.',
+      'These are exam-style questions with full mark points. Write your answer, then mark it yourself against the mark points.',
       'Tick only the points your answer really makes. Your mark is capped at the marks for the question.',
       'Translators: justify the stage. Libraries: apply the benefit to the programmer, and make DLL benefits DLL-specific. IDE: say how each feature is used.'],
     qs: [
-      { type: 'write', q: 'Compilers and interpreters are used to translate programs written in a high-level language into a low-level language. State two disadvantages of using a compiler compared to an interpreter during program development.', marks: 2,
-        pts: ['Large amounts of source code take time to compile // it can be slower to produce the object code than an interpreter', 'The code must be recompiled when it is changed', 'The program cannot run if there are errors // it is not possible to correct errors in real time', 'One error can cause false reporting of multiple further errors', 'Sections of code / unfinished code cannot easily be tested'] },
-      { type: 'write', q: 'A computer programmer uses language translators. Describe two benefits of using an interpreter instead of a compiler when developing a program. (1 mark for each benefit and 1 for its expansion.)', marks: 4,
-        pts: ['Amend the code or debug in real time', '… and see the changes immediately instead of having to recompile', 'Stops as soon as an error is encountered', '… so the position of the error can be easily seen', 'Only one error is displayed at a time // no dependent errors generated', '… individual errors are easier to identify / debug / fix', 'Incomplete code can be tested / run', '… so the program does not need to be complete to see if it works / see the output'] },
-      { type: 'write', q: 'The high-level language the student is using can be partially compiled and partially interpreted. Explain the reasons why some high-level languages are partially compiled and partially interpreted.', marks: 2,
-        pts: ['Partially compiled programs can be used on different platforms as they are interpreted when run', 'The code is optimised for the CPU as machine code is generated at run time', 'It is more efficient to run as the source code does not need recompiling'] },
-      { type: 'write', q: 'Program libraries were used when writing a robot’s software. State what is meant by a program library.', marks: 1,
-        pts: ['Pre-written code / functions / routines that can be imported / called in another program'] },
-      { type: 'write', q: 'A student imports routines from program libraries into their program. Define the term program library.', marks: 1,
-        pts: ['Set of pre-written / pre-compiled / pre-tested routines'] },
-      { type: 'write', q: 'State two benefits to a programmer of using Dynamic Link Library (DLL) files.', marks: 2,
-        pts: ['(Main) memory requirements for the program are reduced, as the DLL is loaded only once / when required', 'The executable file size is smaller, because the executable does not contain all the library routines', 'Maintenance is not needed to be done by the programmer, because the DLL is separate from the program', 'No need to recompile the main program when changes are made to the DLL, because changes to the DLL file are done independently of the main program'] },
-      { type: 'write', q: 'A programmer is writing a program. Describe the benefits to the programmer of using library routines.', marks: 3,
-        pts: ['Saves (programming / testing) time, as code does not have to be written / re-written from scratch // code does not have to be tested', 'Code is already tested, so it is more robust / likely to work', 'When the library routine is improved by its creator, programs that use it get the improvement (a routine does not update itself)', 'Can perform complex calculations that the programmer may be unable to do'] },
-      { type: 'write', q: 'The programmer uses program libraries when developing the program. Describe two benefits to the programmer of using program libraries.', marks: 2,
-        pts: ['Saves programming / testing time, as code does not have to be written / re-written from scratch // code does not have to be tested', 'Code is already tested, so it is more robust / likely to work', 'The programmer does not need to maintain the library', 'Can perform complex calculations that the programmer may be unable to do', 'Makes code more easily readable'] },
-      { type: 'write', q: 'Explain how a programmer benefits from using program libraries during program development.', marks: 3,
-        pts: ['Programming time is saved, as code does not have to be written from scratch', 'Testing time is saved, as code is already tested / documented', 'A library routine is more likely to work, as code is already tested', 'When a library routine is changed / improved by its creator, programs that use it get the change', 'The programmer can use library routines to perform complex functions / procedures that they may not be able to write themselves'] },
-      { type: 'match', q: 'Match each IDE feature to its correct description. (Exam: 1 mark for 1 correct, 2 for 2, 3 for 3 or 4, 4 for all 5.)', marks: 4, scale: [0, 1, 2, 3, 3, 4],
-        choices: ['Executes one line of the program and then stops', 'Underlines or highlights statements that do not meet the rules of the language', 'Outputs the contents of variables and data structures', 'Stops the code executing at a set line', 'Displays predictions of the code being entered'],
-        rows: [['Context-sensitive prompt', 4], ['Dynamic syntax check', 1], ['Breakpoint', 3], ['Single stepping', 0], ['Report window', 2]] },
-      { type: 'write', q: 'Identify two features that support the visual presentation of the code in a typical IDE.', marks: 2,
-        pts: ['Prettyprint', 'Expand / collapse code blocks', 'Auto indentation / formatting'] },
-      { type: 'write', q: 'Identify two features that support the debugging of the code in a typical IDE.', marks: 2,
-        pts: ['Single stepping', 'Breakpoints', 'Report window', 'Variable / expression watch window'] },
-      { type: 'write', q: 'Identify two debugging tools that a typical IDE can provide.', marks: 2,
-        pts: ['Breakpoints', 'Single stepping', 'Report windows'] },
+      { type: 'write', q: 'A team is writing an app in a high-level language. They can translate it with a compiler or with an interpreter. State two drawbacks of using the compiler, rather than the interpreter, while the app is still being written.', marks: 2,
+        pts: ['Every time the code is changed, the whole program has to be compiled again', 'Compiling a large program can take a long time', 'The program cannot be run at all until every error has been removed', 'Errors are only listed at the end, so they cannot be corrected as soon as they are found', 'One mistake can lead to extra errors being listed that are not real (dependent errors)', 'Unfinished parts of the code cannot easily be run and tested'] },
+      { type: 'write', q: 'Priya is learning to program and uses an interpreter. Describe two benefits to Priya of using an interpreter instead of a compiler while she develops her program. (1 mark for each benefit and 1 mark for its expansion.)', marks: 4,
+        pts: ['She can correct an error as soon as it is found // in real time', '… and see the effect of the change straight away, without compiling again', 'It stops at the line where the error is', '… so she can see exactly where the problem is', 'It shows only one error at a time // dependent errors are not listed', '… so each error is easier to find and correct', 'She can run a program that is not yet finished', '… so she can test each part as she writes it'] },
+      { type: 'write', q: 'Some high-level languages, such as Java, are first compiled into intermediate code, which is then interpreted. Explain why a language might be partially compiled and partially interpreted.', marks: 2,
+        pts: ['The same intermediate code can run on different platforms, because it is interpreted on each computer when it runs', 'The machine code is produced at run time, so it can suit the processor of the computer it runs on', 'The source code does not have to be compiled again for each computer, so it is quicker to get the program running'] },
+      { type: 'write', q: 'A team building a weather app uses program libraries. State what is meant by a program library.', marks: 1,
+        pts: ['A collection of ready-written (and tested / compiled) routines that can be imported and used in other programs'] },
+      { type: 'write', q: 'Define the term Dynamic Link Library (DLL).', marks: 1,
+        pts: ['A library file of routines that is kept separate from the program and is linked to it / loaded into memory when the program runs'] },
+      { type: 'write', q: 'A programmer is deciding whether to put some shared routines into a Dynamic Link Library (DLL). State two benefits to the programmer of using a DLL.', marks: 2,
+        pts: ['The program’s executable file is smaller, because the routines are not copied into it', 'Less main memory is used, because the DLL is loaded only when it is needed and can be shared by several programs', 'The DLL can be changed without recompiling the programs that use it', 'The programmer does not have to maintain the DLL, because it is separate from the program'] },
+      { type: 'write', q: 'A student is writing a program for a school project and uses routines from a program library. Describe the benefits to the student of using library routines.', marks: 3,
+        pts: ['It saves the student time, because the code does not have to be written from scratch', 'It saves testing time // the routines are likely to work, because they have already been tested', 'The student can use complex routines that they could not write themselves', 'The student’s own code is shorter and easier to read', 'If the library’s creator improves a routine, the student’s program can use the improved version (the routine does not change by itself)'] },
+      { type: 'write', q: 'The programmers in a games company use program libraries. Describe two benefits to the programmers of using program libraries.', marks: 2,
+        pts: ['Routines can be shared and reused by the whole team', 'Time is saved, because the routines do not have to be written or tested again', 'Each programmer can use routines written by specialists in the team', 'The games are more reliable, because the routines have already been tested', 'The code is easier to read, because each routine is called instead of written out'] },
+      { type: 'write', q: 'A programmer is building a booking system to a tight deadline. Explain how using program libraries helps the programmer during development.', marks: 3,
+        pts: ['There is less code to write, so the system can be finished sooner', 'The routines have already been tested, so less testing is needed', '… and the routines are more likely to work correctly', 'Routines for complex tasks (for example, date calculations or sorting) can be used that the programmer could not easily write', 'The routines are documented, so they are quick to learn and use'] },
+      { type: 'match', q: 'Match each IDE feature to its description. (1 mark for 1 correct, 2 for 2, 3 for 3 or 4, 4 for all 5.)', marks: 4, scale: [0, 1, 2, 3, 3, 4],
+        choices: ['Shows keywords, variables and strings in different colours', 'Hides the lines inside a procedure so only its first line shows', 'Shows the values of chosen variables while the program runs', 'Pauses the program when it reaches a chosen line', 'Offers a list of ways to finish the statement being typed'],
+        rows: [['Prettyprint', 0], ['Collapsing a code block', 1], ['Watch window', 2], ['Breakpoint', 3], ['Context-sensitive prompts', 4]] },
+      { type: 'write', q: 'A teacher wants an IDE that makes students’ code easy to read on the screen. Identify two IDE features that support the presentation of code.', marks: 2,
+        pts: ['Prettyprint (colour coding)', 'Expanding and collapsing code blocks', 'Automatic indentation / formatting'] },
+      { type: 'write', q: 'A program runs without crashing but gives the wrong total. Identify two IDE features the programmer could use to debug it.', marks: 2,
+        pts: ['Breakpoints', 'Single stepping', 'Watch window (variables / expressions)', 'Report window'] },
+      { type: 'write', q: 'Identify two tools in a typical IDE that let a programmer see the values held in variables while a program is running.', marks: 2,
+        pts: ['Watch window', 'Report window', 'Breakpoints (the program pauses so the values can be inspected)', 'Single stepping (the values can be checked after each line)'] },
     ] },
 ];
 
@@ -590,7 +590,7 @@ const $id = id => document.getElementById(id);
 <script>
 // The Grand Hotel: Chapter 5 System software. Wraps the existing System Software game content (LEVELS) unchanged.
 (function () {
-  const CS = 'Cambridge-style question (not a past paper)';
+  const CS = 'Practice question';
   const norm = (o) => {
     const base = { label: CS, q: o.q, hint: o.hint, exp: o.ex };
     switch (o.type) {
@@ -621,8 +621,8 @@ const $id = id => document.getElementById(id);
     6: ['The Concierge', 'Choosing a translator', 'The concierge chooses the right translator for each stage: while coding, while testing, and when the program is handed over.'],
     7: ['The Hotel Library', 'Program libraries and DLLs', 'Why write it yourself when the library already has it? Weigh up library routines and dynamic link libraries.'],
     8: ['The Writing Room', 'IDE features', 'Prompts, prettyprint, breakpoints and watch windows: the tools that help a programmer write and debug code.'],
-    91: ['The Inspection: Ground Floor', 'Real exam questions on Lessons 1 to 4', 'The hotel inspector checks the operating system and the housekeeping. Write each answer as you would in the exam, then mark it against the mark scheme.'],
-    92: ['The Inspection: Upper Floors', 'Real exam questions on Lessons 5 to 8', 'Now the inspector checks the translators, the library and the writing room. Write each answer, then mark it against the mark scheme.'],
+    91: ['The Inspection: Ground Floor', 'Exam-style questions on Lessons 1 to 4', 'The hotel inspector checks the operating system and the housekeeping. Write each answer as you would in the exam, then check it against the full mark points.'],
+    92: ['The Inspection: Upper Floors', 'Exam-style questions on Lessons 5 to 8', 'Now the inspector checks the translators, the library and the writing room. Write each answer, then check it against the full mark points.'],
   };
   const rooms = {};
   for (const id in ROOMS) {
@@ -652,23 +652,23 @@ const $id = id => document.getElementById(id);
   }
 
   window.W = {
-    key: 'grand-hotel-ch5-v1', legacyKeys: [],
+    key: 'grand-hotel-ch5-v1', legacyKeys: [1, 2, 3, 4, 5, 6, 7, 8, 91, 92].map(id => 'ss5_best' + id),
     legacy(best, MAX) { for (const id in MAX) { try { const v = JSON.parse(localStorage.getItem('ss5_best' + id)); if (typeof v === 'number') best[id] = Math.min(v, MAX[id]); } catch (e) {} } },
     titleHTML: 'The Grand <em>Hotel</em>', kicker: 'AS Computer Science 9618 · Chapter 5',
     intro: ['Welcome to the Grand Hotel, where the operating system is the manager, the utilities do the housekeeping and the translators work at the desk.',
-      'Work a shift in eight rooms, one for each lesson, then face two inspections of real Paper 1 questions.'],
+      'Work a shift in eight rooms, one for each lesson, then face two inspections of exam-style questions.'],
     startLabel: 'Collect your room keys', heroHTML, heroStart,
     how: [['Eight rooms', 'One for each lesson, each with a briefing you can reopen at any time.'],
       ['Two tries', 'Miss on the first try and the manager gives you a tip and one more try. Questions with only two choices get one try.'],
       ['Service bells', 'Gold for a first-try answer (2 points), silver for the second try (1), dark if the guest leaves unhappy.'],
-      ['Guest book', 'Every answer ends with a note that explains it. Best scores are kept in this browser.']],
+      ['Guest book', 'Every answer ends with a note that explains it. Your progress is saved in this browser.']],
     mapKicker: 'Floor plan', mapTitle: 'Choose a room',
     sections: [{ title: '5.1 Operating systems', ids: [1, 2, 3, 4, 91] }, { title: '5.2 Language translators, libraries and the IDE', ids: [5, 6, 7, 8, 92] }],
     rooms, levels, cardTop,
     words: { counter: 'STARS', levelCounter: 'ROOM', counterLong: 'Total stars', pointsSecured: 'stars earned', q: 'Guest', qPlural: 'guests', notYet: 'Not checked in yet',
       brief: 'Manager’s briefing', bossRules: 'Inspection rules', startLevel: 'Start the shift', startBoss: 'Start the inspection', backToMap: 'Back to the floor plan',
       first: 'Five-star service · +2', second: 'Sorted on the second try · +1', lost: 'Guest checked out unhappy · +0', alarm: 'Not quite.', tipName: 'The manager says', retry: 'One more try.',
-      report: 'Guest book', next: 'Next guest', toReport: 'See the room report', bossMark: 'Inspector’s mark', showScheme: 'Show the mark scheme', askTip: 'Ask the manager', scheme: 'Mark scheme',
+      report: 'Guest book', next: 'Next guest', toReport: 'See the room report', bossMark: 'Inspector’s mark', showScheme: 'Show the mark points', askTip: 'Ask the manager', scheme: 'Mark points',
       levelReport: 'Room report', bossReport: 'Inspection report', again: 'Work this room again', againBoss: 'Sit it again' },
     ranks: [[0, 'Porter'], [0.2, 'Receptionist'], [0.5, 'Concierge'], [0.75, 'Duty manager'], [0.93, 'General manager']],
     verdicts: { hi: 'Five-star service: general manager standard.', mid: 'Most guests were happy. Read the guest book for the ones who were not, then work the room again.', lo: 'Too many unhappy guests. Reopen the manager’s briefing, then work the room again.',
@@ -690,8 +690,8 @@ const $id = id => document.getElementById(id);
   let store = { best: {} };
   try { store = JSON.parse(localStorage.getItem(W.key)) || { best: {} }; } catch (e) { store = { best: {} }; }
   if (!store.best) store.best = {};
-  if (!Object.keys(store.best).length && W.legacy) { try { W.legacy(store.best, MAXES); } catch (e) {} }
   const save = () => { try { localStorage.setItem(W.key, JSON.stringify(store)); } catch (e) {} };
+  if (!Object.keys(store.best).length && W.legacy) { try { W.legacy(store.best, MAXES); if (Object.keys(store.best).length) save(); } catch (e) {} }
   const totalBest = () => Object.entries(store.best).reduce((a, [k, v]) => a + (MAXES[k] != null ? Math.min(v, MAXES[k]) : 0), 0);
   const rankOf = t => W.ranks.filter(r => t >= r[0] * TOTAL).pop()[1];
 
@@ -737,7 +737,7 @@ const $id = id => document.getElementById(id);
       });
       app.appendChild(g);
     });
-    app.appendChild(el(`<p class="reset small pmuted">Scores are kept in this browser only. <button class="linkbtn" id="reset">Reset my scores</button></p>`));
+    app.appendChild(el(`<p class="reset small pmuted">Your progress is saved in this browser. <button class="linkbtn" id="reset">Reset my scores</button></p>`));
     $id('reset').onclick = () => {
       $id('reset').outerHTML = '<span>Are you sure? This clears every best score. <button class="linkbtn" id="yes">Yes, reset</button> <button class="linkbtn" id="no">No</button></span>';
       $id('yes').onclick = () => { store = { best: {} }; save(); try { (W.legacyKeys || []).forEach(k => localStorage.removeItem(k)); } catch (e) {} map(); };
@@ -746,7 +746,7 @@ const $id = id => document.getElementById(id);
   }
 
   const notesHTML = L => L.boss
-    ? `<div class="notes"><h3>${wd.bossRules}</h3><ul><li>Real past-paper questions. Write your answer as you would in the exam, then select each mark-scheme point your answer makes.</li><li>Select a point only if your answer really makes it. Your mark for each question is capped at its marks.</li><li>Use the key words, and apply your answer to the situation in the question.</li></ul></div>`
+    ? `<div class="notes"><h3>${wd.bossRules}</h3><ul><li>Exam-style questions with full mark points. Write your answer as you would in the exam, then select each mark point your answer makes.</li><li>Select a point only if your answer really makes it. Your mark for each question is capped at its marks.</li><li>Use the key words, and apply your answer to the situation in the question.</li></ul></div>`
     : `<div class="notes"><h3>${wd.brief}</h3><ul>${L.recap.map(r => `<li>${fmt(r)}</li>`).join('')}</ul></div>`;
   const bossAuto = L => L.boss && L.auto;
   const notesFor = L => bossAuto(L) ? `<div class="notes"><h3>${wd.bossRules}</h3><ul>${L.recap.map(r => `<li>${fmt(r)}</li>`).join('')}</ul></div>` : notesHTML(L);
@@ -763,7 +763,7 @@ const $id = id => document.getElementById(id);
 
   function start(L) {
     const qs = L.make().map(q => q.type === 'mc' && !q.noShuffle ? shuffleMC(q) : q);
-    state = { L, qs, i: 0, score: 0, max: L.max, lamps: qs.map(() => '') };
+    state = { L, qs, i: 0, score: 0, max: L.max, lamps: qs.map(() => ''), prevBest: store.best[L.id] };
     show();
   }
   const shuffleMC = q => { const idx = shuffle(q.opts.map((_, i) => i)); return { ...q, opts: idx.map(i => q.opts[i]), a: idx.indexOf(q.a) }; };
@@ -777,7 +777,7 @@ const $id = id => document.getElementById(id);
     const q = qs[i]; state.tries = 0; state.done = false;
     app.appendChild(el(`<div class="qtop"><span class="where">${W.rooms[L.id].name} · ${L.boss ? 'Question' : wd.q} ${i + 1} of ${qs.length}</span>${lampsHTML()}</div>`));
     const card = el(`<section class="panel qcard" data-type="${q.type}"></section>`);
-    const label = q.label || (L.boss ? 'Past-paper question' : 'Cambridge-style question (not a past paper)');
+    const label = q.label || (L.boss ? 'Exam-style question' : 'Practice question');
     const pts = selfMarked(q) ? `${q.marks} ${q.marks === 1 ? 'mark' : 'marks'}` : (q.type === 'mc' && q.opts.length <= 2 ? '2 points · one try' : '2 points first try · 1 point second try');
     card.appendChild(el(`<div class="qmeta"><span class="label">${label}</span><span class="pts">${pts}</span></div>`));
     if (q.stem) card.appendChild(el(`<div class="stem">${fmt(q.stem)}</div>`));
@@ -792,6 +792,7 @@ const $id = id => document.getElementById(id);
   const say = (card, html) => { card.querySelector('.fb').innerHTML = html; };
   function closeQ(card, q, gained, lamp, stampHTML) {
     state.done = true; state.score += gained; state.lamps[state.i] = lamp;
+    if (state.score > (store.best[state.L.id] || 0)) { store.best[state.L.id] = state.score; save(); }
     card.querySelectorAll('select, input, textarea, button.opt').forEach(e => e.disabled = true);
     card.querySelectorAll('.check').forEach(b => b.remove());
     let h = stampHTML;
@@ -865,7 +866,7 @@ const $id = id => document.getElementById(id);
         attempt(card, q, ok, () => Object.entries(btns).forEach(([k, b]) => { if (q.a.includes(+k)) b.classList.add('right'); else if (chosen.has(+k)) b.classList.add('wrong'); }), `${right} of your ${chosen.size} choices ${right === 1 ? 'is' : 'are'} right; there ${q.a.length === 1 ? 'is' : 'are'} ${q.a.length} to find.`);
       };
     },
-    bossmatch(q, body, card) { // past-paper matching or choose-from-list, auto-marked with a mark scale
+    bossmatch(q, body, card) { // matching or choose-from-list, auto-marked with a mark scale
       body.appendChild(el(`<p class="qtext">${fmt(q.q)} <b>[${q.marks}]</b></p>`));
       const rows = q.items.map(it => {
         const r = el(`<div class="srow"><span class="t">${fmt(it.t)}</span></div>`);
@@ -924,7 +925,7 @@ const $id = id => document.getElementById(id);
       const c = el(`<div class="actions check"><button class="btn" id="showms">${wd.showScheme}</button>${q.hint ? `<button class="btn sec" id="hintb">${wd.askTip}</button>` : ''}</div>`); body.appendChild(c);
       if (q.hint) c.querySelector('#hintb').onclick = () => say(card, `<div class="tip"><b>${wd.tipName}:</b> ${fmt(q.hint)}</div>`);
       c.querySelector('#showms').onclick = () => {
-        if (ta.value.trim().length < 3) return say(card, '<div class="info">Write your answer first, then open the mark scheme.</div>');
+        if (ta.value.trim().length < 3) return say(card, '<div class="info">Write your answer first, then open the mark points.</div>');
         ta.readOnly = true; c.remove(); say(card, '');
         const box = el(`<div class="report points"><h4>${wd.scheme}</h4><p>One mark for each point your answer makes (up to ${q.marks}${q.max ? '; ' + esc(q.max) : ''}). Select a point only if your answer really says it.</p></div>`);
         const cbs = q.points.map(pt => { const l = el(`<label><input type="checkbox"> <span>${fmt(pt)}</span></label>`); box.appendChild(l); return l.querySelector('input'); });
@@ -941,8 +942,8 @@ const $id = id => document.getElementById(id);
 
   function finish() {
     const { L, score, max } = state;
-    const prev = store.best[L.id]; const isNew = prev == null || score > prev;
-    if (isNew) { store.best[L.id] = score; save(); }
+    const prev = state.prevBest; const isNew = prev == null || score > prev;
+    store.best[L.id] = Math.max(store.best[L.id] || 0, score); save();
     screen('end');
     const pct = score / max, v = W.verdicts;
     const verdict = L.boss ? (pct >= 0.8 ? v.bossHi : pct >= 0.5 ? v.bossMid : v.bossLo) : (pct >= 0.875 ? v.hi : pct >= 0.5 ? v.mid : v.lo);
