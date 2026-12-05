@@ -198,11 +198,11 @@ pre.sqlmodel{background:#fff;border:1px solid var(--reportline);border-radius:6p
 
 </style>
 
-<meta name="description" content="Chapter 8: The Dig Site. Free revision and past-paper practice for Cambridge International AS Level Computer Science 9618.">
+<meta name="description" content="Chapter 8: The Dig Site. Free revision and exam-style practice for Cambridge International AS Level Computer Science 9618.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Computer Science Revision Hub">
 <meta property="og:title" content="The Dig Site – Chapter 8 · Databases">
-<meta property="og:description" content="Chapter 8: The Dig Site. Free revision and past-paper practice for Cambridge International AS Level Computer Science 9618.">
+<meta property="og:description" content="Chapter 8: The Dig Site. Free revision and exam-style practice for Cambridge International AS Level Computer Science 9618.">
 <meta property="og:url" content="https://draper1974.github.io/as-cs-revision/ch8-dig-site/">
 <meta property="og:image" content="https://draper1974.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -286,7 +286,7 @@ pre.sqlmodel{background:#fff;border:1px solid var(--reportline);border-radius:6p
   const CATNAME = { bool: 'BOOLEAN', int: 'INTEGER', real: 'REAL', date: 'DATE', time: 'TIME', text: 'CHARACTER / VARCHAR' };
   function catOf(type) { for (const k of ['bool', 'int', 'real', 'date', 'time', 'text']) if (CATS[k](type || '')) return k; return null; }
 
-  // Friendly hints for SQLite errors and for common Cambridge mistakes seen in examiner reports
+  // Friendly hints for SQLite errors and for common mistakes in exam answers
   function hintFor(msg, sql) {
     const h = [];
     if (/UPDATE\s+TABLE/i.test(sql)) h.push('UPDATE TABLE is not SQL. To change a table definition use ALTER TABLE; to change data use UPDATE TableName SET …');
@@ -443,7 +443,7 @@ pre.sqlmodel{background:#fff;border:1px solid var(--reportline);border-radius:6p
       if (sp.createDb) {
         if (!run.dbName) msgs.push('Use CREATE DATABASE followed by the database name.');
         else if (run.dbName.toUpperCase() !== sp.createDb.toUpperCase()) msgs.push('The database must be called ' + sp.createDb + '.');
-        if (/CREATE\s+TABLE/i.test(script)) msgs.push('The question asks for a database, not a table (examiner report: CREATE TABLE was used instead of CREATE DATABASE).');
+        if (/CREATE\s+TABLE/i.test(script)) msgs.push('The question asks for a database, not a table. Writing CREATE TABLE here instead of CREATE DATABASE is a common mistake.');
         return { correct: !msgs.length, messages: msgs, run };
       }
       const cols = this.columns(run.db, sp.table);
@@ -635,71 +635,74 @@ INSERT INTO LOAN VALUES ('L1','M1','B01',7),('L2','M2','B03',14),('L3','M1','B04
         points: ['SELECT FirstName, COUNT … AS … [1]', 'Join MEMBER and LOAN [1]', 'WHERE YearGroup = 12 [1]', 'GROUP BY the member [1]', 'ORDER BY FirstName [1]'],
         hints: ['WHERE comes before GROUP BY.'] },
     ] },
-    { id: 'boss', name: 'Boss level: Past papers', lesson: 'Lessons 7–10 · past-paper questions', blurb: 'Questions from 9618 Paper 1, marked against the published mark schemes. Each runs on sample data made for the game.', items: [
-      { id: 'p1', title: 'Define a database', label: PP, ref: '9618/11 May/June 2021, Question 7(b)(iii)', marks: 1, kind: 'ddl',
-        prompt: 'Bobby wants to name his database SHOPORDERS. **Write** a Data Definition Language (DDL) statement to define a new database with the name SHOPORDERS.',
-        spec: { createDb: 'SHOPORDERS' }, model: 'CREATE DATABASE SHOPORDERS;', points: ['CREATE DATABASE SHOPORDERS; [1]'], hints: ['CREATE DATABASE …'] },
-      { id: 'p2', title: 'Define the table EXAM', label: PP, ref: '9618/12 May/June 2024, Question 4(b)', marks: 3, kind: 'ddl',
-        prompt: 'An assessment board stores data in a database named RECORDS, including EXAM(__ExamID__, Subject, Level, TotalMarks). **Write** a Structured Query Language (SQL) script to define the table EXAM.',
-        sample: { columns: ['ExamID', 'Subject', 'Level', 'TotalMarks'], values: [['00956124', 'Computer Science', '2', '75'], ['00956125', 'Computer Science', '3', '120'], ['00956126', 'Mathematics', '2', '100']] },
-        spec: { table: 'EXAM', cols: { ExamID: 'text', Subject: 'text', Level: 'int', TotalMarks: 'int' }, pk: ['ExamID'] },
-        model: 'CREATE TABLE EXAM(\n  ExamID VARCHAR(8) NOT NULL,\n  Subject VARCHAR(20),\n  Level INTEGER,\n  TotalMarks INTEGER,\n  PRIMARY KEY (ExamID)\n);',
-        points: ['Creating table EXAM with opening and closing brackets [1]', 'All fields with appropriate data types and commas at end of lines [1]', 'ExamID as primary key [1]'],
-        hints: ['ExamID keeps its leading zeros: it is text.'] },
-      { id: 'p3', title: 'Define the table STAFF', label: PP, ref: '9618/13 Oct/Nov 2025, Question 5(b)', marks: 4, kind: 'ddl',
-        prompt: 'A database, REVIEWS, includes STAFF(__StaffID__, StaffFirstName, StaffLastName, Department, RemoteWorker). **Write** a Structured Query Language (SQL) script to define the table STAFF.',
-        sample: { columns: ['StaffID', 'StaffFirstName', 'StaffLastName', 'Department', 'RemoteWorker'], values: [['1', 'Ralph', 'Jura', 'E', 'Yes'], ['2', 'Luca', 'Emcee', 'A', 'Yes'], ['3', 'Darwin', 'Acula', 'F', 'No']] },
-        spec: { table: 'STAFF', cols: { StaffID: 'int', StaffFirstName: 'text', StaffLastName: 'text', Department: 'text', RemoteWorker: ['bool', 'text'] }, pk: ['StaffID'] },
-        model: 'CREATE TABLE STAFF(\n  StaffID INTEGER,\n  StaffFirstName VARCHAR,\n  StaffLastName VARCHAR,\n  Department CHARACTER,\n  RemoteWorker BOOLEAN,\n  PRIMARY KEY (StaffID)\n);',
-        points: ['Create table with opening and closing brackets and commas separating the attributes [1]', 'Appropriate data types for StaffFirstName, StaffLastName and Department [1]', 'Appropriate data types for StaffID and RemoteWorker [1]', 'Primary key correctly defined [1]'],
-        hints: ['RemoteWorker holds one of two values.'] },
-      { id: 'p4', title: 'Link EVENT to PLAYER', label: PP, ref: '9618/11 May/June 2024, Question 6(c)(i)', marks: 2, kind: 'ddl',
-        setup: 'CREATE TABLE PLAYER(PlayerID VARCHAR(6) NOT NULL, PlayerName VARCHAR(20), PRIMARY KEY (PlayerID)); CREATE TABLE EVENT(PlayerID VARCHAR(6), EventID INTEGER, Category VARCHAR(10), Points INTEGER);',
-        prompt: 'The database FARMING has a table named EVENT(PlayerID, EventID, Category, Points) and a second table named PLAYER that has the primary key PlayerID. The field PlayerID in EVENT needs to be set up as a foreign key to link to PlayerID in PLAYER. **Write** a Structured Query Language (SQL) script to change the table definition for EVENT to link the foreign key to PLAYER.',
-        spec: { table: 'EVENT', fks: [['PlayerID', 'PLAYER', 'PlayerID']] }, model: 'ALTER TABLE EVENT\nADD FOREIGN KEY (PlayerID) REFERENCES PLAYER(PlayerID);',
-        points: ['Alter table EVENT [1]', 'Adding foreign key as PlayerID referencing correct table [1]'], hints: ['Change the definition with ALTER TABLE.'] },
-      { id: 'p5', title: 'Two new fields', label: PP, ref: '9618/11 Oct/Nov 2022, Question 4(d)', marks: 3, kind: 'ddl',
-        setup: 'CREATE TABLE CAMERA_DATA(CameraID VARCHAR(6) NOT NULL, LensType VARCHAR(10), LightingType VARCHAR(10), PRIMARY KEY (CameraID));',
-        prompt: 'The table CAMERA_DATA(__CameraID__, LensType, LightingType) exists. **Write** an SQL script to include two new fields in CAMERA_DATA to store the number of photographs currently on the camera and the date the camera was last used.',
-        spec: { table: 'CAMERA_DATA', added: ['int', 'date'] }, model: 'ALTER TABLE CAMERA_DATA\nADD NumberStored INTEGER, LastUsed DATE;',
-        points: ['ALTER TABLE CAMERA_DATA [1]', 'ADD NumberStored INTEGER [1]', ', LastUsed DATE; [1]'], hints: ['Both fields can be added in one ALTER TABLE statement.'] },
-      { id: 'p6', title: 'Has the device been returned?', label: PP, ref: '9618/13 May/June 2022, Question 6(b)(ii)', marks: 2, kind: 'ddl',
-        setup: 'CREATE TABLE DEVICE(DeviceID VARCHAR(5) NOT NULL, Type VARCHAR(10), DatePurchased DATE, StaffID VARCHAR(5), PRIMARY KEY (DeviceID));',
-        prompt: 'The table DEVICE(__DeviceID__, Type, DatePurchased, StaffID) needs a new attribute to store whether the device has been returned by the staff member, or not. **Write** a Structured Query Language (SQL) script to insert the new attribute into the table DEVICE.',
-        spec: { table: 'DEVICE', added: [['bool', 'text']] }, model: 'ALTER TABLE DEVICE\nADD Returned BOOLEAN;',
-        points: ['ALTER TABLE DEVICE [1]', 'ADD appropriate field name, appropriate data type [1]'], hints: ['"Insert the new attribute" changes the table definition: ALTER TABLE.'] },
-      { id: 'p7', title: 'Devices for Ali Khan', label: PP, ref: '9618/13 May/June 2022, Question 6(b)(i)', marks: 4, kind: 'query',
-        setup: `CREATE TABLE STAFF(StaffID VARCHAR(5) PRIMARY KEY, FirstName VARCHAR(20), LastName VARCHAR(20), DateOfBirth DATE, JobTitle VARCHAR(20));
-INSERT INTO STAFF VALUES ('ST1','Ali','Khan','1990-04-02','Engineer'),('ST2','Ali','Shah','1985-11-30','Manager'),('ST3','Sara','Khan','1993-07-15','Analyst');
-CREATE TABLE DEVICE(DeviceID VARCHAR(5) PRIMARY KEY, Type VARCHAR(10), DatePurchased DATE, StaffID VARCHAR(5));
-INSERT INTO DEVICE VALUES ('D1','Laptop','2023-01-10','ST1'),('D2','Phone','2023-02-11','ST1'),('D3','Tablet','2024-03-12','ST1'),('D4','Laptop','2022-05-01','ST2'),('D5','Phone','2024-06-20','ST3'),('D6','Laptop','2024-06-21','ST3');`,
-        prompt: 'The database TECHNOLOGY has the tables STAFF(__StaffID__, FirstName, LastName, DateOfBirth, JobTitle) and DEVICE(__DeviceID__, Type, DatePurchased, StaffID). **Write** an SQL script to return the number of devices stored in the database for the staff member with the first name ‘Ali’ and last name ‘Khan’. (On the paper this is a script to complete.)',
-        model: "SELECT COUNT(STAFF.StaffID)\nFROM STAFF\nINNER JOIN DEVICE\nON STAFF.StaffID = DEVICE.StaffID\nWHERE STAFF.FirstName = 'Ali'\nAND STAFF.LastName = 'Khan';",
-        points: ['SELECT COUNT(STAFF.StaffID) [1]', 'FROM STAFF [1]', 'ON STAFF.StaffID = DEVICE.StaffID [1]', 'AND STAFF.LastName = \'Khan\' [1]'],
-        wrongHints: [['FirstName\\s*=\\s*["\']Ali["\']\\s*(;|$)', 'Both names are needed: there is more than one Ali.']], hints: ['There are two members of staff called Ali and two called Khan.'] },
-      { id: 'p8', title: 'Orders not collected', label: PP, ref: '9618/13 May/June 2025, Question 6(c)', marks: 4, kind: 'query', quoteOrder: true, needAlias: true,
-        setup: `CREATE TABLE CUSTOMER(CustomerID VARCHAR(4) PRIMARY KEY, CustomerName VARCHAR(30), Email VARCHAR(40));
-INSERT INTO CUSTOMER VALUES ('C1','Jack Wright','jw@mail.com'),('C2','Lin Cho','lc@mail.com'),('C3','Santaya Yui','sy@mail.com'),('C4','Mo Patel','mp@mail.com');
-CREATE TABLE "ORDER"(OrderID VARCHAR(4) PRIMARY KEY, CustomerID VARCHAR(4), Date DATE, Collected BOOLEAN);
-INSERT INTO "ORDER" VALUES ('O1','C1','2025-03-01',FALSE),('O2','C1','2025-03-02',FALSE),('O3','C1','2025-03-03',TRUE),('O4','C2','2025-03-03',FALSE),('O5','C3','2025-03-04',FALSE),('O6','C4','2025-03-04',TRUE);`,
-        prompt: 'A shop’s database contains CUSTOMER(__CustomerID__, CustomerName, Email) and ORDER(__OrderID__, CustomerID, Date, Collected). Collected stores TRUE if the order has been collected and FALSE if not. **Write** an SQL script to return the customer name for each customer that has orders they have not collected. Include the number of orders each customer has not collected with an appropriate title.',
-        model: 'SELECT CustomerName, COUNT(OrderID) AS NotCollected\nFROM ORDER INNER JOIN CUSTOMER\nON ORDER.CustomerID = CUSTOMER.CustomerID\nWHERE Collected = FALSE\nGROUP BY CUSTOMER.CustomerID;',
-        points: ['Selection of customer name and counting any field from ORDER as an appropriate identifier [1]', 'Joining tables ORDER and CUSTOMER [1]', 'AND (or WHERE) clause: Collected = FALSE [1]', 'Grouping by customer ID or customer name [1]'],
-        hints: ['Expected output: Jack Wright 2, Lin Cho 1, Santaya Yui 1.'] },
-      { id: 'p9', title: 'Total days for each customer', label: PP, ref: '9618/11 May/June 2026, Question 4(b)', marks: 4, kind: 'query', needAlias: true,
-        setup: `CREATE TABLE CUSTOMER(CustomerID VARCHAR(4) PRIMARY KEY, ContactFirstName VARCHAR(20), Phone VARCHAR(15));
-INSERT INTO CUSTOMER VALUES ('K01','Amir','0101'),('K02','Bea','0102'),('K03','Cal','0103');
-CREATE TABLE BORROW(BorrowID VARCHAR(5) PRIMARY KEY, CustomerID VARCHAR(4), UniqueToyID VARCHAR(5), StartDate DATE, NumberDays INTEGER);
-INSERT INTO BORROW VALUES ('A2224','K01','T1-1','2026-01-04',3),('A2225','K02','T2-1','2026-01-05',7),('A2226','K01','T3-2','2026-01-09',5),('A2227','K03','T1-2','2026-01-10',2),('A2228','K02','T4-1','2026-01-12',1);`,
-        prompt: 'A toy shop’s database includes CUSTOMER(__CustomerID__, ContactFirstName, Phone) and BORROW(__BorrowID__, CustomerID, UniqueToyID, StartDate, NumberDays). **Write** a Structured Query Language (SQL) script to return the total number of days of all toys borrowed by each customer. The customer ID and first name for each customer also need to be returned. The result needs to include a suitable field name for the total number of days.',
-        model: 'SELECT CUSTOMER.ContactFirstName, CUSTOMER.CustomerID, SUM(NumberDays)\nAS TotalDays\nFROM BORROW, CUSTOMER\nWHERE CUSTOMER.CustomerID = BORROW.CustomerID\nGROUP BY CUSTOMER.CustomerID;',
-        points: ['Selecting the contact name, customer ID and totalling the number of days [1]', 'Using an appropriate name [1]', 'Linking or joining the correct tables [1]', 'Grouping the results [1]'],
-        hints: ['CustomerID is in both tables: write CUSTOMER.CustomerID.'] },
-      { id: 'p10', title: 'Store the resolution', label: PP, ref: '9618/13 Oct/Nov 2022, Question 2(d)', marks: 2, kind: 'ddl',
-        setup: 'CREATE TABLE PHOTOGRAPH(PhotoID VARCHAR(6) NOT NULL, TelescopeID VARCHAR(6), DateTaken DATE, TimeTaken TIME, Elevation REAL, PRIMARY KEY (PhotoID));',
-        prompt: 'The table PHOTOGRAPH(__PhotoID__, TelescopeID, DateTaken, TimeTaken, Elevation) exists. **Write** the SQL script to add one field to the table PHOTOGRAPH to store the resolution of the photograph, e.g. 1920 × 1068.',
-        spec: { table: 'PHOTOGRAPH', added: ['text'] }, model: 'ALTER TABLE PHOTOGRAPH\nADD Resolution VARCHAR(11);',
-        points: ['ALTER TABLE PHOTOGRAPH [1]', 'ADD Resolution with a text data type [1]'], hints: ['1920 × 1068 contains a × sign: it is text, not a number.'] },
+    { id: 'boss', name: 'Boss level: exam-style questions', lesson: 'Lessons 7–10 · exam-style questions', blurb: 'Exam-style SQL questions with full mark points. Each runs on sample data made for the game.', items: [
+      { id: 'p1', title: 'Define a database', label: PP, marks: 1, kind: 'ddl',
+        prompt: 'A cycling club is moving its ride records into a relational database. The database will be called RIDELOG. **Write** a Data Definition Language (DDL) statement to define this database.',
+        spec: { createDb: 'RIDELOG' }, model: 'CREATE DATABASE RIDELOG;', points: ['CREATE DATABASE RIDELOG; [1]'], hints: ['A database is defined with CREATE DATABASE, not CREATE TABLE.'] },
+      { id: 'p2', title: 'Define the table ROUTE', label: PP, marks: 3, kind: 'ddl',
+        prompt: 'A climbing centre keeps its data in a database called WALLS. One of its tables is ROUTE(__RouteID__, RouteName, Grade, Holds). Each RouteID is a letter followed by three digits. Grade is a whole number from 1 to 8, and Holds is the number of holds on the route. **Write** an SQL script to define the table ROUTE.',
+        sample: { columns: ['RouteID', 'RouteName', 'Grade', 'Holds'], values: [['R017', 'Blue Arete', '3', '22'], ['R018', 'The Overhang', '6', '31'], ['R019', 'Slab Start', '1', '18']] },
+        spec: { table: 'ROUTE', cols: { RouteID: 'text', RouteName: 'text', Grade: 'int', Holds: 'int' }, pk: ['RouteID'] },
+        model: 'CREATE TABLE ROUTE(\n  RouteID CHARACTER(4) NOT NULL,\n  RouteName VARCHAR(30),\n  Grade INTEGER,\n  Holds INTEGER,\n  PRIMARY KEY (RouteID)\n);',
+        points: ['CREATE TABLE ROUTE( … ); with the brackets opened and closed [1]', 'Every field has a suitable data type, with a comma between fields [1]', 'RouteID defined as the primary key [1]'],
+        hints: ['RouteID starts with a letter, so it is text, for example CHARACTER(4).', 'One line for each field: the field name, then its data type, then a comma.'] },
+      { id: 'p3', title: 'Define the table MUSICIAN', label: PP, marks: 4, kind: 'ddl',
+        prompt: 'An orchestra stores its data in a database called CONCERTS. It includes the table MUSICIAN(__MusicianID__, FirstName, LastName, Section, Soloist). Section is a single letter: S, W, B or P. Soloist records whether or not the musician plays solo parts. **Write** an SQL script to define the table MUSICIAN.',
+        sample: { columns: ['MusicianID', 'FirstName', 'LastName', 'Section', 'Soloist'], values: [['1', 'Priya', 'Nair', 'S', 'Yes'], ['2', 'Tomas', 'Berg', 'B', 'No'], ['3', 'Ines', 'Moreau', 'W', 'Yes']] },
+        spec: { table: 'MUSICIAN', cols: { MusicianID: 'int', FirstName: 'text', LastName: 'text', Section: 'text', Soloist: ['bool', 'text'] }, pk: ['MusicianID'] },
+        model: 'CREATE TABLE MUSICIAN(\n  MusicianID INTEGER NOT NULL,\n  FirstName VARCHAR(20),\n  LastName VARCHAR(20),\n  Section CHARACTER(1),\n  Soloist BOOLEAN,\n  PRIMARY KEY (MusicianID)\n);',
+        points: ['CREATE TABLE MUSICIAN with the brackets opened and closed and a comma between fields [1]', 'Text data types (CHARACTER or VARCHAR) for FirstName, LastName and Section [1]', 'INTEGER for MusicianID and BOOLEAN for Soloist [1]', 'PRIMARY KEY (MusicianID) [1]'],
+        hints: ['Soloist only ever holds one of two values.', 'Section is one letter: CHARACTER.'] },
+      { id: 'p4', title: 'Link PLOT to GARDENER', label: PP, marks: 2, kind: 'ddl',
+        setup: 'CREATE TABLE GARDENER(GardenerID VARCHAR(5) NOT NULL, GardenerName VARCHAR(30), PRIMARY KEY (GardenerID)); CREATE TABLE PLOT(PlotNumber INTEGER, GardenerID VARCHAR(5), Area REAL, Crop VARCHAR(20));',
+        prompt: 'A community garden uses a database called ALLOTMENTS. The table PLOT(PlotNumber, GardenerID, Area, Crop) has already been created, and the table GARDENER has the primary key GardenerID. GardenerID in PLOT has not yet been linked to GARDENER. **Write** an SQL script to change the definition of PLOT so that GardenerID is a foreign key that references GARDENER.',
+        spec: { table: 'PLOT', fks: [['GardenerID', 'GARDENER', 'GardenerID']] }, model: 'ALTER TABLE PLOT\nADD FOREIGN KEY (GardenerID) REFERENCES GARDENER(GardenerID);',
+        points: ['ALTER TABLE PLOT [1]', 'ADD FOREIGN KEY (GardenerID) REFERENCES GARDENER(GardenerID) [1]'], hints: ['The table already exists, so its definition is changed with ALTER TABLE.'] },
+      { id: 'p5', title: 'Two new fields', label: PP, marks: 3, kind: 'ddl',
+        setup: 'CREATE TABLE BIKE(BikeID VARCHAR(5) NOT NULL, FrameSize INTEGER, Colour VARCHAR(15), PRIMARY KEY (BikeID));',
+        prompt: 'A bike-hire scheme has the table BIKE(__BikeID__, FrameSize, Colour). **Write** an SQL script to add two fields to BIKE: one to store how many times the bike has been hired, and one to store the date of its most recent service.',
+        spec: { table: 'BIKE', added: ['int', 'date'] }, model: 'ALTER TABLE BIKE\nADD TimesHired INTEGER, LastService DATE;',
+        points: ['ALTER TABLE BIKE [1]', 'ADD a suitably named field for the number of hires, with the data type INTEGER [1]', 'A suitably named second field for the service date, with the data type DATE [1]'], hints: ['Both fields can be added in one ALTER TABLE statement, separated by a comma.'] },
+      { id: 'p6', title: 'Is the locker damaged?', label: PP, marks: 2, kind: 'ddl',
+        setup: 'CREATE TABLE LOCKER(LockerNo INTEGER NOT NULL, Floor INTEGER, Size VARCHAR(6), StudentID VARCHAR(6), PRIMARY KEY (LockerNo));',
+        prompt: 'A school records its lockers in the table LOCKER(__LockerNo__, Floor, Size, StudentID). The school now wants to record whether or not each locker is damaged. **Write** an SQL script to add a new attribute to the table LOCKER to store this.',
+        spec: { table: 'LOCKER', added: [['bool', 'text']] }, model: 'ALTER TABLE LOCKER\nADD Damaged BOOLEAN;',
+        points: ['ALTER TABLE LOCKER [1]', 'ADD a suitable field name with a suitable data type, e.g. Damaged BOOLEAN [1]'], hints: ['Adding an attribute changes the table definition: use ALTER TABLE, not INSERT or UPDATE.', 'Damaged or not damaged: only two possible values.'] },
+      { id: 'p7', title: 'Lessons for Maya Ortiz', label: PP, marks: 4, kind: 'query',
+        setup: `CREATE TABLE TUTOR(TutorID VARCHAR(4) PRIMARY KEY, FirstName VARCHAR(20), LastName VARCHAR(20), Instrument VARCHAR(15));
+INSERT INTO TUTOR VALUES ('T1','Maya','Ortiz','Piano'),('T2','Maya','Chen','Violin'),('T3','Leo','Ortiz','Guitar'),('T4','Ana','Silva','Drums');
+CREATE TABLE LESSON(LessonID VARCHAR(4) PRIMARY KEY, TutorID VARCHAR(4), LessonDate DATE, Room VARCHAR(3));
+INSERT INTO LESSON VALUES ('L1','T1','2026-03-02','M1'),('L2','T2','2026-03-02','M2'),('L3','T1','2026-03-03','M1'),('L4','T3','2026-03-03','M3'),('L5','T1','2026-03-05','M2'),('L6','T2','2026-03-06','M2'),('L7','T4','2026-03-06','M4'),('L8','T3','2026-03-09','M3'),('L9','T1','2026-03-10','M1');`,
+        prompt: 'A music school has a database called MUSICSCHOOL with the tables TUTOR(__TutorID__, FirstName, LastName, Instrument) and LESSON(__LessonID__, TutorID, LessonDate, Room). **Write** an SQL script to return the number of lessons taught by the tutor whose first name is Maya and whose last name is Ortiz.',
+        model: 'SELECT COUNT(LESSON.LessonID)\nFROM TUTOR INNER JOIN LESSON\nON TUTOR.TutorID = LESSON.TutorID\nWHERE TUTOR.FirstName = "Maya"\nAND TUTOR.LastName = "Ortiz";',
+        points: ['SELECT COUNT( … ) of a field [1]', 'FROM the tables TUTOR and LESSON [1]', 'Join condition TUTOR.TutorID = LESSON.TutorID (with ON or WHERE) [1]', 'Both conditions: FirstName = "Maya" AND LastName = "Ortiz" [1]'],
+        wrongHints: [['^(?![\\s\\S]*LastName)', 'Both names are needed: the school has two tutors called Maya.'], ['^(?![\\s\\S]*FirstName)', 'Both names are needed: two tutors have the last name Ortiz.'], ['\\bOR\\b', 'Both conditions must be true at once: use AND, not OR.']],
+        hints: ['Two tutors are called Maya, and two have the last name Ortiz.', 'Join on TUTOR.TutorID = LESSON.TutorID, then count.'] },
+      { id: 'p8', title: 'Repairs not paid for', label: PP, marks: 4, kind: 'query', needAlias: true,
+        setup: `CREATE TABLE OWNER(OwnerID VARCHAR(3) PRIMARY KEY, OwnerName VARCHAR(30), Phone VARCHAR(15));
+INSERT INTO OWNER VALUES ('W1','Rosa Lind','07700 900101'),('W2','Tom Hale','07700 900102'),('W3','Ivy Park','07700 900103'),('W4','Dev Rao','07700 900104');
+CREATE TABLE REPAIR(RepairID VARCHAR(4) PRIMARY KEY, OwnerID VARCHAR(3), DateIn DATE, Paid BOOLEAN);
+INSERT INTO REPAIR VALUES ('R1','W1','2026-02-02',FALSE),('R2','W1','2026-02-09',TRUE),('R3','W1','2026-02-16',FALSE),('R4','W2','2026-02-03',FALSE),('R5','W3','2026-02-05',TRUE),('R6','W4','2026-02-11',TRUE),('R7','W4','2026-02-20',FALSE),('R8','W3','2026-02-21',TRUE);`,
+        prompt: 'A bike repair shop uses the tables OWNER(__OwnerID__, OwnerName, Phone) and REPAIR(__RepairID__, OwnerID, DateIn, Paid). Paid is TRUE when a repair has been paid for and FALSE when it has not. **Write** an SQL script to return the name of each owner who has at least one repair that has not been paid for, and the number of unpaid repairs for that owner. Give the number a suitable field name.',
+        model: 'SELECT OWNER.OwnerName, COUNT(REPAIR.RepairID) AS UnpaidRepairs\nFROM OWNER INNER JOIN REPAIR\nON OWNER.OwnerID = REPAIR.OwnerID\nWHERE REPAIR.Paid = FALSE\nGROUP BY OWNER.OwnerID;',
+        points: ['SELECT OwnerName and the COUNT of a field from REPAIR, named with AS [1]', 'Join OWNER and REPAIR on OwnerID [1]', 'Only unpaid repairs: WHERE Paid = FALSE [1]', 'GROUP BY OwnerID or OwnerName [1]'],
+        wrongHints: [['Paid\\s*=\\s*TRUE', 'The question is about repairs that have not been paid for: Paid = FALSE.'], ['^(?![\\s\\S]*GROUP\\s+BY)', '"For that owner" needs one result for each owner: GROUP BY.']],
+        hints: ['Paid is BOOLEAN: write FALSE with no quotation marks.', 'Plan: the fields, the join, the condition, then GROUP BY.'] },
+      { id: 'p9', title: 'Total hours for each client', label: PP, marks: 4, kind: 'query', needAlias: true,
+        setup: `CREATE TABLE CLIENT(ClientID VARCHAR(4) PRIMARY KEY, ClientFirstName VARCHAR(20), Email VARCHAR(40));
+INSERT INTO CLIENT VALUES ('C101','Noor','noor@mail.com'),('C102','Felix','felix@mail.com'),('C103','Hana','hana@mail.com'),('C104','Owen','owen@mail.com');
+CREATE TABLE HIRE(HireID VARCHAR(4) PRIMARY KEY, ClientID VARCHAR(4), KayakID VARCHAR(3), HireDate DATE, Hours INTEGER);
+INSERT INTO HIRE VALUES ('H1','C101','K1','2026-05-02',2),('H2','C102','K3','2026-05-02',3),('H3','C101','K2','2026-05-09',4),('H4','C103','K1','2026-05-10',1),('H5','C102','K2','2026-05-16',2),('H6','C101','K3','2026-05-17',1);`,
+        prompt: 'A kayak hire centre has a database with the tables CLIENT(__ClientID__, ClientFirstName, Email) and HIRE(__HireID__, ClientID, KayakID, HireDate, Hours). **Write** an SQL script to return, for each client who has hired a kayak, the client ID, the client’s first name and the total number of hours of all their hires. Give the total a suitable field name.',
+        model: 'SELECT CLIENT.ClientID, CLIENT.ClientFirstName, SUM(HIRE.Hours) AS TotalHours\nFROM CLIENT INNER JOIN HIRE\nON CLIENT.ClientID = HIRE.ClientID\nGROUP BY CLIENT.ClientID;',
+        points: ['SELECT ClientID, ClientFirstName and SUM(Hours) [1]', 'AS a suitable name for the total, e.g. TotalHours [1]', 'Join CLIENT and HIRE on ClientID (INNER JOIN … ON, or WHERE) [1]', 'GROUP BY ClientID [1]'],
+        wrongHints: [['COUNT\\s*\\(', '"The total number of hours" adds up the Hours values: SUM, not COUNT.']],
+        hints: ['ClientID is in both tables: write CLIENT.ClientID.', '"For each client" means GROUP BY.'] },
+      { id: 'p10', title: 'Store a phone number', label: PP, marks: 2, kind: 'ddl',
+        setup: 'CREATE TABLE SUPPLIER(SupplierID VARCHAR(4) NOT NULL, SupplierName VARCHAR(30), Town VARCHAR(20), Rating INTEGER, PRIMARY KEY (SupplierID));',
+        prompt: 'A café has the table SUPPLIER(__SupplierID__, SupplierName, Town, Rating). **Write** an SQL script to add one field to SUPPLIER to store each supplier’s phone number, for example 01632 960785.',
+        spec: { table: 'SUPPLIER', added: ['text'] }, model: 'ALTER TABLE SUPPLIER\nADD Phone VARCHAR(15);',
+        points: ['ALTER TABLE SUPPLIER [1]', 'ADD a suitably named field with a text data type, e.g. Phone VARCHAR(15) [1]'], hints: ['A phone number starts with 0 and has a space in it: store it as text, not INTEGER.'] },
     ] },
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = LEVELS; else root.LEVELS = LEVELS;
@@ -728,9 +731,9 @@ const $id = id => document.getElementById(id);
 </script>
 <script>
 // The Dig Site: Chapter 8 Databases. New auto-marked levels for Lessons 1–6 (concepts, keys, E-R diagrams, normalisation, design, DBMS),
-// plus the existing SQL practice game (SQLEngine and its challenges, unchanged) for Lessons 7–10 and the past-paper exhibition.
+// plus the existing SQL practice game (SQLEngine and its challenges) for Lessons 7–10 and the exam-style exhibition.
 (function () {
-  const CS = 'Cambridge-style question (not a past paper)';
+  const CS = 'Exam-style question';
   const EARN = CS + ' · Which answer earns the mark?';
   const MC = (q, opts, hint, exp, earn) => ({ type: 'mc', label: earn ? EARN : CS, q, opts, a: 0, hint, exp });
   const SORT = (q, cats, items, hint, exp) => ({ type: 'sort', label: CS, q, cats, items: items.map(([t, a]) => ({ t, a })), hint, exp });
@@ -745,7 +748,7 @@ const $id = id => document.getElementById(id);
       qs: [
         MC('Which is a limitation of a file-based approach to storing data?', ['Data redundancy: the same data may be stored in more than one file', 'Records cannot be deleted from a file', 'A file can only store numbers', 'Files cannot be backed up'], 'Think about the same data in several files.', 'Limitations of a file-based approach: data redundancy (the same data in several files), data inconsistency (the copies may not match), data dependency (programs depend on the file structure).'),
         SORT('Choose the term for each description.', ['Entity', 'Table', 'Record', 'Field'], [['A real-life object about which data is stored, represented as a table', 'Entity'], ['A set of records about one entity, organised in rows and columns', 'Table'], ['One row: all the data about one item', 'Record'], ['One column: one item of data stored for every record', 'Field']], 'Row or column? Object or structure?', 'Entity: the real-life object. Table: rows and columns about one entity. Record (tuple): a row. Field (attribute): a column.'),
-        MC('In a relational database, what is a tuple?', ['A row (record) in a table', 'A column (field) in a table', 'A link between two tables', 'A whole table'], 'Examiner reports: candidates often confuse tuple with attribute.', 'A tuple is a row (a record). An attribute is a column (a field).'),
+        MC('In a relational database, what is a tuple?', ['A row (record) in a table', 'A column (field) in a table', 'A link between two tables', 'A whole table'], 'A common mistake is to mix up a tuple and an attribute: one is a row, the other a column.', 'A tuple is a row (a record). An attribute is a column (a field).'),
         SORT('Which limitation of a file-based approach does each situation show?', ['Data redundancy', 'Data inconsistency', 'Data dependency'], [['A customer’s address is stored in the sales file and in the delivery file', 'Data redundancy'], ['The address is updated in one file but not the other, so the copies do not match', 'Data inconsistency'], ['A field is added to a file, so every program that uses the file must be changed', 'Data dependency'], ['The same phone number is typed into three different files', 'Data redundancy']], 'Repeated data, copies that disagree, or programs tied to the file structure?', 'Redundancy: the same data stored more than once. Inconsistency: copies that no longer match. Dependency: programs depend on the structure of the file.'),
         MC('How does a relational database reduce data inconsistency?', ['Each item of data is stored once, so an update is made in one place and there are no copies to disagree', 'Every program keeps its own copy of the data', 'All the data is stored in one large table', 'The data is stored as text files'], 'Where do the copies go?', 'Data is stored once, in linked tables, so an update only needs to be made once and the data stays consistent.'),
         MC('"State what is meant by a record." Which answer earns the mark?', ['A row in a table // all the data about one item', 'A column in a table', 'Something stored in a database', 'A table'], 'A record is not a column, and "something stored" is too vague.', 'A record is a row of a table: all the fields of data about one item.', true),
@@ -764,7 +767,7 @@ const $id = id => document.getElementById(id);
         MC('The linking table ENROLMENT(StudentID, CourseID, DateJoined) stores which students are on which courses. What is its primary key?', ['StudentID and CourseID together: a composite primary key', 'StudentID only', 'CourseID only', 'DateJoined'], 'A student can be on many courses, and a course has many students.', 'Neither StudentID nor CourseID is unique on its own, but together they are: a composite primary key (each part is also a foreign key).'),
         MC('What is an index of a field?', ['The field’s values in order, each with a pointer to its record, so searches on that field are faster', 'A list of every table in the database', 'The first field of a table', 'A copy of the whole table sorted by its primary key'], 'Think of the index at the back of a book.', 'An index stores the values of a field in order, each with a pointer to its record, so the DBMS can find records quickly when it searches on that field.'),
         GAP('In CUSTOMER(CustomerID, Name) and ORDER(OrderID, CustomerID, OrderDate), CustomerID is the {0} of CUSTOMER and a {1} in ORDER. The primary key of ORDER is {2}.', [[['primary key', 'foreign key', 'secondary key'], 'primary key'], [['primary key', 'foreign key', 'candidate key'], 'foreign key'], [['OrderID', 'CustomerID', 'OrderDate'], 'OrderID']], 'A foreign key is the primary key of another table.', 'CustomerID is the primary key of CUSTOMER and a foreign key in ORDER; OrderID is the primary key of ORDER.'),
-        MC('"State what is meant by a primary key." Which answer earns the mark?', ['A field (or fields) that uniquely identifies each record in a table', 'A key that identifies the table', 'The first field in a table', 'A field that links two tables'], 'Examiner reports: a primary key identifies the record, not the table.', 'A primary key uniquely identifies each record (row) in a table. A field that links tables is a foreign key.', true),
+        MC('"State what is meant by a primary key." Which answer earns the mark?', ['A field (or fields) that uniquely identifies each record in a table', 'A key that identifies the table', 'The first field in a table', 'A field that links two tables'], 'A common mistake is to say a primary key identifies the table. It identifies each record.', 'A primary key uniquely identifies each record (row) in a table. A field that links tables is a foreign key.', true),
       ] },
     3: { recap: ['One-to-one (1:1): one record links to one record. One-to-many (1:M): one record links to many; read from the other table it is many-to-one (M:1). Many-to-many (M:M).',
       'A many-to-many relationship is replaced by a linking table, with two one-to-many relationships.',
@@ -811,7 +814,7 @@ const $id = id => document.getElementById(id);
       qs: [
         SORT('Which DBMS feature or tool is described?', ['Data dictionary', 'Logical schema', 'Developer interface', 'Query processor'], [['Stores metadata, such as field names, data types and validation rules', 'Data dictionary'], ['The overall structure of the database: tables, fields and relationships', 'Logical schema'], ['Lets a developer create tables, queries, forms and reports', 'Developer interface'], ['Takes a query, processes it on the database and returns the results', 'Query processor']], 'Data about data? The overall plan? Building? Answering?', 'Data dictionary: metadata. Logical schema: the overall structure. Developer interface: building tables, queries, forms. Query processor: running queries.'),
         MC('How do access rights help to keep the data in a database secure?', ['Each user is given permissions, such as no access, read-only or read and write, so they cannot see or change data they are not allowed to', 'They check that data is reasonable', 'They make a copy of the data each night', 'They link tables with foreign keys'], 'Say what a user can and cannot do.', 'Access rights give different users different permissions (no access, read-only, read and write).'),
-        MC('What is meant by data integrity in a database?', ['The data is consistent, for example every foreign key matches a primary key', 'The data is guaranteed to be correct', 'The data is encrypted', 'The data is backed up'], 'Examiner reports: integrity is about consistency, not correctness.', 'Data integrity is the data being consistent (and accurate and up to date), helped by validation rules and referential integrity.'),
+        MC('What is meant by data integrity in a database?', ['The data is consistent, for example every foreign key matches a primary key', 'The data is guaranteed to be correct', 'The data is encrypted', 'The data is backed up'], 'A common mistake is to say integrity means the data is correct. It is about the data being consistent.', 'Data integrity is the data being consistent (and accurate and up to date), helped by validation rules and referential integrity.'),
         MC('How does a regular back-up protect the data?', ['A copy is made at regular intervals, so the data can be restored if it is lost or corrupted', 'It stops hackers reading the data', 'It checks the data as it is entered', 'It makes the database faster'], 'What happens if the disk fails?', 'A back-up is a copy made at regular intervals, so lost or corrupted data can be restored.'),
         MC('What is a view in a database?', ['A way of showing a user only selected fields and records from the tables', 'A diagram of the tables and relationships', 'The screen used to type SQL', 'A copy of the whole database'], 'Different users see different data.', 'A view presents only the data a user needs or is allowed to see.'),
         MC('Which statement about access rights and views is correct?', ['Access rights control what a user can do with the data; a view controls which data the user sees', 'They are the same thing', 'Views stop users editing the data structure', 'Access rights are a kind of query'], 'One is about permissions, the other about what is shown.', 'Access rights: permissions such as read-only. View: a selection of the data shown to the user.'),
@@ -887,14 +890,14 @@ const $id = id => document.getElementById(id);
   const sqlLevel = id => {
     const L = LEVELS.find(x => x.id === SQLMAP[id]);
     return { id, boss: id === 99, auto: true, count: L.items.length, max: L.items.reduce((a, c) => a + c.marks, 0), recap: SQLRECAP[id],
-      make: () => L.items.map(ch => ({ type: 'sql', ch, label: ch.label === 'pp' ? 'Past-paper question' : CS, ptsText: `${ch.marks} ${ch.marks === 1 ? 'mark' : 'marks'} first check · ${Math.ceil(ch.marks / 2)} second check` })) };
+      make: () => L.items.map(ch => ({ type: 'sql', ch, label: ch.label === 'pp' ? 'Exam-style question' : CS, ptsText: `${ch.marks} ${ch.marks === 1 ? 'mark' : 'marks'} first check · ${Math.ceil(ch.marks / 2)} second check` })) };
   };
   const SQLRECAP = {
     7: ['CREATE DATABASE name; CREATE TABLE NAME( Field TYPE, …, PRIMARY KEY (Field) ). Use the seven types: CHARACTER, VARCHAR(n), BOOLEAN, INTEGER, REAL, DATE, TIME.', 'A composite primary key is one line: PRIMARY KEY (A, B). A foreign key: FOREIGN KEY (Field) REFERENCES TABLE(Field).', 'Change a table definition with ALTER TABLE … ADD …, never UPDATE TABLE.'],
     8: ['SELECT fields FROM table WHERE condition ORDER BY field ASC / DESC. Text in quotation marks; numbers and TRUE / FALSE without.', 'LIKE "G%": % matches any number of characters.', 'INSERT INTO TABLE VALUES (…); UPDATE TABLE SET Field = value WHERE …; DELETE FROM TABLE WHERE …. Without WHERE, every record is changed or deleted.'],
     9: ['SUM adds values, COUNT counts records, AVG finds the mean. Name the result with AS.', 'Dates are written #DD/MM/YYYY#; a year is a range: >= the first day AND <= the last day.', 'GROUP BY gives one result for each group. Order of clauses: SELECT, FROM, WHERE, GROUP BY, ORDER BY.'],
     10: ['Join two tables on primary key = foreign key: FROM A INNER JOIN B ON A.Key = B.Key (or FROM A, B WHERE A.Key = B.Key).', 'Write TableName.FieldName when a field is in both tables.', 'Plan: fields, tables and the join, conditions, GROUP BY, ORDER BY.'],
-    99: ['Real past-paper SQL questions, each run on sample data made for the game.', 'Your answer is checked by running it and comparing the result with the mark-scheme answer. A correct first check earns all the marks; a correct second check earns half (rounded up).', 'Run your SQL as often as you like before you check it.'],
+    99: ['Exam-style SQL questions with full mark points, each run on sample data made for the game.', 'Your answer is checked by running it and comparing the result with the model answer. A correct first check earns all the marks; a correct second check earns half (rounded up).', 'Run your SQL as often as you like before you check it.'],
   };
 
   const levels = [1, 2, 3, 4, 5, 6].map(id => ({ id, boss: false, count: 8, max: 16, recap: DB[id].recap, make: () => DB[id].qs.map(q => ({ ...q })) }))
@@ -911,7 +914,7 @@ const $id = id => document.getElementById(id);
     8: ['The Catalogue', 'SELECT, INSERT, UPDATE and DELETE', 'Search the catalogue, add new finds, correct records and remove lost ones.'],
     9: ['The Counting Room', 'SUM, COUNT, AVG and GROUP BY', 'Count the finds, total them and average them, for the whole site and for each group.'],
     10: ['The Cross-Reference Desk', 'Queries across two tables', 'Join the tables to answer questions that need both: which member borrowed which book?'],
-    99: ['The Exhibition', 'Real exam questions on SQL', 'The finds go on show. Prove your SQL with real Paper 1 questions, each checked by running it on sample data.'],
+    99: ['The Exhibition', 'Exam-style questions on SQL', 'The finds go on show. Prove your SQL with exam-style Paper 1 questions, each checked by running it on sample data.'],
   };
   const rooms = {};
   for (const id in ROOMS) {
@@ -939,24 +942,24 @@ const $id = id => document.getElementById(id);
   window.W = {
     key: 'dig-site-ch8-v1', legacyKeys: ['sql9618'],
     legacy(best, MAX) {
-      const old = JSON.parse(localStorage.getItem('sql9618') || 'null'); if (!old || !old.solved) return;
+      let old = null; try { old = JSON.parse(localStorage.getItem('sql9618') || 'null'); } catch (e) {} if (!old || !old.solved) return;
       for (const id of [7, 8, 9, 10, 99]) { const L = LEVELS.find(x => x.id === SQLMAP[id]); const s = L.items.reduce((a, c) => a + (old.solved[c.id] ? c.marks : 0), 0); if (s) best[id] = Math.min(s, MAX[id]); }
     },
     titleHTML: 'The Dig <em>Site</em>', kicker: 'AS Computer Science 9618 · Chapter 8',
     intro: ['Welcome to the dig. Every find must be tagged, catalogued and stored only once, and the archive must answer any question we ask of it.',
-      'Work ten trenches, one for each lesson, from keys and normalisation to real SQL run on real tables, then put your work on show at the Exhibition of past-paper questions.'],
+      'Work ten trenches, one for each lesson, from keys and normalisation to real SQL run on real tables, then put your work on show at the Exhibition of exam-style questions.'],
     startLabel: 'Go to the site plan', heroHTML, heroStart,
     how: [['Ten trenches', 'One for each lesson, each with a briefing you can reopen at any time.'],
       ['Two digs', 'Miss on the first dig and the site director gives you a tip and one more try. In the SQL trenches a correct second check earns half the marks.'],
       ['Find lamps', 'Gold for a first-try answer, silver for the second dig, dark if the find is lost.'],
-      ['Real SQL', 'Trenches 7 to 10 run your SQL on real tables and compare the result with the mark-scheme answer. Best scores are kept in this browser.']],
+      ['Real SQL', 'Trenches 7 to 10 run your SQL on real tables and compare the result with the model answer. Your progress is saved in this browser.']],
     mapKicker: 'Site plan', mapTitle: 'Choose a trench',
-    sections: [{ title: '8.1 Database concepts', ids: [1, 2, 3, 4, 5] }, { title: '8.2 Database management systems', ids: [6] }, { title: '8.3 SQL: DDL and DML', ids: [7, 8, 9, 10] }, { title: 'The exhibition · Real exam questions', ids: [99] }],
+    sections: [{ title: '8.1 Database concepts', ids: [1, 2, 3, 4, 5] }, { title: '8.2 Database management systems', ids: [6] }, { title: '8.3 SQL: DDL and DML', ids: [7, 8, 9, 10] }, { title: 'The exhibition · Exam-style questions', ids: [99] }],
     rooms, levels, cardTop, extraRenderers,
     words: { counter: 'FINDS', levelCounter: 'TRENCH', counterLong: 'Total finds', pointsSecured: 'finds catalogued', q: 'Find', qPlural: 'finds', notYet: 'Not dug yet',
       brief: 'Site director’s briefing', bossRules: 'Exhibition rules', startLevel: 'Start digging', startBoss: 'Open the exhibition', backToMap: 'Back to the site plan',
       first: 'Catalogued · +2', second: 'Catalogued on the second dig · +1', lost: 'Lost in the spoil heap · +0', alarm: 'Not quite.', tipName: 'The site director says', retry: 'Dig once more.',
-      report: 'Field notes', next: 'Next find', toReport: 'See the trench report', bossMark: 'Exhibition mark', showScheme: 'Show the mark scheme', askTip: 'Ask the site director', scheme: 'Mark scheme',
+      report: 'Field notes', next: 'Next find', toReport: 'See the trench report', bossMark: 'Exhibition mark', showScheme: 'Show the mark points', askTip: 'Ask the site director', scheme: 'Mark points',
       levelReport: 'Trench report', bossReport: 'Exhibition report', again: 'Dig this trench again', againBoss: 'Try the exhibition again' },
     ranks: [[0, 'Volunteer'], [0.2, 'Site assistant'], [0.5, 'Finds specialist'], [0.75, 'Trench supervisor'], [0.93, 'Site director']],
     verdicts: { hi: 'Every find catalogued: site director standard.', mid: 'A good dig. Read the field notes for the finds you lost, then dig the trench again.', lo: 'Too many finds lost. Reopen the briefing, then dig the trench again.',
@@ -978,8 +981,10 @@ const $id = id => document.getElementById(id);
   let store = { best: {} };
   try { store = JSON.parse(localStorage.getItem(W.key)) || { best: {} }; } catch (e) { store = { best: {} }; }
   if (!store.best) store.best = {};
-  if (!Object.keys(store.best).length && W.legacy) { try { W.legacy(store.best, MAXES); } catch (e) {} }
   const save = () => { try { localStorage.setItem(W.key, JSON.stringify(store)); } catch (e) {} };
+  // Carry over scores from the older SQL game once, then move them to W.key and clear the old key,
+  // so that deleting W.key (Reset progress) always starts cleanly.
+  if (!Object.keys(store.best).length && W.legacy) { try { W.legacy(store.best, MAXES); if (Object.keys(store.best).length) { save(); (W.legacyKeys || []).forEach(k => localStorage.removeItem(k)); } } catch (e) {} }
   const totalBest = () => Object.entries(store.best).reduce((a, [k, v]) => a + (MAXES[k] != null ? Math.min(v, MAXES[k]) : 0), 0);
   const rankOf = t => W.ranks.filter(r => t >= r[0] * TOTAL).pop()[1];
 
@@ -999,7 +1004,8 @@ const $id = id => document.getElementById(id);
     app.appendChild(el(`<section class="hero"><div>
       <p class="kicker"><span class="plate">${W.kicker}</span></p><h1>${W.titleHTML}</h1>
       ${W.intro.map(p => `<p>${p}</p>`).join('')}
-      <div class="row"><button class="btn" id="go">${W.startLabel}</button>${totalBest() ? `<span class="pmuted small">Your rank: <b>${rankOf(totalBest())}</b></span>` : ''}</div></div>
+      <div class="row"><button class="btn" id="go">${W.startLabel}</button>${totalBest() ? `<span class="pmuted small">Your rank: <b>${rankOf(totalBest())}</b></span>` : ''}</div>
+      <p class="pmuted small">${totalBest() ? `Your best so far: <b>${totalBest()} / ${TOTAL}</b> ${wd.pointsSecured}. ` : ''}Your progress is saved in this browser.</p></div>
       <div class="scene">${W.heroHTML()}</div></section>`));
     app.appendChild(el(`<section class="how">${W.how.map(h => `<div><b>${h[0]}</b><p>${h[1]}</p></div>`).join('')}</section>`));
     $id('go').onclick = map;
@@ -1025,7 +1031,7 @@ const $id = id => document.getElementById(id);
       });
       app.appendChild(g);
     });
-    app.appendChild(el(`<p class="reset small pmuted">Scores are kept in this browser only. <button class="linkbtn" id="reset">Reset my scores</button></p>`));
+    app.appendChild(el(`<p class="reset small pmuted">Your progress is saved in this browser. <button class="linkbtn" id="reset">Reset my scores</button></p>`));
     $id('reset').onclick = () => {
       $id('reset').outerHTML = '<span>Are you sure? This clears every best score. <button class="linkbtn" id="yes">Yes, reset</button> <button class="linkbtn" id="no">No</button></span>';
       $id('yes').onclick = () => { store = { best: {} }; save(); try { (W.legacyKeys || []).forEach(k => localStorage.removeItem(k)); } catch (e) {} map(); };
@@ -1034,7 +1040,7 @@ const $id = id => document.getElementById(id);
   }
 
   const notesHTML = L => L.boss
-    ? `<div class="notes"><h3>${wd.bossRules}</h3><ul><li>Real past-paper questions. Write your answer as you would in the exam, then select each mark-scheme point your answer makes.</li><li>Select a point only if your answer really makes it. Your mark for each question is capped at its marks.</li><li>Use the key words, and apply your answer to the situation in the question.</li></ul></div>`
+    ? `<div class="notes"><h3>${wd.bossRules}</h3><ul><li>Exam-style questions. Write your answer as you would in the exam, then select each mark point your answer makes.</li><li>Select a point only if your answer really makes it. Your mark for each question is capped at its marks.</li><li>Use the key words, and apply your answer to the situation in the question.</li></ul></div>`
     : `<div class="notes"><h3>${wd.brief}</h3><ul>${L.recap.map(r => `<li>${fmt(r)}</li>`).join('')}</ul></div>`;
   const bossAuto = L => L.boss && L.auto;
   const notesFor = L => bossAuto(L) ? `<div class="notes"><h3>${wd.bossRules}</h3><ul>${L.recap.map(r => `<li>${fmt(r)}</li>`).join('')}</ul></div>` : notesHTML(L);
@@ -1051,7 +1057,7 @@ const $id = id => document.getElementById(id);
 
   function start(L) {
     const qs = L.make().map(q => q.type === 'mc' && !q.noShuffle ? shuffleMC(q) : q);
-    state = { L, qs, i: 0, score: 0, max: L.max, lamps: qs.map(() => '') };
+    state = { L, qs, i: 0, score: 0, max: L.max, lamps: qs.map(() => ''), startBest: store.best[L.id] };
     show();
   }
   const shuffleMC = q => { const idx = shuffle(q.opts.map((_, i) => i)); return { ...q, opts: idx.map(i => q.opts[i]), a: idx.indexOf(q.a) }; };
@@ -1065,7 +1071,7 @@ const $id = id => document.getElementById(id);
     const q = qs[i]; state.tries = 0; state.done = false;
     app.appendChild(el(`<div class="qtop"><span class="where">${W.rooms[L.id].name} · ${L.boss ? 'Question' : wd.q} ${i + 1} of ${qs.length}</span>${lampsHTML()}</div>`));
     const card = el(`<section class="panel qcard" data-type="${q.type}"></section>`);
-    const label = q.label || (L.boss ? 'Past-paper question' : 'Cambridge-style question (not a past paper)');
+    const label = q.label || (L.boss ? 'Exam-style question' : 'Exam-style question');
     const pts = q.ptsText || (selfMarked(q) ? `${q.marks} ${q.marks === 1 ? 'mark' : 'marks'}` : (q.type === 'mc' && q.opts.length <= 2 ? '2 points · one try' : '2 points first try · 1 point second try'));
     card.appendChild(el(`<div class="qmeta"><span class="label">${label}</span><span class="pts">${pts}</span></div>`));
     if (q.stem) card.appendChild(el(`<div class="stem">${fmt(q.stem)}</div>`));
@@ -1080,6 +1086,7 @@ const $id = id => document.getElementById(id);
   const say = (card, html) => { card.querySelector('.fb').innerHTML = html; };
   function closeQ(card, q, gained, lamp, stampHTML) {
     state.done = true; state.score += gained; state.lamps[state.i] = lamp;
+    store.best[state.L.id] = Math.max(store.best[state.L.id] || 0, state.score); save();
     card.querySelectorAll('select, input, textarea, button.opt').forEach(e => e.disabled = true);
     card.querySelectorAll('.check').forEach(b => b.remove());
     let h = stampHTML;
@@ -1153,7 +1160,7 @@ const $id = id => document.getElementById(id);
         attempt(card, q, ok, () => Object.entries(btns).forEach(([k, b]) => { if (q.a.includes(+k)) b.classList.add('right'); else if (chosen.has(+k)) b.classList.add('wrong'); }), `${right} of your ${chosen.size} choices ${right === 1 ? 'is' : 'are'} right; there ${q.a.length === 1 ? 'is' : 'are'} ${q.a.length} to find.`);
       };
     },
-    bossmatch(q, body, card) { // past-paper matching or choose-from-list, auto-marked with a mark scale
+    bossmatch(q, body, card) { // exam-style matching or choose-from-list, auto-marked with a mark scale
       body.appendChild(el(`<p class="qtext">${fmt(q.q)} <b>[${q.marks}]</b></p>`));
       const rows = q.items.map(it => {
         const r = el(`<div class="srow"><span class="t">${fmt(it.t)}</span></div>`);
@@ -1212,7 +1219,7 @@ const $id = id => document.getElementById(id);
       const c = el(`<div class="actions check"><button class="btn" id="showms">${wd.showScheme}</button>${q.hint ? `<button class="btn sec" id="hintb">${wd.askTip}</button>` : ''}</div>`); body.appendChild(c);
       if (q.hint) c.querySelector('#hintb').onclick = () => say(card, `<div class="tip"><b>${wd.tipName}:</b> ${fmt(q.hint)}</div>`);
       c.querySelector('#showms').onclick = () => {
-        if (ta.value.trim().length < 3) return say(card, '<div class="info">Write your answer first, then open the mark scheme.</div>');
+        if (ta.value.trim().length < 3) return say(card, '<div class="info">Write your answer first, then open the mark points.</div>');
         ta.readOnly = true; c.remove(); say(card, '');
         const box = el(`<div class="report points"><h4>${wd.scheme}</h4><p>One mark for each point your answer makes (up to ${q.marks}${q.max ? '; ' + esc(q.max) : ''}). Select a point only if your answer really says it.</p></div>`);
         const cbs = q.points.map(pt => { const l = el(`<label><input type="checkbox"> <span>${fmt(pt)}</span></label>`); box.appendChild(l); return l.querySelector('input'); });
@@ -1229,8 +1236,8 @@ const $id = id => document.getElementById(id);
 
   function finish() {
     const { L, score, max } = state;
-    const prev = store.best[L.id]; const isNew = prev == null || score > prev;
-    if (isNew) { store.best[L.id] = score; save(); }
+    const prev = state.startBest; const isNew = prev == null || score > prev;
+    store.best[L.id] = Math.max(store.best[L.id] || 0, score); save();
     screen('end');
     const pct = score / max, v = W.verdicts;
     const verdict = L.boss ? (pct >= 0.8 ? v.bossHi : pct >= 0.5 ? v.bossMid : v.bossLo) : (pct >= 0.875 ? v.hi : pct >= 0.5 ? v.mid : v.lo);
