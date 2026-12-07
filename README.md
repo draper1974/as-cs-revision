@@ -14,9 +14,14 @@ Live site: https://draper1974.github.io/as-cs-revision/ · All courses: https://
 | `ch6-museum-after-dark/` | Museum After Dark | 6 Security, Privacy and Data Integrity | 1 |
 | `ch7-tech-tribunal/` | The Tech Tribunal | 7 Ethics and Ownership | 1 |
 | `ch8-dig-site/` | The Dig Site | 8 Databases | 1 |
+| `ch9-clockwork-workshop/` | Clockwork Workshop | 9 Algorithm Design and Problem-solving | 2 |
+| `ch10-night-market/` | The Night Market | 10 Data Types and Structures – Data Types and Arrays (Part 1) | 2 |
+| `ch10-railway-depot/` | The Railway Depot | 10 Data Types and Structures – Files and ADTs (Part 2) | 2 |
+| `ch11-shipyard/` | The Shipyard | 11 Programming | 2 |
+| `ch12-theme-park/` | The Theme Park | 12 Software Development | 2 |
 
 ## Adding a new resource
-1. Create a new lowercase folder, e.g. `ch9-new-resource/`.
+1. Create a new lowercase folder, e.g. `ch13-new-resource/`.
 2. Put the resource file in it and rename it to `index.html`.
 3. Add a card for it in the root `index.html`.
 
