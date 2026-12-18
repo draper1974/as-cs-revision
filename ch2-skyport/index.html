@@ -521,6 +521,47 @@ dialog::backdrop{background:var(--rh-veil,rgba(8,8,8,.86))}
 #cshub-bar .cshub-a:focus-visible::before,#cshub-bar .cshub-reset:focus-visible::before{box-shadow:inset 0 0 0 2px var(--rh-accent-line)}
 @media (prefers-reduced-motion:reduce){#cshub-bar .cshub-a::before,#cshub-bar .cshub-reset::before{transition:none}}
 </style>
+<style id="rh-rounded">
+/* ===== Rounded corners for the AS "rooms" template: chapters 1 to 8 (18 Dec 2026) =====
+   Deep Space Relay, Skyport, The Automaton Workshop, Deep Dive Command, The Grand Hotel,
+   Museum After Dark, The Tech Tribunal, The Dig Site.
+   The same look as the main page, the hubs and the A Level games: big boxes 20px,
+   boxes inside them and the level cards 14px, small tiles and inputs 10px,
+   buttons and labels as pills, dots as circles.
+   Only shapes change. Sizes, layout, words and scripts are unchanged.
+   Every rule needs !important because rh-theme.css squares every corner with
+   *,*::before,*::after{border-radius:0!important}; a class beats *, so these win.
+   Kept square on purpose: table cells (truth tables, trace tables, the parity grid and its bit buttons,
+   memory tables), list rows divided by lines (sort rows, the departures board rows), the alphabet strip,
+   and the drawings in the welcome pictures and locked-level signs (doors, folders, soil, the SQL tables). */
+
+/* big boxes: the briefing, question and report panels, the welcome picture, the departures board */
+.panel,.scene,.board,dialog{border-radius:20px!important}
+
+/* boxes inside them, and the level cards on the map */
+.room,.how div,.notes,.stem,.tip,.report,.info,.opt,textarea,.casecard,pre.code,pre.hsql{border-radius:14px!important}
+
+/* small tiles and inputs */
+input[type=text],select,.design,pre.sqlmodel,.counter,.tog,.reg,.hroom,.herocirc,.scene svg,svg.circ,.points label{border-radius:10px!important}
+.herocirc svg.circ{border-radius:0!important}     /* the circuit drawn on the welcome paper sits inside its rounded paper */
+.slot b,button.cell,.points input{border-radius:6px!important}
+
+/* buttons and labels: pills */
+.btn,.tbtn,.plate,.stamp,.newbest,.st,.meter,.meter i{border-radius:999px!important}
+
+/* the departures board (Skyport): its first and last rows follow the board's rounded corners,
+   so a highlighted row does not poke out square */
+.board>:first-child{border-radius:19px 19px 0 0!important}
+.board>:last-child{border-radius:0 0 19px 19px!important}
+
+/* Apple-style squircle corners where the browser supports them (newer Chrome); Safari keeps the normal rounding */
+@supports (corner-shape:squircle){
+  .panel,.scene,.board,dialog{corner-shape:squircle;border-radius:34px!important}
+  .room,.how div,.notes,.stem,.tip,.report,.info,.opt,textarea,.casecard,pre.code,pre.hsql{corner-shape:squircle;border-radius:24px!important}
+  .board>:first-child{corner-shape:squircle;border-radius:33px 33px 0 0!important}
+  .board>:last-child{corner-shape:squircle;border-radius:0 0 33px 33px!important}
+}
+</style>
 </head>
 <body>
 <nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">AS Level 9618 · Chapter 2 · Skyport</span><button class="cshub-mode" type="button">disco</button><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch3-automaton-workshop/" title="Next: Chapter 3 – The Automaton Workshop"><span><span class="cshub-long">Next: </span>The Automaton Workshop</span> →</a></nav>
