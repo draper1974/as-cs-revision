@@ -408,6 +408,41 @@ svg.flow{background:var(--rh-paper);border:1px solid var(--rh-line);padding:10px
 #cshub-bar .cshub-a:focus-visible::before,#cshub-bar .cshub-reset:focus-visible::before{box-shadow:inset 0 0 0 2px var(--rh-accent-line)}
 @media (prefers-reduced-motion:reduce){#cshub-bar .cshub-a::before,#cshub-bar .cshub-reset::before{transition:none}}
 </style>
+<style id="rh-rounded">
+/* ===== Rounded corners for the AS "machines" template: chapters 9 to 12 (18 Dec 2026) =====
+   The Clockwork Workshop, The Night Market, The Railway Depot, The Shipyard, The Theme Park.
+   The same look as the main page, the hubs, the A Level games and the other AS games:
+   big boxes 20px, boxes inside them and the level cards 14px, small tiles and inputs 10px,
+   tiny parts 6px, buttons and switches as pills, dots as circles.
+   Only shapes change. Sizes, layout, words and scripts are unchanged.
+   Every rule needs !important because rh-theme.css squares every corner with
+   *,*::before,*::after{border-radius:0!important}; a class beats *, so these win.
+   Kept square on purpose: trace-table and data-table cells, list rows divided by lines
+   (sort rows, exam parts), and the drawings inside the flowcharts. */
+
+/* big boxes: the question and recap cards, and the picture panels (welcome, lesson, level end) */
+.card,.hero{border-radius:20px!important}
+
+/* boxes inside them, and the level cards on the map */
+.mach,.opt,.zone,.fb,details.ins,.vars,pre.code,svg.flow{border-radius:14px!important}
+
+/* small tiles and inputs */
+.tile,input.ans,.say{border-radius:10px!important}
+pre.code select,table.tt input,code{border-radius:6px!important}
+
+/* buttons, the two-way switches in sort questions, and progress bars: pills */
+.btn,.seg,.bar,.bar i{border-radius:999px!important}
+
+/* answer marks: round for one answer, a small rounded square for "select all that apply" */
+.opt .m{border-radius:50%!important}
+.opt.sq .m{border-radius:4px!important}
+
+/* Apple-style squircle corners where the browser supports them (newer Chrome); Safari keeps the normal rounding */
+@supports (corner-shape:squircle){
+  .card,.hero{corner-shape:squircle;border-radius:34px!important}
+  .mach,.opt,.zone,.fb,details.ins,.vars,pre.code,svg.flow{corner-shape:squircle;border-radius:24px!important}
+}
+</style>
 </head>
 <body>
 <nav id="cshub-bar" aria-label="Course navigation"><a class="cshub-a" href="../">← <span class="cshub-long">All chapters</span><span class="cshub-short">Chapters</span></a><span class="cshub-mid">AS Level 9618 · Chapter 10 · Part 1 · The Night Market</span><button class="cshub-mode" type="button">disco</button><button class="cshub-reset" type="button">Reset<span class="cshub-long"> progress</span></button><a class="cshub-a cshub-next" href="../ch10-railway-depot/" title="Next: Chapter 10 · Part 2 – The Railway Depot"><span><span class="cshub-long">Next: </span>The Railway Depot</span> →</a></nav>
